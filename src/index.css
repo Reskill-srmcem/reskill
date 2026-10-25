@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@theme {
+  --color-bg: #F4F3EF; --color-fg: #111111; --color-accent: #1747FF; --color-pink: #FF78C8;
+  --color-muted: #E8E6E0; --color-sec: #686868; --color-ink: #111111; --color-paper: #F4F3EF;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(.2,.7,.2,1);
+}
+:root { --gutter: clamp(20px, 4vw, 64px); }
+html { scroll-padding-top: 90px; }
+body { background: var(--color-bg); color: var(--color-fg); font: 400 17px/1.55 var(--font-sans); overflow-x: hidden; }
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+@layer components {
+  .gutter { padding-inline: var(--gutter); }
+  .section { padding: clamp(56px, 9vw, 130px) var(--gutter); }
+  .label { font: 800 12px/1.2 var(--font-sans); letter-spacing: .06em; text-transform: uppercase; color: var(--color-sec); }
+  .dark .label { color: #aaa; }
+  .display { font: 400 clamp(56px, 13vw, 210px)/.86 var(--font-serif); letter-spacing: -.03em; }
+  .headline { font: 400 clamp(40px, 7vw, 104px)/.92 var(--font-serif); letter-spacing: -.02em; }
+  .lead { font-size: clamp(18px, 1.6vw, 22px); max-width: 52ch; margin-top: 24px; }
+  .ulink { font: 400 24px var(--font-serif); text-decoration: none; padding-bottom: 4px;
+    background: linear-gradient(var(--color-accent), var(--color-accent)) 0 100% / 100% 2px no-repeat; transition: background-size .25s; }
+  .ulink:hover { background-size: 0 2px; }
+  .navlink { position: relative; font-weight: 800; font-size: 13px; text-transform: uppercase; padding: 2px 8px; }
+  .navlink[aria-current="page"]::after { content: ""; position: absolute; left: 6px; right: 6px; bottom: -6px; height: 6px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 6'%3E%3Cpath d='M0 3 Q5 0 10 3 T20 3 T30 3 T40 3' fill='none' stroke='%231747FF' stroke-width='2'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+  .rule { border-top: 1.5px solid currentColor; }
+}
+@keyframes spin-slow { to { transform: rotate(372deg); } }
+.sticker { animation: spin-slow 18s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .sticker { animation: none; } * { transition: none !important; } }
