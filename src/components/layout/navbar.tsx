@@ -2,37 +2,189 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { nav } from "@/data/site";
 import { Wordmark } from "./wordmark";
-const pill = "bg-white px-3.5 py-2.5 text-[13px] font-extrabold uppercase text-ink no-underline";
+import { useTheme } from "@/lib/theme";
+
+/** Moon/Sun icon for the theme toggle */
+function ThemeIcon({ isDark }: { isDark: boolean }) {
+  return isDark ? (
+    /* Sun icon */
+    <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="5" />
+      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+    </svg>
+  ) : (
+    /* Moon icon */
+    <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+    </svg>
+  );
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   const first = useRef<HTMLAnchorElement>(null);
   const { pathname } = useLocation();
+  const { theme, toggle: toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
   useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     if (!open) return;
     first.current?.focus();
-    const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); } };
+    const k = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+    };
     addEventListener("keydown", k);
     return () => removeEventListener("keydown", k);
   }, [open]);
+
+  const pillBase = "inline-flex items-center gap-1.5 px-4 py-2.5 text-[12.5px] font-extrabold uppercase tracking-[0.05em] no-underline transition-colors duration-200";
+
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between bg-gradient-to-b from-bg from-70% to-transparent py-3.5 gutter">
+    <header
+      className="sticky top-0 z-20 flex items-center justify-between py-3.5 gutter"
+      style={{
+        background: "var(--nav-bg)",
+        borderBottom: "1px solid var(--nav-border)",
+        transition: "background-color 0.22s, border-color 0.22s",
+      }}
+    >
       <Wordmark />
-      <nav aria-label="Main" className="hidden gap-1.5 bg-white px-4.5 py-2.5 text-ink md:flex">
-        {nav.map((n) => <NavLink key={n.to} to={n.to} className="navlink no-underline">{n.label}</NavLink>)}
+
+      {/* Desktop nav */}
+      <nav aria-label="Main navigation" className="hidden items-center gap-0.5 md:flex">
+        {nav.map((n) => (
+          <NavLink
+            key={n.to}
+            to={n.to}
+            className="navlink"
+          >
+            {n.label}
+          </NavLink>
+        ))}
       </nav>
-      <div className="flex items-center gap-2">
-        <Link to="/contact" className={`${pill} hidden md:block`}>Contact</Link>
-        <Link to="/events" className={`${pill} hidden !bg-accent !text-white md:block`}>Join the community</Link>
-        <button ref={toggle} className={`${pill} md:hidden`} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((o) => !o)}>{open ? "Close" : "Menu"}</button>
+
+      {/* Desktop right actions */}
+      <div className="hidden items-center gap-2 md:flex">
+        {/* Theme toggle */}
+        <button
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          className={`${pillBase} rounded-none`}
+          style={{
+            background: "var(--surface-muted)",
+            color: "var(--fg)",
+            border: "1.5px solid var(--border)",
+          }}
+        >
+          <ThemeIcon isDark={isDark} />
+          <span>{isDark ? "Light" : "Dark"}</span>
+        </button>
+
+        <Link
+          to="/contact"
+          className={pillBase}
+          style={{
+            background: "var(--surface-muted)",
+            color: "var(--fg)",
+            border: "1.5px solid var(--border)",
+          }}
+        >
+          Contact
+        </Link>
+
+        <Link
+          to="/events"
+          className={pillBase}
+          style={{
+            background: "var(--accent)",
+            color: "#fff",
+          }}
+        >
+          Join community
+        </Link>
       </div>
+
+      {/* Mobile hamburger */}
+      <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile theme toggle */}
+        <button
+          onClick={toggleTheme}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          className="flex size-10 items-center justify-center"
+          style={{
+            background: "var(--surface-muted)",
+            border: "1.5px solid var(--border)",
+            color: "var(--fg)",
+          }}
+        >
+          <ThemeIcon isDark={isDark} />
+        </button>
+
+        <button
+          ref={toggle}
+          className={`${pillBase} border`}
+          style={{
+            background: "var(--surface-muted)",
+            color: "var(--fg)",
+            border: "1.5px solid var(--border)",
+          }}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="fixed inset-x-0 top-16 bottom-0 z-20 flex flex-col gap-4 bg-white px-[var(--gutter)] py-8 text-ink md:hidden">
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          className="fixed inset-x-0 bottom-0 z-20 flex flex-col gap-2 px-[var(--gutter)] py-10 md:hidden"
+          style={{
+            top: "62px",
+            background: "var(--nav-bg)",
+            borderTop: "1px solid var(--nav-border)",
+          }}
+        >
           {[...nav, { to: "/contact", label: "Contact" }].map((n, i) => (
-            <NavLink key={n.to} ref={i === 0 ? first : undefined} to={n.to} className="font-serif text-[clamp(40px,12vw,64px)] leading-none no-underline">{n.label}</NavLink>
+            <NavLink
+              key={n.to}
+              ref={i === 0 ? first : undefined}
+              to={n.to}
+              className="block no-underline"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(36px, 11vw, 60px)",
+                lineHeight: 1.05,
+                color: "var(--fg)",
+                transition: "color 0.15s",
+              }}
+            >
+              {n.label}
+            </NavLink>
           ))}
+          <Link
+            to="/events"
+            className="mt-4 inline-flex items-center gap-2 self-start px-5 py-3 no-underline"
+            style={{
+              background: "var(--accent)",
+              color: "#fff",
+              fontWeight: 800,
+              fontSize: "13px",
+              textTransform: "uppercase",
+              letterSpacing: "0.05em",
+            }}
+          >
+            Join community
+          </Link>
         </nav>
       )}
     </header>

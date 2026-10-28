@@ -1,6 +1,6 @@
 // Only publish details that have been confirmed by the chapter.
 export const site = {
-  name: "Reskill Campus",
+  name: "Reskilll",
   description: "A student-led technology community that learns by doing.",
   baseUrl: undefined as string | undefined, // set when a production domain exists
   contactEmail: undefined as string | undefined, // e.g. "hello@example.org"

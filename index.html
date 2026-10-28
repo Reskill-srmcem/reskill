@@ -4,14 +4,23 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<title>Reskill Campus</title>
+<title>Reskilll</title>
 <meta name="description" content="A student-led technology community learning cybersecurity, building projects and competing together." />
-<meta property="og:title" content="Reskill Campus" />
-<meta property="og:description" content="Learn what's next. A student-led technology community." />
+<meta property="og:title" content="Reskilll" />
+<meta property="og:description" content="Learn the rules. Then explore what's possible. A student-led technology community." />
 <meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script>
+  // Inject theme class before first paint to prevent flash
+  (function(){
+    var t = localStorage.getItem('rsTheme');
+    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+  })();
+</script>
 </head>
 <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
 </html>

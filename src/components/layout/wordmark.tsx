@@ -1,7 +1,44 @@
 import { Link } from "react-router-dom";
-export const Wordmark = ({ light }: { light?: boolean }) => (
-  <Link to="/" aria-label="Reskill Campus home" className={`flex items-center gap-2 text-[15px] font-extrabold leading-[.95] tracking-tight no-underline ${light ? "text-white" : "text-accent"}`}>
-    <svg viewBox="0 0 26 26" className="size-[26px]" aria-hidden="true"><rect width="26" height="26" fill="#1747FF" /><path d="M6 20V6h8a4 4 0 010 8H6m7 0l6 6" stroke="#F4F3EF" strokeWidth="2.6" fill="none" /></svg>
-    <span>RESKILL<br />CAMPUS</span>
-  </Link>
-);
+import { useTheme } from "@/lib/theme";
+
+export const Wordmark = ({ light }: { light?: boolean }) => {
+  const { theme } = useTheme();
+  const isDark = light || theme === "dark";
+  return (
+    <Link
+      to="/"
+      aria-label="Reskilll home"
+      className="flex items-center gap-2.5 no-underline"
+      style={{ textDecoration: "none" }}
+    >
+      {/* Logomark: stylized R */}
+      <svg
+        viewBox="0 0 32 32"
+        className="size-[30px] shrink-0"
+        aria-hidden="true"
+      >
+        <rect width="32" height="32" fill="var(--accent)" />
+        <path
+          d="M9 24V8h9a5 5 0 010 10H9m8 0l7 6"
+          stroke={isDark ? "#101114" : "#F4F2EC"}
+          strokeWidth="2.8"
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span
+        style={{
+          fontFamily: "var(--font-sans)",
+          fontWeight: 800,
+          fontSize: "15px",
+          letterSpacing: "-0.01em",
+          lineHeight: 1,
+          color: isDark ? "var(--fg)" : "var(--fg)",
+        }}
+      >
+        Reskilll
+      </span>
+    </Link>
+  );
+};
