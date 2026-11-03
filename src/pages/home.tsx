@@ -10,8 +10,10 @@ import {
   CrayonShield,
   CrayonNetwork,
   CrayonTerminal,
-  CrayonFlag,
 } from "@/components/ui/handdrawn";
+import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
+import { BlueRibbonTransition } from "@/components/ui/blue-ribbon-transition";
+import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { team } from "@/data/team";
 import { useEvents } from "@/lib/queries";
@@ -52,7 +54,7 @@ export default function HomePage() {
     <>
       {/* ── HERO ────────────────────────────────────────────────── */}
       <section
-        className="section relative flex min-h-[calc(100svh-64px)] flex-col justify-center overflow-hidden"
+        className="section relative flex min-h-[calc(100svh-64px)] flex-col justify-center overflow-hidden py-12 lg:py-16"
         style={{ background: "var(--bg)" }}
       >
         {/* Background grid (dark mode only) */}
@@ -63,14 +65,14 @@ export default function HomePage() {
 
         {/* Hand-drawn decoration — light: spinning sticker, dark: shield */}
         <div
-          className="pointer-events-none absolute top-[8%] right-[var(--gutter)] hidden lg:block"
+          className="pointer-events-none absolute top-[6%] right-[var(--gutter)] hidden xl:block"
           aria-hidden="true"
         >
           {isDark ? (
-            <CrayonShield className="h-24 w-20 opacity-60" />
+            <CrayonShield className="h-20 w-16 opacity-40" />
           ) : (
             <div
-              className="sticker grid aspect-square w-[clamp(80px,12vw,160px)] rotate-12 place-items-center rounded-full text-center text-[clamp(10px,1.2vw,14px)] font-extrabold leading-tight text-white"
+              className="sticker grid aspect-square w-24 rotate-12 place-items-center rounded-full text-center text-xs font-extrabold leading-tight text-white opacity-80"
               style={{ background: "var(--accent)" }}
             >
               BUILT
@@ -82,73 +84,98 @@ export default function HomePage() {
           )}
         </div>
 
-        {/* Hero copy */}
-        <motion.div variants={heroContainer} initial="hidden" animate="show">
-          <motion.p className="label" variants={heroFade}>
-            Student-led technology community
-          </motion.p>
+        {/* Responsive Hero Grid */}
+        <div className="grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 xl:gap-16">
+          {/* Hero copy */}
+          <motion.div variants={heroContainer} initial="hidden" animate="show" className="z-10">
+            <motion.p className="label" variants={heroFade}>
+              Student-led technology community
+            </motion.p>
 
-          <h1
-            className="display mt-4"
-            style={{ color: "var(--fg)" }}
-            aria-label="Learn the rules. Then explore what's possible."
-          >
-            <motion.span className="block" variants={heroLine}>
-              Learn the rules.
-            </motion.span>
-            <motion.span
-              className="block"
-              variants={heroLine}
-              style={{
-                color: "var(--accent)",
-                fontStyle: "italic",
-                marginLeft: "0.08em",
-              }}
+            <h1
+              className="display mt-4"
+              style={{ color: "var(--fg)" }}
+              aria-label="Learn the rules. Then explore what's possible."
             >
-              Then explore
-            </motion.span>
-            <motion.span className="block" variants={heroLine}>
-              what's possible.
-            </motion.span>
-          </h1>
+              <motion.span className="block" variants={heroLine}>
+                Learn the rules.
+              </motion.span>
+              <motion.span
+                className="block"
+                variants={heroLine}
+                style={{
+                  color: "var(--accent)",
+                  fontStyle: "italic",
+                  marginLeft: "0.08em",
+                }}
+              >
+                Then explore
+              </motion.span>
+              <motion.span className="block" variants={heroLine}>
+                what's possible.
+              </motion.span>
+            </h1>
 
-          {/* Hand-drawn underline under first line */}
-          <motion.div
-            variants={heroFade}
-            className="pointer-events-none mt-1 w-[min(480px,90vw)]"
-            aria-hidden="true"
-          >
-            <HandUnderline />
+            {/* Hand-drawn underline under first line */}
+            <motion.div
+              variants={heroFade}
+              className="pointer-events-none mt-1 w-[min(480px,90vw)]"
+              aria-hidden="true"
+            >
+              <HandUnderline />
+            </motion.div>
+
+            <motion.p className="lead" variants={heroFade}>
+              Cybersecurity, creative problem-solving, and ambitious student projects.
+              Learn by doing, build with others, and put your skills to the test.
+            </motion.p>
+
+            <motion.div
+              className="mt-8 flex flex-wrap items-center gap-3.5"
+              variants={heroFade}
+            >
+              <Button asChild>
+                <Link to="/events">Explore Events</Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/programs">Discover Our Programs</Link>
+              </Button>
+              <Link to="/team" className="ulink hidden sm:inline">
+                Meet the community
+              </Link>
+            </motion.div>
           </motion.div>
 
-          <motion.p className="lead" variants={heroFade}>
-            Cybersecurity, creative problem-solving, and ambitious student projects.
-            Learn by doing, build with others, and put your skills to the test.
-          </motion.p>
-
+          {/* Cinematic Hero Video (Theme-Aware: Cobalt Sculpture in Light / Cyber Network in Dark) */}
           <motion.div
-            className="mt-8 flex flex-wrap items-center gap-3.5"
             variants={heroFade}
+            initial="hidden"
+            animate="show"
+            className="relative z-10 w-full"
           >
-            <Button asChild>
-              <Link to="/events">Explore Events</Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/programs">Discover Our Programs</Link>
-            </Button>
-            <Link to="/team" className="ulink hidden sm:inline">
-              Meet the community
-            </Link>
+            <ThemeAwareVideo
+              lightAsset={MEDIA_ASSETS.cobaltSculpture}
+              darkAsset={MEDIA_ASSETS.cyberNetwork}
+              priority={true}
+              withAccentCorner={true}
+              className="w-full shadow-2xl"
+              frameClassName="rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.15)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
+              caption={
+                isDark
+                  ? "Cyber Defense Matrix · Constellation Mesh"
+                  : "Cobalt Dynamic Sculpture · Reskilll Studio"
+              }
+            />
           </motion.div>
-        </motion.div>
+        </div>
 
         {/* Dark mode: terminal annotation */}
         {isDark && (
           <div
-            className="pointer-events-none absolute bottom-8 right-[var(--gutter)] hidden opacity-30 lg:block"
+            className="pointer-events-none absolute bottom-4 right-[var(--gutter)] hidden opacity-25 lg:block"
             aria-hidden="true"
           >
-            <CrayonTerminal className="h-12 w-20" />
+            <CrayonTerminal className="h-10 w-16" />
           </div>
         )}
       </section>
@@ -385,6 +412,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* ── CINEMATIC BLUE RIBBON TRANSITION ─────────────────────── */}
+      <BlueRibbonTransition />
 
       {/* ── CTA ─────────────────────────────────────────────────── */}
       <CTA />

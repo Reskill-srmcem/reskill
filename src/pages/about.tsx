@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 import { CTA } from "@/components/page";
 import { Reveal } from "@/components/ui/reveal";
 import { HandBracket, HandStar, CrayonAttackPath, CrayonShield } from "@/components/ui/handdrawn";
+import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
+import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -72,20 +74,42 @@ export default function AboutPage() {
         className="section"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
       >
-        <div className="grid gap-[var(--gutter)] md:grid-cols-2">
-          <Reveal>
-            <h2 className="headline" style={{ color: "var(--fg)" }}>
-              Skills come
-              <br />
-              <em>from practice.</em>
-            </h2>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="lead" style={{ marginTop: 0 }}>
-              We believe technical ability grows through experimenting, getting things wrong,
-              working with others, and showing up consistently — not through slides alone.
-              The curriculum is built around doing, and doing it properly.
-            </p>
+        <div className="grid items-center gap-[var(--gutter)] lg:grid-cols-[1.1fr_0.9fr]">
+          <div>
+            <Reveal>
+              <h2 className="headline" style={{ color: "var(--fg)" }}>
+                Skills come
+                <br />
+                <em>from practice.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="lead" style={{ marginTop: "1rem" }}>
+                We believe technical ability grows through experimenting, getting things wrong,
+                working with others, and showing up consistently — not through slides alone.
+                The curriculum is built around doing, and doing it properly.
+              </p>
+              <p
+                className="mt-4 text-sm"
+                style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}
+              >
+                Like modular components locking together, each participant brings a different
+                perspective — whether in systems architecture, defensive analysis, or product
+                design. Together, the community builds cohesive capability.
+              </p>
+            </Reveal>
+          </div>
+
+          <Reveal delay={0.15}>
+            <div className="w-full">
+              <ThemeAwareVideo
+                asset={MEDIA_ASSETS.geometricShapes}
+                withAccentCorner={true}
+                className="shadow-xl"
+                frameClassName="rounded-lg shadow-[0_12px_40px_rgba(0,0,0,0.08)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.5)]"
+                caption="Connected Components · Collaborative Modular Assembly"
+              />
+            </div>
           </Reveal>
         </div>
       </section>

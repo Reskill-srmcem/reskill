@@ -2,6 +2,9 @@ import { Link } from "react-router-dom";
 import { CTA, PageHead } from "@/components/page";
 import { Reveal } from "@/components/ui/reveal";
 import { CrayonShield, CrayonLock, CrayonMagnify, CrayonTerminal, CrayonFlag, CrayonNetwork } from "@/components/ui/handdrawn";
+import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
+import { AnimatedNotebook } from "@/components/ui/animated-notebook";
+import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -141,6 +144,46 @@ export default function ProgramsPage() {
                       </Link>
                     )}
                   </p>
+
+                  {/* Flagship Program Visual Assets */}
+                  {p.slug === "cybersecurity-fundamentals" && (
+                    <div className="mt-8 max-w-xl">
+                      <ThemeAwareVideo
+                        asset={MEDIA_ASSETS.securityShield}
+                        withAccentCorner={true}
+                        caption="Defensive Security Crest · Hand-drawn Animated Shield"
+                        className="shadow-lg"
+                      />
+                    </div>
+                  )}
+
+                  {p.slug === "security-workshops" && (
+                    <div className="mt-8 max-w-xl">
+                      <AnimatedNotebook />
+                    </div>
+                  )}
+
+                  {p.slug === "hackathons-builds" && (
+                    <div className="mt-8 max-w-xl">
+                      <ThemeAwareVideo
+                        asset={MEDIA_ASSETS.geometricShapes}
+                        withAccentCorner={true}
+                        caption="Collaborative Prototyping · Dynamic Modular Assembly"
+                        className="shadow-lg"
+                      />
+                    </div>
+                  )}
+
+                  {p.slug === "capture-the-flag" && (
+                    <div className="mt-8 max-w-xl">
+                      <ThemeAwareVideo
+                        asset={MEDIA_ASSETS.ctfFlag}
+                        withAccentCorner={true}
+                        caption="Capture The Flag · Holographic Electric Blue Flag"
+                        className="shadow-lg"
+                      />
+                    </div>
+                  )}
                 </div>
               </article>
             </Reveal>
