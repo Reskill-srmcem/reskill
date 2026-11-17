@@ -15,4 +15,25 @@ export interface EventItem {
   demo?: boolean; // seed content, not a confirmed event
 }
 export interface Program { slug: string; n: number; name: string; description: string; topics: string[]; activities: string; availability: "planned" | "available"; eventCategory?: EventCategory }
-export interface TeamMember { name?: string; role: string; responsibilities: string[]; photo?: { src: string; alt: string }; className: string; ratio: string }
+
+export interface TeamMember {
+  name?: string;
+  role: string;
+  responsibilities: string[];
+  photo?: { src: string; alt: string };
+  className: string;
+  ratio: string;
+  featured?: boolean;
+}
+
+export interface FacultyCoordinator {
+  name: string;
+  title: string;
+  designation?: string;
+  department?: string;
+  introduction?: string;
+  expertiseAreas?: string[];
+  messageToStudents?: string;
+  portrait?: { src: string; alt: string };
+  gallery?: Array<{ src: string; alt: string; caption?: string }>;
+}

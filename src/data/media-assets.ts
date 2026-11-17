@@ -168,3 +168,25 @@ export const MEDIA_ASSETS: Record<string, MediaAsset> = {
   },
 };
 
+/**
+ * Team member image paths — placeholders until photographs are supplied.
+ * Replace each path with the actual file once approved photos are provided.
+ */
+export const TEAM_IMAGE_PATHS = {
+  saumya: "/media/images/team/saumya.jpg",
+  harsh: "/media/images/team/harsh.jpg",
+  arpit: "/media/images/team/arpit.jpg",
+  chitransh: "/media/images/team/chitransh.jpg",
+  aryan: "/media/images/team/aryan.jpg",
+  somya: "/media/images/team/somya.jpg",
+  shreya: "/media/images/team/shreya.jpg",
+  gaurav: "/media/images/team/gaurav.jpg",
+} as const;
+
+/**
+ * Faculty image paths — placeholders until verified photographs are supplied.
+ */
+export const FACULTY_IMAGE_PATHS = {
+  portrait: "/media/images/faculty/dr-shiv-charan.jpg",
+} as const;
+

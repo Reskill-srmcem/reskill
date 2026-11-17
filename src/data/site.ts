@@ -8,6 +8,9 @@ export const site = {
   affiliation: "Affiliation statement to be confirmed by the chapter before launch.",
 };
 export const nav = [
-  { to: "/about", label: "About" }, { to: "/team", label: "Team" },
-  { to: "/events", label: "Events" }, { to: "/programs", label: "Programs" },
+  { to: "/about", label: "About" },
+  { to: "/faculty-coordinator", label: "Faculty" },
+  { to: "/team", label: "Team" },
+  { to: "/events", label: "Events" },
+  { to: "/programs", label: "Programs" },
 ];

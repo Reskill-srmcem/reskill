@@ -16,6 +16,7 @@ import { BlueRibbonTransition } from "@/components/ui/blue-ribbon-transition";
 import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { team } from "@/data/team";
+import { facultyCoordinator } from "@/data/faculty";
 import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -376,22 +377,23 @@ export default function HomePage() {
             className="headline my-4"
             style={{ color: "var(--fg)" }}
           >
-            Five roles,
+            Eight roles,
             <br />
             <em>one community.</em>
           </h2>
         </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-          {team.map((t) => (
-            <Reveal key={t.role}>
+          {team.map((t, i) => (
+            <Reveal key={t.role} delay={i * 0.04}>
               <div className="rule pt-4">
                 <p
                   style={{
                     fontFamily: "var(--font-serif)",
-                    fontSize: "clamp(28px, 4vw, 52px)",
+                    fontSize: t.featured ? "clamp(32px, 5vw, 64px)" : "clamp(24px, 3.5vw, 48px)",
                     lineHeight: 1.0,
-                    color: "var(--fg)",
+                    color: t.featured ? "var(--fg)" : "var(--fg)",
+                    letterSpacing: "-0.01em",
                   }}
                 >
                   {t.name ?? (
@@ -400,7 +402,12 @@ export default function HomePage() {
                     </span>
                   )}
                 </p>
-                <span className="label mt-1 block">{t.role}</span>
+                <span
+                  className="label mt-1 block"
+                  style={t.featured ? { color: "var(--accent)" } : {}}
+                >
+                  {t.role}
+                </span>
               </div>
             </Reveal>
           ))}
@@ -415,6 +422,65 @@ export default function HomePage() {
 
       {/* ── CINEMATIC BLUE RIBBON TRANSITION ─────────────────────── */}
       <BlueRibbonTransition />
+
+      {/* ── FACULTY COORDINATOR PREVIEW ───────────────────────────── */}
+      <section
+        className="section"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        aria-label="Faculty Coordinator"
+      >
+        <div className="grid items-center gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
+          <Reveal>
+            <div
+              className="overflow-hidden"
+              style={{
+                aspectRatio: "4/5",
+                maxWidth: "240px",
+                background: "var(--surface-muted)",
+                border: "1px solid var(--border)",
+                backgroundImage: "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
+              }}
+            >
+              {facultyCoordinator.portrait && (
+                <img
+                  src={facultyCoordinator.portrait.src}
+                  alt={facultyCoordinator.portrait.alt}
+                  loading="lazy"
+                  className="h-full w-full object-cover object-top"
+                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                />
+              )}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <p className="label" style={{ color: "var(--accent)" }}>Under the guidance of</p>
+            <h2
+              className="mt-3"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 5vw, 72px)",
+                lineHeight: 1.0,
+                letterSpacing: "-0.015em",
+                color: "var(--fg)",
+              }}
+            >
+              {facultyCoordinator.name}
+            </h2>
+            <p
+              className="mt-2 text-sm uppercase tracking-widest font-bold"
+              style={{ color: "var(--muted-fg)" }}
+            >
+              {facultyCoordinator.title}
+            </p>
+            <div className="mt-8">
+              <Link to="/faculty-coordinator" className="ulink">
+                Faculty profile
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ── CTA ─────────────────────────────────────────────────── */}
       <CTA />
