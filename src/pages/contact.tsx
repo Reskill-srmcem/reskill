@@ -2,12 +2,13 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { PageHead } from "@/components/page";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/field";
 import { Reveal } from "@/components/ui/reveal";
 import { site } from "@/data/site";
 import { usePageMeta } from "@/lib/meta";
+import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
+import { useTheme } from "@/lib/theme";
 
 const cats = [
   "General inquiry",
@@ -34,6 +35,8 @@ export default function ContactPage() {
     "Contact — Reskilll",
     "Get in touch with the Reskilll community."
   );
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const [status, setStatus] = useState("");
   const {
@@ -59,18 +62,61 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHead
-        label="Say hello"
-        a="Get in"
-        b="touch."
-        text="Questions, speaking proposals, partnerships, or a wish to help out. Tell us what's on your mind."
-      />
-
-      <div
-        className="grid gap-[var(--gutter)] px-[var(--gutter)] pb-24 md:grid-cols-2"
+      {/* ── HERO ──────────────────────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
         style={{ background: "var(--bg)" }}
       >
-        {/* ── FORM ───────────────────────────────────────────── */}
+        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
+
+        {/* Background sculptural element */}
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-[0.07] hidden lg:block"
+          aria-hidden="true"
+        >
+          <img
+            src={
+              isDark
+                ? "/assests/Glowing Blue Network Globe.png"
+                : "/assests/Glossy Orbital Blue Sphere Sculpture.png"
+            }
+            alt=""
+            loading="eager"
+            className="h-full w-full object-cover"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-2xl">
+          <FadeReveal>
+            <p className="label accent-bar">Say hello</p>
+          </FadeReveal>
+          <div className="mt-6">
+            <LineReveal className="display" delay={0}>
+              Get in
+            </LineReveal>
+            <LineReveal
+              className="display"
+              style={{ color: "var(--accent)", fontStyle: "italic" }}
+              delay={0.1}
+            >
+              touch.
+            </LineReveal>
+          </div>
+          <FadeReveal delay={0.3}>
+            <p className="lead" style={{ maxWidth: "50ch" }}>
+              Questions, speaking proposals, partnerships, or a wish to help out.
+              Tell us what's on your mind.
+            </p>
+          </FadeReveal>
+        </div>
+      </section>
+
+      {/* ── FORM + CONTACT INFO ──────────────────────────────────── */}
+      <div
+        className="grid gap-[var(--gutter)] px-[var(--gutter)] pb-24 md:grid-cols-2"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+      >
+        {/* Form */}
         <Reveal>
           <form
             noValidate
@@ -123,10 +169,7 @@ export default function ContactPage() {
             />
             <FieldError id="e-message" msg={errors.message?.message} />
 
-            <p
-              className="mt-3 text-sm"
-              style={{ color: "var(--muted-fg)" }}
-            >
+            <p className="mt-3 text-sm" style={{ color: "var(--muted-fg)" }}>
               We use what you enter only to reply to you.
             </p>
 
@@ -146,7 +189,7 @@ export default function ContactPage() {
           </form>
         </Reveal>
 
-        {/* ── ELSEWHERE ─────────────────────────────────────── */}
+        {/* Contact info sidebar */}
         <Reveal delay={0.12}>
           <div style={{ paddingTop: "clamp(0px, 4vw, 40px)" }}>
             <h2
@@ -155,6 +198,7 @@ export default function ContactPage() {
                 fontSize: "clamp(36px, 5vw, 64px)",
                 lineHeight: 1.0,
                 color: "var(--fg)",
+                letterSpacing: "-0.02em",
               }}
             >
               Elsewhere
@@ -162,10 +206,7 @@ export default function ContactPage() {
 
             <p className="lead">
               {site.contactEmail ? (
-                <a
-                  className="ulink"
-                  href={`mailto:${site.contactEmail}`}
-                >
+                <a className="ulink" href={`mailto:${site.contactEmail}`}>
                   {site.contactEmail}
                 </a>
               ) : (
@@ -175,10 +216,7 @@ export default function ContactPage() {
               )}
             </p>
 
-            <p
-              className="mt-4"
-              style={{ color: "var(--muted-fg)", fontSize: "15px" }}
-            >
+            <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
               {site.social.length
                 ? site.social.map((s) => (
                     <a key={s.url} className="ulink mr-5" href={s.url}>
@@ -188,22 +226,20 @@ export default function ContactPage() {
                 : "Social links will appear here once confirmed."}
             </p>
 
-            <div
-              className="mt-8 pt-8"
-              style={{ borderTop: "1px solid var(--border)" }}
-            >
-              <h3
-                className="label"
-                style={{ color: "var(--muted-fg)" }}
-              >
+            <div className="mt-8 pt-8" style={{ borderTop: "1px solid var(--border)" }}>
+              <h3 className="label" style={{ color: "var(--muted-fg)" }}>
                 Speakers & partners
               </h3>
-              <p
-                className="mt-2"
-                style={{ color: "var(--muted-fg)", fontSize: "15px" }}
-              >
+              <p className="mt-2" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
                 Include your topic or proposal, expected audience and timing.
                 We review every submission personally.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-8" style={{ borderTop: "1px solid var(--border)" }}>
+              <h3 className="label" style={{ color: "var(--muted-fg)" }}>Affiliation</h3>
+              <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
+                {site.affiliation}
               </p>
             </div>
           </div>

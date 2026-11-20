@@ -8,20 +8,8 @@ import { CTA } from "@/components/page";
 import { facultyCoordinator } from "@/data/faculty";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
-
-// Animation variants
-const heroContainer = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
-};
-const heroItem = {
-  hidden: { opacity: 0, y: 32 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.2, 0.7, 0.2, 1] as const } },
-};
-const portraitReveal = {
-  hidden: { opacity: 0, scale: 0.97, y: 24 },
-  show: { opacity: 1, scale: 1, y: 0, transition: { duration: 0.9, ease: [0.2, 0.7, 0.2, 1] as const, delay: 0.15 } },
-};
+import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
+import { RevealOnScroll } from "@/components/ui/section-transitions";
 
 /** Elegant portrait placeholder — monogram on textured background */
 function PortraitPlaceholder({ name }: { name: string }) {
@@ -39,11 +27,7 @@ function PortraitPlaceholder({ name }: { name: string }) {
       <div
         className="pointer-events-none absolute top-6 right-6 size-20 opacity-20"
         aria-hidden="true"
-        style={{
-          border: "2px solid var(--accent)",
-          borderRadius: "0",
-          transform: "rotate(12deg)",
-        }}
+        style={{ border: "2px solid var(--accent)", transform: "rotate(12deg)" }}
       />
       <span
         style={{
@@ -88,94 +72,71 @@ export default function FacultyCoordinatorPage() {
         style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)" }}
         aria-labelledby="faculty-name"
       >
-        {/* Background decorative shape */}
+        {/* Background decorative sculptural element */}
         <div
-          className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full opacity-5"
-          style={{ background: "var(--accent)" }}
+          className="pointer-events-none absolute right-0 top-0 h-full w-1/4 opacity-[0.07] hidden lg:block"
           aria-hidden="true"
-        />
+        >
+          <img
+            src={
+              isDark
+                ? "/assests/Reflective Geometric Molecular Sculpture.png"
+                : "/assests/Cobalt Glass Geometric Sculpture.png"
+            }
+            alt=""
+            loading="eager"
+            className="h-full w-full object-cover"
+          />
+        </div>
 
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.75fr] lg:gap-16 xl:gap-24">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.75fr] lg:gap-16 xl:gap-24 relative z-10">
           {/* Text column */}
-          <motion.div variants={heroContainer} initial="hidden" animate="show">
-            <motion.p
-              variants={heroItem}
-              className="label"
-              style={{ color: "var(--accent)" }}
-            >
-              Faculty Coordinator · Reskilll
-            </motion.p>
+          <div>
+            <FadeReveal>
+              <p className="label accent-bar" style={{ color: "var(--accent)" }}>
+                Faculty Coordinator · Reskilll
+              </p>
+            </FadeReveal>
 
-            <motion.h1
-              id="faculty-name"
-              variants={heroItem}
-              className="display mt-5"
-              style={{ color: "var(--fg)" }}
-            >
-              {f.name}
-            </motion.h1>
+            <div className="mt-5">
+              <LineReveal className="display" delay={0.05}>
+                {f.name}
+              </LineReveal>
+            </div>
 
             {/* Designation / Department — only if confirmed */}
             {(hasDesignation || hasDepartment) && (
-              <motion.div variants={heroItem} className="mt-4 space-y-1">
+              <FadeReveal delay={0.3} className="mt-4 space-y-1">
                 {hasDesignation && (
                   <p style={{ color: "var(--muted-fg)", fontSize: "15px" }}>{f.designation}</p>
                 )}
                 {hasDepartment && (
                   <p style={{ color: "var(--muted-fg)", fontSize: "15px" }}>{f.department}</p>
                 )}
-              </motion.div>
+              </FadeReveal>
             )}
 
-            {/* Decorative rule */}
-            <motion.div
-              variants={heroItem}
-              className="mt-8 h-px w-24"
-              style={{ background: "var(--accent)", opacity: 0.5 }}
-              aria-hidden="true"
-            />
-
-            {/* Role badge */}
-            <motion.div variants={heroItem} className="mt-6">
-              <span
-                className="inline-block px-3 py-1.5 text-xs font-bold uppercase tracking-widest"
-                style={{
-                  background: isDark ? "rgba(108,131,255,0.12)" : "rgba(33,75,255,0.08)",
-                  color: "var(--accent)",
-                  border: "1px solid var(--accent)",
-                  borderRadius: 0,
-                  opacity: 0.85,
-                }}
+            <FadeReveal delay={0.35}>
+              <p
+                className="mt-3 text-sm uppercase tracking-widest font-bold"
+                style={{ color: "var(--muted-fg)" }}
               >
-                Faculty Coordinator
-              </span>
-            </motion.div>
-
-            {/* Introduction — only if content is verified */}
-            {hasIntro && (
-              <motion.p
-                variants={heroItem}
-                className="lead mt-8"
-                style={{ maxWidth: "52ch" }}
-              >
-                {f.introduction}
-              </motion.p>
-            )}
-          </motion.div>
+                {f.title}
+              </p>
+            </FadeReveal>
+          </div>
 
           {/* Portrait column */}
           <motion.div
-            variants={portraitReveal}
-            initial="hidden"
-            animate="show"
-            className="w-full"
+            initial={{ opacity: 0, scale: 0.97, y: 24 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.2, 0.7, 0.2, 1], delay: 0.15 }}
           >
             <div
-              className="overflow-hidden"
               style={{
+                aspectRatio: "4/5",
                 border: "1px solid var(--border)",
-                aspectRatio: "4 / 5",
-                maxWidth: "420px",
+                overflow: "hidden",
               }}
             >
               {f.portrait && !portraitBad ? (
@@ -183,8 +144,8 @@ export default function FacultyCoordinatorPage() {
                   src={f.portrait.src}
                   alt={f.portrait.alt}
                   loading="eager"
-                  onError={() => setPortraitBad(true)}
                   className="h-full w-full object-cover object-top"
+                  onError={() => setPortraitBad(true)}
                 />
               ) : (
                 <PortraitPlaceholder name={f.name} />
@@ -194,29 +155,56 @@ export default function FacultyCoordinatorPage() {
         </div>
       </section>
 
-      {/* ── EXPERTISE ──────────────────────────────────────────────── */}
-      {hasExpertise && (
+      {/* ── INTRODUCTION ──────────────────────────────────────────── */}
+      {hasIntro && (
         <section
           className="section"
           style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
         >
-          <ScrollReveal>
-            <p className="label">Areas of Expertise</p>
-          </ScrollReveal>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {f.expertiseAreas!.map((area) => (
-              <ScrollReveal key={area} delay={0.05}>
+          <div className="grid gap-[var(--gutter)] lg:grid-cols-[1fr_1.4fr]">
+            <Reveal>
+              <p className="label accent-bar">About</p>
+              <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
+                Introduction
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p style={{ color: "var(--muted-fg)", fontSize: "16px", lineHeight: 1.75 }}>
+                {f.introduction}
+              </p>
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {/* ── EXPERTISE AREAS ───────────────────────────────────────── */}
+      {hasExpertise && (
+        <section
+          className="section"
+          style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        >
+          <Reveal>
+            <p className="label accent-bar">Areas of expertise</p>
+            <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
+              Expertise.
+            </h2>
+          </Reveal>
+          <div className="mt-10 flex flex-wrap gap-3">
+            {f.expertiseAreas!.map((area, i) => (
+              <RevealOnScroll key={area} delay={i * 0.06}>
                 <span
-                  className="inline-block px-4 py-2 text-sm font-medium"
                   style={{
-                    background: "var(--surface-muted)",
-                    border: "1px solid var(--border)",
+                    display: "inline-block",
+                    padding: "6px 16px",
+                    border: "1.5px solid var(--border)",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "13px",
                     color: "var(--fg)",
                   }}
                 >
                   {area}
                 </span>
-              </ScrollReveal>
+              </RevealOnScroll>
             ))}
           </div>
         </section>
@@ -229,7 +217,7 @@ export default function FacultyCoordinatorPage() {
           style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         >
           <ScrollReveal>
-            <p className="label">Message to Students</p>
+            <p className="label accent-bar">Message to Students</p>
           </ScrollReveal>
 
           <Reveal delay={0.08}>
@@ -270,15 +258,11 @@ export default function FacultyCoordinatorPage() {
           style={{ background: "var(--surface-muted)", borderTop: "1px solid var(--border)" }}
         >
           <Reveal>
-            <p className="label">Photography</p>
-            <h2
-              className="headline mt-3"
-              style={{ color: "var(--fg)" }}
-            >
+            <p className="label accent-bar">Photography</p>
+            <h2 className="headline mt-3" style={{ color: "var(--fg)" }}>
               Moments.
             </h2>
           </Reveal>
-
           <div className="mt-10">
             <MediaGallery images={f.gallery!} layout="editorial" />
           </div>

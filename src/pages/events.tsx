@@ -1,5 +1,4 @@
 import { useSearchParams } from "react-router-dom";
-import { PageHead } from "@/components/page";
 import { EventFeature, EventRow, QueryState } from "@/components/events";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
@@ -11,12 +10,16 @@ import {
 } from "@/lib/events";
 import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
+import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
+import { useTheme } from "@/lib/theme";
 
 export default function EventsPage() {
   usePageMeta(
     "Events — Reskilll",
     "Workshops, competitions, conversations and projects from the Reskilll community."
   );
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   const [sp, setSp] = useSearchParams();
   const { data, isLoading, error } = useEvents();
@@ -43,16 +46,59 @@ export default function EventsPage() {
 
   return (
     <>
-      <PageHead
-        label="The community calendar"
-        a="Things"
-        b="happen here."
-        text="Workshops, competitions, conversations, and projects worth showing up for."
-      />
+      {/* ── HERO ──────────────────────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--bg)" }}
+        aria-label="Events"
+      >
+        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
 
+        {/* Background sculptural element */}
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-[0.06] hidden lg:block"
+          aria-hidden="true"
+        >
+          <img
+            src={
+              isDark
+                ? "/assests/Futuristic Neon Orbital Assembly.png"
+                : "/assests/Orbiting Forms in Blue and Orange.png"
+            }
+            alt=""
+            loading="eager"
+            className="h-full w-full object-cover"
+          />
+        </div>
+
+        <div className="relative z-10 max-w-3xl">
+          <FadeReveal>
+            <p className="label accent-bar">The community calendar</p>
+          </FadeReveal>
+          <div className="mt-6">
+            <LineReveal className="display" delay={0}>
+              Things
+            </LineReveal>
+            <LineReveal
+              className="display"
+              style={{ color: "var(--accent)", fontStyle: "italic" }}
+              delay={0.1}
+            >
+              happen here.
+            </LineReveal>
+          </div>
+          <FadeReveal delay={0.3}>
+            <p className="lead" style={{ maxWidth: "54ch" }}>
+              Workshops, competitions, conversations, and projects worth showing up for.
+            </p>
+          </FadeReveal>
+        </div>
+      </section>
+
+      {/* ── FILTER + LISTING ─────────────────────────────────────── */}
       <div
         className="px-[var(--gutter)] pb-24"
-        style={{ background: "var(--bg)" }}
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       >
         {/* Demo notice */}
         <p className="label" style={{ color: "var(--muted-fg)" }}>
@@ -135,12 +181,29 @@ export default function EventsPage() {
               )
             )
           ) : (
-            <p
-              className="lead"
-              style={{ color: "var(--muted-fg)", marginTop: "32px" }}
+            <div
+              className="border p-10 text-center mt-8"
+              style={{ borderColor: "var(--border)", background: "var(--surface)" }}
             >
-              No events match. Try a different search or clear the filters.
-            </p>
+              <div className="flex justify-center mb-4" aria-hidden="true">
+                <img
+                  src={
+                    isDark
+                      ? "/assests/Futuristic Neon Orbital Assembly.png"
+                      : "/assests/Glossy Orbital Blue Sphere Sculpture.png"
+                  }
+                  alt=""
+                  loading="lazy"
+                  className="h-24 object-contain opacity-40"
+                />
+              </div>
+              <p
+                className="lead"
+                style={{ color: "var(--muted-fg)", marginTop: 0, textAlign: "center" }}
+              >
+                No events match. Try a different search or clear the filters.
+              </p>
+            </div>
           ))}
       </div>
     </>

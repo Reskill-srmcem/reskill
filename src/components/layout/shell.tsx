@@ -3,6 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
+import { ScrollProgressBar } from "@/components/ui/section-transitions";
 
 export function Shell() {
   const { pathname, hash } = useLocation();
@@ -16,7 +17,10 @@ export function Shell() {
 
   return (
     <>
-      {/* Skip to content link */}
+      {/* Scroll progress indicator — fixed bar at top of viewport */}
+      <ScrollProgressBar />
+
+      {/* Skip to content link (accessibility) */}
       <a
         href="#main"
         className="absolute z-50 p-2 text-sm font-bold no-underline"

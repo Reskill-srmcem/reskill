@@ -15,6 +15,8 @@
   /* Easing */
   --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-circ: cubic-bezier(0.85, 0, 0.15, 1);
 
   /* Light mode palette (default) */
   --color-bg:              #F4F2EC;
@@ -44,6 +46,7 @@
   --surface-muted: #E9E6DE;
   --accent:        #214BFF;
   --accent-sec:    #FF79C8;
+  --accent-lime:   #A8D000;
   --border:        #D8D4CA;
   --muted-fg:      #68665F;
   --hd-stroke:     #214BFF;   /* hand-drawn accent stroke */
@@ -54,36 +57,37 @@
   --selection-fg:  #F4F2EC;
   --scrollbar-thumb: #D8D4CA;
   --scrollbar-track: #F4F2EC;
-  --nav-bg:        #FFFFFF;
+  --nav-bg:        rgba(255,255,255,0.90);
   --nav-border:    #E9E6DE;
 
   /* Theme transition */
-  --theme-transition: background-color 0.22s var(--ease-out-soft),
-                      color 0.22s var(--ease-out-soft),
-                      border-color 0.22s var(--ease-out-soft),
-                      box-shadow 0.22s var(--ease-out-soft);
+  --theme-transition: background-color 0.3s var(--ease-out-soft),
+                      color 0.3s var(--ease-out-soft),
+                      border-color 0.3s var(--ease-out-soft),
+                      box-shadow 0.3s var(--ease-out-soft);
 }
 
 /* ---------- DARK MODE TOKENS ---------- */
 .dark {
-  --bg:            #101114;
+  --bg:            #0C0D10;
   --fg:            #F1F0EA;
-  --surface:       #191B20;
-  --surface-muted: #22252B;
-  --accent:        #6C83FF;
+  --surface:       #141619;
+  --surface-muted: #1E2026;
+  --accent:        #5570FF;
   --accent-sec:    #D6FF65;
-  --border:        #353842;
-  --muted-fg:      #A5A7B0;
+  --accent-lime:   #D6FF65;
+  --border:        #2A2D36;
+  --muted-fg:      #9298A8;
   --hd-stroke:     #D6FF65;   /* acid-lime hand-drawn strokes */
   --hd-fill:       none;
-  --shadow:        rgba(0,0,0,0.5);
-  --focus-ring:    #6C83FF;
-  --selection-bg:  #6C83FF;
-  --selection-fg:  #101114;
-  --scrollbar-thumb: #353842;
-  --scrollbar-track: #101114;
-  --nav-bg:        #191B20;
-  --nav-border:    #353842;
+  --shadow:        rgba(0,0,0,0.6);
+  --focus-ring:    #5570FF;
+  --selection-bg:  #5570FF;
+  --selection-fg:  #0C0D10;
+  --scrollbar-thumb: #2A2D36;
+  --scrollbar-track: #0C0D10;
+  --nav-bg:        rgba(20,22,25,0.92);
+  --nav-border:    #2A2D36;
 }
 
 /* ---------- GLOBAL RESET & BASE ---------- */
@@ -115,7 +119,12 @@ body {
   .gutter { padding-inline: var(--gutter); }
 
   .section {
-    padding: clamp(60px, 9vw, 130px) var(--gutter);
+    padding: clamp(64px, 9vw, 140px) var(--gutter);
+  }
+
+  /* Section with no inline padding */
+  .section-flush {
+    padding-block: clamp(64px, 9vw, 140px);
   }
 
   /* ---------- TYPOGRAPHY SCALE ---------- */
@@ -124,6 +133,13 @@ body {
   .display {
     font: 400 clamp(52px, 12.5vw, 200px) / 0.86 var(--font-serif);
     letter-spacing: -0.03em;
+    color: var(--fg);
+  }
+
+  /* Tight display for hero full-bleed treatments */
+  .display-xl {
+    font: 400 clamp(72px, 16vw, 260px) / 0.82 var(--font-serif);
+    letter-spacing: -0.04em;
     color: var(--fg);
   }
 
@@ -226,6 +242,45 @@ body {
     color: var(--fg);
     background: transparent;
   }
+
+  /* ---------- CLIP PATH MASK REVEAL ---------- */
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+  .clip-reveal-bottom {
+    clip-path: inset(100% 0 0 0);
+  }
+  .clip-visible {
+    clip-path: inset(0 0% 0 0);
+  }
+
+  /* ---------- DOMAIN CARDS ---------- */
+  .domain-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s var(--ease-out-expo);
+  }
+  .domain-card:hover {
+    transform: translateY(-4px);
+  }
+  .domain-card-img {
+    transition: transform 0.7s var(--ease-out-expo), filter 0.4s;
+    will-change: transform;
+  }
+  .domain-card:hover .domain-card-img {
+    transform: scale(1.05);
+  }
+
+  /* ---------- HOVER IMAGE ---------- */
+  .img-hover {
+    transition: transform 0.6s var(--ease-out-expo), box-shadow 0.4s;
+    will-change: transform;
+  }
+  .img-hover:hover {
+    transform: scale(1.025) translateY(-3px);
+    box-shadow: 0 24px 60px var(--shadow);
+  }
 }
 
 /* ---------- SCROLLBAR STYLING ---------- */
@@ -234,7 +289,7 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--muted-fg); }
 
-/* ---------- HERO ANIMATIONS ---------- */
+/* ---------- KEYFRAME ANIMATIONS ---------- */
 @keyframes spin-slow { to { transform: rotate(360deg); } }
 @keyframes draw-line {
   from { stroke-dashoffset: 400; }
@@ -248,9 +303,29 @@ body {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes fade-up-slow {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 @keyframes pulse-slow {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.5; }
+}
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scale-reveal {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
 }
 
 .sticker { animation: spin-slow 22s linear infinite; }
@@ -264,6 +339,12 @@ body {
   stroke-dashoffset: 400;
   animation: draw-line 1.2s 0.6s var(--ease-out-soft) forwards;
 }
+.float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
 
 /* ---------- GRID UTILITIES ---------- */
 .tech-grid {
@@ -273,10 +354,18 @@ body {
   background-size: 48px 48px;
   opacity: 0.3;
 }
-.dark .tech-grid { opacity: 0.15; }
+.dark .tech-grid { opacity: 0.12; }
+
+/* Fine grid for dark hero */
+.tech-grid-fine {
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.08;
+}
 
 /* ---------- DARK MODE SECTION OVERRIDES ---------- */
-/* Sections that are always dark-styled regardless of theme */
 .section-dark {
   background: var(--surface);
   color: var(--fg);
@@ -286,10 +375,76 @@ body {
   color: var(--fg);
 }
 
+/* Always dark section (cybersecurity, etc.) */
+.section-always-dark {
+  background: #0C0D10;
+  color: #F1F0EA;
+  --fg: #F1F0EA;
+  --muted-fg: #9298A8;
+  --border: #2A2D36;
+  --accent: #5570FF;
+  --surface-muted: #1E2026;
+}
+
+/* ---------- HOVER EFFECTS ---------- */
+.perspective-card {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Accent bar for section labels */
+.accent-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.accent-bar::before {
+  content: "";
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ---------- MARQUEE / TICKER ---------- */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.marquee-track {
+  display: inline-flex;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ---------- STAT BLOCKS ---------- */
+.stat-block {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+/* ---------- PROGRAM DOMAIN GRID ---------- */
+.domain-grid-item {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.3s, transform 0.4s var(--ease-out-expo), box-shadow 0.4s;
+  will-change: transform;
+}
+.domain-grid-item:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px var(--shadow);
+}
+
 /* ---------- REDUCED MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sticker { animation: none; }
   .draw-on, .draw-on-delay { animation: none; stroke-dashoffset: 0; }
+  .float-gentle { animation: none; }
+  .marquee-track { animation: none; }
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -305,3 +460,55 @@ body {
 /* ---------- TAILWIND DARK VARIANT BRIDGE ---------- */
 /* Our .dark class on <html> drives all Tailwind dark: variants */
 @custom-variant dark (&:is(.dark *));
+
+/* ---------- NAVBAR GLASSMORPHISM ---------- */
+header {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* ---------- HERO OVERSIZE CROP MASK ---------- */
+.hero-mask {
+  mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+}
+
+/* ---------- IMAGE EDITORIAL FRAME ---------- */
+.editorial-frame {
+  position: relative;
+}
+.editorial-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--border);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---------- TEXT CLIP MASK ---------- */
+.text-clip-reveal {
+  overflow: hidden;
+  display: block;
+}
+
+/* ---------- SECTION CONNECTOR LINE ---------- */
+.section-connector {
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--border), transparent);
+  margin: 0 auto;
+  height: 80px;
+}
+
+/* ---------- ASYMMETRIC SECTION GRID ---------- */
+.asym-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(32px, 5vw, 80px);
+}
+@media (min-width: 1024px) {
+  .asym-grid-6-4 { grid-template-columns: 6fr 4fr; }
+  .asym-grid-4-6 { grid-template-columns: 4fr 6fr; }
+  .asym-grid-7-5 { grid-template-columns: 7fr 5fr; }
+  .asym-grid-5-7 { grid-template-columns: 5fr 7fr; }
+}

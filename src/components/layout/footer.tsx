@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { nav, site } from "@/data/site";
 import { programs } from "@/data/programs";
 import { CrayonNetwork } from "@/components/ui/handdrawn";
@@ -13,7 +14,7 @@ export function Footer() {
         transition: "background-color 0.22s, border-color 0.22s",
       }}
     >
-      {/* Top brand strip */}
+      {/* Top brand strip — large editorial wordmark */}
       <div
         className="relative overflow-hidden px-[var(--gutter)] py-14"
         style={{ borderBottom: "1px solid var(--border)" }}
@@ -26,23 +27,39 @@ export function Footer() {
           <CrayonNetwork className="h-20 w-32" />
         </div>
 
-        <p
-          style={{
-            fontFamily: "var(--font-serif)",
-            fontSize: "clamp(44px, 8vw, 108px)",
-            lineHeight: 0.9,
-            letterSpacing: "-0.03em",
-            color: "var(--fg)",
-          }}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          Reskilll
-        </p>
-        <p
-          className="mt-3 max-w-[40ch]"
-          style={{ color: "var(--muted-fg)", fontSize: "16px" }}
-        >
-          {site.description}
-        </p>
+          <p
+            style={{
+              fontFamily: "var(--font-serif)",
+              fontSize: "clamp(44px, 8vw, 108px)",
+              lineHeight: 0.9,
+              letterSpacing: "-0.03em",
+              color: "var(--fg)",
+            }}
+          >
+            Reskilll
+          </p>
+          <p
+            className="mt-3 max-w-[40ch]"
+            style={{ color: "var(--muted-fg)", fontSize: "16px" }}
+          >
+            {site.description}
+          </p>
+          <div className="mt-6">
+            <Link
+              to="/events"
+              className="inline-flex items-center gap-2 px-5 py-3 no-underline text-sm font-bold uppercase tracking-widest"
+              style={{ background: "var(--accent)", color: "#fff" }}
+            >
+              Join the community
+            </Link>
+          </div>
+        </motion.div>
       </div>
 
       {/* Link grid */}
@@ -54,7 +71,7 @@ export function Footer() {
               <li key={n.to}>
                 <Link
                   to={n.to}
-                  className="no-underline transition-colors"
+                  className="no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: "var(--fg)", fontSize: "15px" }}
                 >
                   {n.label}
@@ -71,7 +88,7 @@ export function Footer() {
               <li key={p.slug}>
                 <Link
                   to={`/programs#${p.slug}`}
-                  className="no-underline transition-colors"
+                  className="no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: "var(--fg)", fontSize: "15px" }}
                 >
                   {p.name}

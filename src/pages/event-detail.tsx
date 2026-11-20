@@ -1,20 +1,23 @@
 import { Link, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import { EventRow, EventTags, QueryState } from "@/components/events";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/ui/reveal";
+import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
+import { RevealOnScroll } from "@/components/ui/section-transitions";
 import { formatEventDate } from "@/lib/date";
 import { useEvent, useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import type { EventItem } from "@/types";
 
+/* ─── DetailList ──────────────────────────────────────────────── */
 const DetailList = ({ title, items }: { title: string; items?: string[] }) =>
   items?.length ? (
-    <>
+    <RevealOnScroll>
       <h2
         className="mt-10 mb-3"
         style={{
           fontFamily: "var(--font-serif)",
-          fontSize: "clamp(24px, 3vw, 40px)",
+          fontSize: "clamp(22px, 2.6vw, 36px)",
           lineHeight: 1.05,
           color: "var(--fg)",
         }}
@@ -27,16 +30,17 @@ const DetailList = ({ title, items }: { title: string; items?: string[] }) =>
           paddingLeft: "20px",
           color: "var(--muted-fg)",
           fontSize: "15px",
-          lineHeight: 1.7,
+          lineHeight: 1.75,
         }}
       >
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
       </ul>
-    </>
+    </RevealOnScroll>
   ) : null;
 
+/* ─── Page ────────────────────────────────────────────────────── */
 export default function EventDetailPage() {
   const { slug = "" } = useParams();
   const { data: e, isLoading, error } = useEvent(slug);
@@ -47,6 +51,7 @@ export default function EventDetailPage() {
     e?.summary ?? "Event details from the Reskilll community."
   );
 
+  /* ── Loading / error ── */
   if (isLoading || error) {
     return (
       <section className="section" style={{ background: "var(--bg)" }}>
@@ -55,27 +60,51 @@ export default function EventDetailPage() {
     );
   }
 
+  /* ── Not found ── */
   if (!e) {
     return (
-      <section className="section" style={{ background: "var(--bg)" }}>
-        <h1
-          className="display"
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--bg)", minHeight: "70vh" }}
+      >
+        {/* Decorative sculpture */}
+        <div
+          className="pointer-events-none absolute right-0 top-0 h-full w-1/2 opacity-[0.04]"
+          aria-hidden="true"
+        >
+          <img
+            src="/assests/Futuristic Neon Orbital Assembly.png"
+            alt=""
+            className="h-full w-full object-contain object-right"
+            loading="eager"
+          />
+        </div>
+
+        <p className="accent-bar label" style={{ color: "var(--muted-fg)" }}>
+          404 · Event not found
+        </p>
+        <LineReveal
+          className="display mt-5"
           style={{ color: "var(--fg)" }}
         >
-          Event not
-          <br />
-          <em>found.</em>
-        </h1>
-        <p className="lead">
-          No event matches that address. It may have been removed or the URL may be incorrect.
-        </p>
-        <Button asChild className="mt-8">
-          <Link to="/events">Browse all events</Link>
-        </Button>
+          Event not found.
+        </LineReveal>
+        <FadeReveal delay={0.18}>
+          <p className="lead mt-4">
+            No event matches that address. It may have been removed or the URL
+            may be incorrect.
+          </p>
+        </FadeReveal>
+        <FadeReveal delay={0.28}>
+          <Button asChild className="mt-8">
+            <Link to="/events">Browse all events</Link>
+          </Button>
+        </FadeReveal>
       </section>
     );
   }
 
+  /* ── Related events ── */
   const related: EventItem[] = (all ?? [])
     .filter((x) => x.slug !== e.slug)
     .sort((a, b) => +(b.category === e.category) - +(a.category === e.category))
@@ -83,64 +112,101 @@ export default function EventDetailPage() {
 
   return (
     <>
-      {/* ── EVENT HEADER ─────────────────────────────────────── */}
-      <section className="section" style={{ background: "var(--bg)" }}>
-        <Reveal>
-          <EventTags e={e} />
-        </Reveal>
+      {/* ── EVENT HEADER ───────────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--bg)" }}
+      >
+        {/* Decorative background sculpture */}
+        <div
+          className="pointer-events-none absolute right-[-4%] top-[-8%] h-[120%] w-[52%] opacity-[0.045]"
+          aria-hidden="true"
+        >
+          <img
+            src="/assests/Futuristic Cyber Lock.png"
+            alt=""
+            className="h-full w-full object-contain"
+            loading="eager"
+          />
+        </div>
 
-        <Reveal delay={0.05}>
-          <h1
-            className="display mt-4"
+        {/* Category / tags */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <EventTags e={e} />
+        </motion.div>
+
+        {/* Title */}
+        <div className="mt-5">
+          <LineReveal
+            className="display"
             style={{
-              fontSize: "clamp(44px, 10vw, 144px)",
+              fontSize: "clamp(44px, 10vw, 140px)",
               color: "var(--fg)",
             }}
+            delay={0.08}
           >
             {e.title}
-          </h1>
-        </Reveal>
+          </LineReveal>
+        </div>
 
-        <Reveal delay={0.1}>
-          <p className="lead">{e.summary}</p>
+        {/* Summary + meta */}
+        <FadeReveal delay={0.22}>
+          <p className="lead mt-6">{e.summary}</p>
           <p
-            className="label mt-5"
+            className="label mt-4"
             style={{ color: "var(--muted-fg)" }}
           >
             {formatEventDate(e, true)} · {e.location ?? "Location to be announced"}
             {e.demo && " · Demonstration content, not a confirmed event"}
           </p>
-        </Reveal>
+        </FadeReveal>
       </section>
+
+      {/* ── Thin accent line ──────────────────────────────────── */}
+      <div
+        style={{
+          height: "1px",
+          background: "var(--border)",
+          margin: "0 var(--gutter)",
+        }}
+        aria-hidden="true"
+      />
 
       {/* ── EVENT BODY ─────────────────────────────────────────── */}
       <div
-        className="grid gap-[var(--gutter)] px-[var(--gutter)] pb-24 lg:grid-cols-[5fr_3fr]"
+        className="grid gap-[var(--gutter)] px-[var(--gutter)] py-16 lg:grid-cols-[5fr_3fr]"
         style={{ background: "var(--bg)" }}
       >
-        {/* Main content */}
+        {/* Main content column */}
         <div>
-          <h2
-            className="mb-3"
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(24px, 3vw, 40px)",
-              color: "var(--fg)",
-            }}
-          >
-            Overview
-          </h2>
-          <p style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
-            {e.description ?? e.summary}
-          </p>
+          <RevealOnScroll>
+            <h2
+              className="mb-4 accent-bar"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(24px, 3vw, 40px)",
+                color: "var(--fg)",
+              }}
+            >
+              Overview
+            </h2>
+            <p style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}>
+              {e.description ?? e.summary}
+            </p>
+          </RevealOnScroll>
 
           <DetailList title="What you'll learn" items={e.learn} />
           <DetailList title="Prerequisites" items={e.eligibility} />
 
+          {/* Schedule */}
           {e.schedule?.length ? (
-            <>
+            <RevealOnScroll>
               <h2
-                className="mt-10 mb-3"
+                className="mt-12 mb-4 accent-bar"
                 style={{
                   fontFamily: "var(--font-serif)",
                   fontSize: "clamp(24px, 3vw, 40px)",
@@ -149,32 +215,41 @@ export default function EventDetailPage() {
               >
                 Schedule
               </h2>
-              <ul
-                style={{
-                  listStyle: "none",
-                  padding: 0,
-                  color: "var(--muted-fg)",
-                  fontSize: "15px",
-                }}
-              >
-                {e.schedule.map((s) => (
-                  <li key={s.time} className="py-2 rule">
+              <ul style={{ listStyle: "none", padding: 0, fontSize: "15px" }}>
+                {e.schedule.map((s, i) => (
+                  <motion.li
+                    key={s.time}
+                    className="py-3 rule"
+                    initial={{ opacity: 0, x: -12 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{
+                      duration: 0.5,
+                      delay: i * 0.06,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    style={{ color: "var(--muted-fg)" }}
+                  >
                     <b
                       style={{
                         fontFamily: "var(--font-mono)",
-                        fontSize: "13px",
+                        fontSize: "12px",
                         color: "var(--accent)",
+                        display: "inline-block",
+                        minWidth: "72px",
+                        marginRight: "12px",
                       }}
                     >
                       {s.time}
-                    </b>{" "}
+                    </b>
                     {s.title}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </>
+            </RevealOnScroll>
           ) : null}
 
+          {/* Speakers */}
           {e.speakers?.length ? (
             <DetailList
               title="Speakers"
@@ -186,52 +261,92 @@ export default function EventDetailPage() {
         </div>
 
         {/* Sidebar */}
-        <aside
-          className="self-start p-7"
-          style={{
-            background: "var(--surface-muted)",
-            border: "1px solid var(--border)",
-          }}
-        >
-          <h2
+        <aside className="self-start">
+          {/* Decorative sculpture in sidebar */}
+          <div
+            className="pointer-events-none mb-6 overflow-hidden"
+            aria-hidden="true"
             style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(28px, 3.5vw, 42px)",
-              color: "var(--fg)",
-              lineHeight: 1.0,
+              borderRadius: "2px",
+              border: "1px solid var(--border)",
+              background: "var(--surface)",
+              padding: "24px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              height: "180px",
             }}
           >
-            Registration
-          </h2>
-
-          {e.registrationUrl ? (
-            <Button asChild className="mt-5 w-full">
-              <a href={e.registrationUrl}>Register now</a>
-            </Button>
-          ) : (
-            <>
-              <p
-                className="my-4"
-                style={{ color: "var(--muted-fg)", fontSize: "15px" }}
-              >
-                Registration opening soon. Nothing can be submitted from this page yet.
-              </p>
-              <Button disabled className="w-full">
-                Registration opening soon
-              </Button>
-            </>
-          )}
-
-          <div className="mt-6 space-y-2" style={{ fontSize: "13px", color: "var(--muted-fg)" }}>
-            <p>
-              <span style={{ fontFamily: "var(--font-mono)" }}>Format:</span>{" "}
-              {e.format}
-            </p>
-            <p>
-              <span style={{ fontFamily: "var(--font-mono)" }}>Status:</span>{" "}
-              {e.status}
-            </p>
+            <img
+              src="/assests/Futuristic Neon Orbital Assembly.png"
+              alt=""
+              className="h-full w-auto object-contain opacity-60"
+              loading="lazy"
+            />
           </div>
+
+          {/* Registration box */}
+          <motion.div
+            className="p-7"
+            style={{
+              background: "var(--surface-muted)",
+              border: "1px solid var(--border)",
+            }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h2
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(26px, 3vw, 38px)",
+                color: "var(--fg)",
+                lineHeight: 1.05,
+              }}
+            >
+              Registration
+            </h2>
+
+            {e.registrationUrl ? (
+              <Button asChild className="mt-5 w-full">
+                <a
+                  href={e.registrationUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Register now
+                </a>
+              </Button>
+            ) : (
+              <>
+                <p
+                  className="my-4"
+                  style={{ color: "var(--muted-fg)", fontSize: "15px" }}
+                >
+                  Registration opening soon. Nothing can be submitted from this
+                  page yet.
+                </p>
+                <Button disabled className="w-full">
+                  Registration opening soon
+                </Button>
+              </>
+            )}
+
+            <div
+              className="mt-6 space-y-2"
+              style={{ fontSize: "13px", color: "var(--muted-fg)" }}
+            >
+              <p>
+                <span style={{ fontFamily: "var(--font-mono)" }}>Format:</span>{" "}
+                {e.format}
+              </p>
+              <p>
+                <span style={{ fontFamily: "var(--font-mono)" }}>Status:</span>{" "}
+                {e.status}
+              </p>
+            </div>
+          </motion.div>
         </aside>
       </div>
 
@@ -244,19 +359,26 @@ export default function EventDetailPage() {
             borderTop: "1px solid var(--border)",
           }}
         >
-          <h2
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "clamp(32px, 5vw, 60px)",
-              color: "var(--fg)",
-              lineHeight: 1.0,
-            }}
-          >
-            Related events
-          </h2>
-          {related.map((r) => (
-            <EventRow key={r.id} e={r} />
-          ))}
+          <RevealOnScroll>
+            <h2
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 5vw, 60px)",
+                color: "var(--fg)",
+                lineHeight: 1.0,
+              }}
+            >
+              Related{" "}
+              <em style={{ fontStyle: "italic" }}>events</em>
+            </h2>
+          </RevealOnScroll>
+          <div className="mt-8">
+            {related.map((r, i) => (
+              <RevealOnScroll key={r.id} delay={i * 0.1}>
+                <EventRow e={r} />
+              </RevealOnScroll>
+            ))}
+          </div>
         </section>
       )}
     </>
