@@ -1,4 +1,5 @@
 import { useSearchParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import { EventFeature, EventRow, QueryState } from "@/components/events";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
@@ -12,6 +13,8 @@ import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { useTheme } from "@/lib/theme";
+
+const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
 export default function EventsPage() {
   usePageMeta(
@@ -48,30 +51,82 @@ export default function EventsPage() {
     <>
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
+        className="section-hero relative overflow-hidden"
         style={{ background: "var(--bg)" }}
         aria-label="Events"
       >
         <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
 
-        {/* Background sculptural element */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-[0.06] hidden lg:block"
+        {/* Large floating sculptural object — right side */}
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Neon Orbital Assembly.png"
+            : "Orbiting Forms in Blue and Orange.png")}
+          alt=""
           aria-hidden="true"
-        >
-          <img
-            src={
-              isDark
-                ? "/assests/Futuristic Neon Orbital Assembly.png"
-                : "/assests/Orbiting Forms in Blue and Orange.png"
-            }
-            alt=""
-            loading="eager"
-            className="h-full w-full object-cover"
-          />
-        </div>
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "-4%",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "clamp(320px, 36vw, 560px)",
+            opacity: isDark ? 0.32 : 0.28,
+            zIndex: 1,
+          }}
+          initial={{ opacity: 0, x: 60, scale: 0.9 }}
+          animate={{
+            opacity: isDark ? 0.32 : 0.28,
+            x: 0,
+            scale: 1,
+            y: ["-50%", "calc(-50% - 18px)", "-50%"],
+            rotate: [0, 2, 0],
+          }}
+          transition={{
+            opacity: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            x: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            scale: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.1 },
+            rotate: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.1 },
+          }}
+          draggable={false}
+        />
 
-        <div className="relative z-10 max-w-3xl">
+        {/* Small accent floating top-right corner */}
+        <motion.img
+          src={cut(isDark
+            ? "Neon Geometric Sci-Fi Sculpture.png"
+            : "Glossy Blue Ring with Chrome Sphere.png")}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden xl:block"
+          style={{
+            position: "absolute",
+            right: "5%",
+            top: "8%",
+            width: "clamp(80px, 8vw, 120px)",
+            opacity: isDark ? 0.5 : 0.35,
+            zIndex: 2,
+          }}
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={{
+            opacity: isDark ? 0.5 : 0.35,
+            scale: 1,
+            y: [0, -10, 0],
+            rotate: [0, -6, 0],
+          }}
+          transition={{
+            opacity: { duration: 0.8, delay: 0.6 },
+            scale: { duration: 0.8, delay: 0.6 },
+            y: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.4 },
+            rotate: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.4 },
+          }}
+          draggable={false}
+        />
+
+        <div className="relative max-w-3xl" style={{ zIndex: 10 }}>
           <FadeReveal>
             <p className="label accent-bar">The community calendar</p>
           </FadeReveal>
@@ -97,7 +152,7 @@ export default function EventsPage() {
 
       {/* ── FILTER + LISTING ─────────────────────────────────────── */}
       <div
-        className="px-[var(--gutter)] pb-24"
+        className="px-[var(--gutter)] pb-16"
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       >
         {/* Demo notice */}
@@ -182,21 +237,31 @@ export default function EventsPage() {
             )
           ) : (
             <div
-              className="border p-10 text-center mt-8"
-              style={{ borderColor: "var(--border)", background: "var(--surface)" }}
+              className="relative overflow-hidden mt-8"
+              style={{
+                border: "1px solid var(--border)",
+                background: "var(--surface)",
+                padding: "clamp(48px, 8vw, 96px) 32px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "24px",
+              }}
             >
-              <div className="flex justify-center mb-4" aria-hidden="true">
-                <img
-                  src={
-                    isDark
-                      ? "/assests/Futuristic Neon Orbital Assembly.png"
-                      : "/assests/Glossy Orbital Blue Sphere Sculpture.png"
-                  }
-                  alt=""
-                  loading="lazy"
-                  className="h-24 object-contain opacity-40"
-                />
-              </div>
+              {/* Floating sculpture in empty state */}
+              <motion.img
+                src={cut(isDark
+                  ? "Futuristic Neon Orbital Assembly.png"
+                  : "Glossy Orbital Blue Sphere Sculpture.png")}
+                alt=""
+                aria-hidden="true"
+                loading="lazy"
+                className="select-none object-contain"
+                style={{ width: "clamp(100px, 14vw, 180px)", opacity: 0.5 }}
+                animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                draggable={false}
+              />
               <p
                 className="lead"
                 style={{ color: "var(--muted-fg)", marginTop: 0, textAlign: "center" }}

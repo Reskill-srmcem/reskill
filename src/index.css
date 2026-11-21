@@ -118,13 +118,24 @@ body {
 @layer components {
   .gutter { padding-inline: var(--gutter); }
 
+  /* Primary section — intentional breathing room */
   .section {
-    padding: clamp(64px, 9vw, 140px) var(--gutter);
+    padding: clamp(48px, 6vw, 96px) var(--gutter);
+  }
+
+  /* Hero sections — full dramatic height */
+  .section-hero {
+    padding: clamp(72px, 10vw, 140px) var(--gutter);
+  }
+
+  /* Compact sections — tighter content blocks */
+  .section-compact {
+    padding: clamp(32px, 4vw, 64px) var(--gutter);
   }
 
   /* Section with no inline padding */
   .section-flush {
-    padding-block: clamp(64px, 9vw, 140px);
+    padding-block: clamp(48px, 6vw, 96px);
   }
 
   /* ---------- TYPOGRAPHY SCALE ---------- */
@@ -512,3 +523,393 @@ header {
   .asym-grid-7-5 { grid-template-columns: 7fr 5fr; }
   .asym-grid-5-7 { grid-template-columns: 5fr 7fr; }
 }
+
+/* ============================================================
+   FLUID CURSOR SYSTEM
+   ============================================================ */
+
+/* Hide native cursor on desktop when fluid cursor is active */
+@media (pointer: fine) {
+  .fluid-cursor-active,
+  .fluid-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Fluid cursor canvas — fixed overlay, never intercepts clicks */
+#fluid-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: normal;
+}
+
+/* ============================================================
+   ENHANCED BUTTON INTERACTIONS
+   ============================================================ */
+
+/* Magnetic button wrapper */
+.btn-magnetic {
+  position: relative;
+  display: inline-flex;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Button fill sweep animation */
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  transform: translateX(-101%);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+.btn-sweep:hover::before { transform: translateX(0); }
+
+/* ============================================================
+   ENHANCED IMAGE INTERACTIONS
+   ============================================================ */
+
+/* Image tilt card — cursor-responsive */
+.img-tilt-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+/* Layered image composition */
+.img-stack {
+  position: relative;
+  display: grid;
+}
+.img-stack > * { grid-area: 1 / 1; }
+.img-stack-offset {
+  transform: translate(24px, 24px);
+  opacity: 0.6;
+  z-index: 0;
+}
+.img-stack-main {
+  z-index: 1;
+  transform: translate(-8px, -8px);
+}
+
+/* ============================================================
+   ENHANCED DOMAIN CARDS
+   ============================================================ */
+.domain-card-img {
+  transition: transform 0.7s var(--ease-out-expo), filter 0.4s;
+  will-change: transform;
+}
+.domain-grid-item:hover .domain-card-img {
+  transform: scale(1.1) translateY(-4px);
+}
+
+/* ============================================================
+   SECTION VISUAL SEPARATORS
+   ============================================================ */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border) 20%, var(--border) 80%, transparent);
+}
+
+/* Full-bleed image section */
+.section-full-bleed {
+  padding: 0;
+  overflow: hidden;
+}
+.section-full-bleed > img,
+.section-full-bleed > video {
+  width: 100%;
+  display: block;
+}
+
+/* ============================================================
+   OVERSIZE PULL-QUOTE
+   ============================================================ */
+.pullquote {
+  font: 400 clamp(28px, 4vw, 56px) / 1.15 var(--font-serif);
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  border-left: 3px solid var(--accent);
+  padding-left: clamp(20px, 3vw, 48px);
+}
+
+/* ============================================================
+   EDITORIAL NUMBER ANNOTATION
+   ============================================================ */
+.editorial-num {
+  font: 400 clamp(80px, 12vw, 180px) / 0.85 var(--font-serif);
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  opacity: 0.12;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ============================================================
+   FLOATING BADGE / TAG
+   ============================================================ */
+.float-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font: 700 10px/1 var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-fg);
+  backdrop-filter: blur(8px);
+}
+
+/* ============================================================
+   CURSOR STATE SIGNALS (data attributes on interactive els)
+   ============================================================ */
+[data-cursor="link"]:hover { cursor: none; }
+[data-cursor="button"]:hover { cursor: none; }
+[data-cursor="image"]:hover { cursor: none; }
+
+/* Hide native cursor sitewide when fluid cursor active,
+   but NOT on form fields (keep text/pointer for usability) */
+.fluid-cursor-active body { cursor: none; }
+.fluid-cursor-active *:not(input):not(textarea):not(select):not([contenteditable]) {
+  cursor: none !important;
+}
+.fluid-cursor-active input,
+.fluid-cursor-active textarea,
+.fluid-cursor-active select,
+.fluid-cursor-active [contenteditable] {
+  cursor: text !important;
+}
+
+/* ============================================================
+   KEYFRAME ADDITIONS
+   ============================================================ */
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(20px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(20px) rotate(-360deg); }
+}
+@keyframes morph-blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50%       { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+.morph-blob {
+  animation: morph-blob 8s ease-in-out infinite;
+}
+.orbit-slow {
+  animation: orbit 12s linear infinite;
+}
+
+
+
+/* ============================================================
+   2.5D FLOATING OBJECT SYSTEM — RESKILLL IMMERSIVE LAYER
+   ============================================================ */
+
+/* Base for all floating objects */
+.float-obj {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform;
+  transform-style: preserve-3d;
+  user-select: none;
+}
+
+/* Drop shadow system — themed */
+.float-shadow-sm  { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.20)); }
+.float-shadow-md  { filter: drop-shadow(0 16px 48px rgba(0,0,0,0.28)); }
+.float-shadow-lg  { filter: drop-shadow(0 32px 80px rgba(0,0,0,0.38)); }
+.dark .float-shadow-sm { filter: drop-shadow(0 8px 24px rgba(0,0,0,0.55)); }
+.dark .float-shadow-md { filter: drop-shadow(0 16px 48px rgba(0,0,0,0.70)); }
+.dark .float-shadow-lg { filter: drop-shadow(0 32px 80px rgba(0,0,0,0.85)); }
+
+/* Depth layer z-indexes for compositions */
+.layer-back  { z-index: 0; }
+.layer-mid   { z-index: 1; }
+.layer-fore  { z-index: 2; }
+.layer-top   { z-index: 3; }
+
+/* ── Float animations ── */
+@keyframes float-a {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-16px) rotate(1.5deg); }
+  66%       { transform: translateY(-6px) rotate(-0.8deg); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  40%       { transform: translateY(-20px) rotate(-1.8deg); }
+  70%       { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes float-c {
+  0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+  50%       { transform: translateY(-12px) scale(1.025) rotate(1.5deg); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes drift-x {
+  0%, 100% { transform: translateX(0px) translateY(0px); }
+  30%       { transform: translateX(12px) translateY(-8px); }
+  60%       { transform: translateX(-8px) translateY(-14px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: var(--glow-opacity, 0.08); }
+  50%       { opacity: calc(var(--glow-opacity, 0.08) * 1.8); }
+}
+
+.animate-float-a   { animation: float-a 7s ease-in-out infinite; }
+.animate-float-b   { animation: float-b 9s ease-in-out infinite; }
+.animate-float-c   { animation: float-c 6s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 24s linear infinite; }
+.animate-drift     { animation: drift-x 11s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+
+/* Stagger helpers */
+.anim-delay-1 { animation-delay: 1s; }
+.anim-delay-2 { animation-delay: 2s; }
+.anim-delay-3 { animation-delay: 3s; }
+.anim-delay-4 { animation-delay: 4s; }
+.anim-delay-5 { animation-delay: 5s; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-a,
+  .animate-float-b,
+  .animate-float-c,
+  .animate-spin-slow,
+  .animate-drift,
+  .animate-pulse-glow {
+    animation: none !important;
+  }
+}
+
+/* ── Depth scene containers ── */
+.depth-scene {
+  position: relative;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+/* ── Mesh gradient backgrounds ── */
+.mesh-bg-blue {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 50%, rgba(33,75,255,0.09) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 55% at 85% 20%, rgba(33,75,255,0.05) 0%, transparent 70%),
+    var(--bg);
+}
+.dark .mesh-bg-blue {
+  background:
+    radial-gradient(ellipse 55% 45% at 15% 50%, rgba(85,112,255,0.13) 0%, transparent 70%),
+    radial-gradient(ellipse 35% 55% at 85% 20%, rgba(214,255,101,0.07) 0%, transparent 70%),
+    var(--bg);
+}
+
+/* Warm ambient glow for light mode hero */
+.ambient-glow-warm {
+  background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(255,121,200,0.07) 0%, transparent 65%),
+              radial-gradient(ellipse 50% 50% at 30% 50%, rgba(33,75,255,0.06) 0%, transparent 65%);
+}
+.dark .ambient-glow-warm {
+  background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(214,255,101,0.06) 0%, transparent 65%),
+              radial-gradient(ellipse 50% 50% at 30% 50%, rgba(85,112,255,0.10) 0%, transparent 65%);
+}
+
+/* ── Object glow halos ── */
+.obj-glow-blue {
+  filter: drop-shadow(0 0 40px rgba(33,75,255,0.35)) drop-shadow(0 20px 60px rgba(0,0,0,0.25));
+}
+.dark .obj-glow-blue {
+  filter: drop-shadow(0 0 50px rgba(85,112,255,0.4)) drop-shadow(0 20px 60px rgba(0,0,0,0.7));
+}
+.obj-glow-lime {
+  filter: drop-shadow(0 0 40px rgba(214,255,101,0.4)) drop-shadow(0 16px 48px rgba(0,0,0,0.5));
+}
+
+/* ── Typography ── */
+.text-outline {
+  -webkit-text-stroke: 1.5px currentColor;
+  color: transparent;
+}
+
+/* ── Domain cards v2 ── */
+.domain-card-v2 {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.5s cubic-bezier(0.16,1,0.3,1), box-shadow 0.5s;
+}
+.domain-card-v2:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 56px rgba(0,0,0,0.11), 0 2px 8px rgba(0,0,0,0.06);
+}
+.dark .domain-card-v2:hover {
+  box-shadow: 0 20px 56px rgba(0,0,0,0.55);
+}
+.domain-card-v2 .obj-layer {
+  transition: transform 0.65s cubic-bezier(0.16,1,0.3,1), filter 0.4s;
+}
+.domain-card-v2:hover .obj-layer {
+  transform: translateY(-10px) scale(1.06);
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.25));
+}
+.dark .domain-card-v2:hover .obj-layer {
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.65));
+}
+
+/* ── Section geometry ── */
+.section-overlap-top {
+  margin-top: -4rem;
+  padding-top: calc(clamp(48px, 6vw, 96px) + 4rem);
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Cinematic full-bleed hero ── */
+.hero-stage {
+  position: relative;
+  overflow: visible;
+  min-height: calc(100svh - 64px);
+  display: flex;
+  align-items: center;
+}
+
+/* ── Object entrance keyframes ── */
+@keyframes obj-enter-right {
+  from { opacity: 0; transform: translateX(60px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes obj-enter-left {
+  from { opacity: 0; transform: translateX(-60px) scale(0.9); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes obj-rise {
+  from { opacity: 0; transform: translateY(80px) scale(0.88); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ── Marquee enhanced ── */
+.marquee-track {
+  --marquee-gap: 3rem;
+  display: flex;
+  gap: var(--marquee-gap);
+  white-space: nowrap;
+}
+
+/* ── Utility: overflow-visible override for floating objects ── */
+.overflow-visible-important { overflow: visible !important; }

@@ -31,6 +31,7 @@ export function EventRow({ e }: { e: EventItem }) {
     <Reveal>
       <Link
         to={`/events/${e.slug}`}
+        data-cursor="link"
         className="group rule block no-underline py-6"
         style={{ color: "var(--fg)" }}
       >
@@ -90,6 +91,7 @@ export function EventRow({ e }: { e: EventItem }) {
 export const EventFeature = ({ e }: { e: EventItem }) => (
   <Link
     to={`/events/${e.slug}`}
+    data-cursor="link"
     className="group mb-4 block no-underline"
     style={{
       background: "var(--accent)",

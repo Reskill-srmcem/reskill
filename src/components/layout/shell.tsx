@@ -4,10 +4,14 @@ import { motion } from "framer-motion";
 import { Navbar } from "./navbar";
 import { Footer } from "./footer";
 import { ScrollProgressBar } from "@/components/ui/section-transitions";
+import { FluidCursor } from "@/components/ui/fluid-cursor";
+import { useTheme } from "@/lib/theme";
 
 export function Shell() {
   const { pathname, hash } = useLocation();
   const main = useRef<HTMLElement>(null);
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
@@ -17,6 +21,9 @@ export function Shell() {
 
   return (
     <>
+      {/* Global fluid cursor — WebGL, pointer-events:none */}
+      <FluidCursor isDark={isDark} />
+
       {/* Scroll progress indicator — fixed bar at top of viewport */}
       <ScrollProgressBar />
 

@@ -53,7 +53,8 @@ export function Footer() {
           <div className="mt-6">
             <Link
               to="/events"
-              className="inline-flex items-center gap-2 px-5 py-3 no-underline text-sm font-bold uppercase tracking-widest"
+              data-cursor="button"
+              className="inline-flex items-center gap-2 px-5 py-3 no-underline text-sm font-bold uppercase tracking-widest btn-sweep relative overflow-hidden"
               style={{ background: "var(--accent)", color: "#fff" }}
             >
               Join the community
@@ -71,6 +72,7 @@ export function Footer() {
               <li key={n.to}>
                 <Link
                   to={n.to}
+                  data-cursor="link"
                   className="no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: "var(--fg)", fontSize: "15px" }}
                 >
@@ -88,6 +90,7 @@ export function Footer() {
               <li key={p.slug}>
                 <Link
                   to={`/programs#${p.slug}`}
+                  data-cursor="link"
                   className="no-underline transition-colors hover:text-[var(--accent)]"
                   style={{ color: "var(--fg)", fontSize: "15px" }}
                 >
@@ -112,7 +115,7 @@ export function Footer() {
             </li>
             {site.social.map((s) => (
               <li key={s.url}>
-                <a href={s.url} style={{ color: "var(--fg)" }}>{s.label}</a>
+                <a href={s.url} data-cursor="link" style={{ color: "var(--fg)", textDecoration: "none" }} className="transition-colors hover:text-[var(--accent)]">{s.label}</a>
               </li>
             ))}
             {site.social.length === 0 && (

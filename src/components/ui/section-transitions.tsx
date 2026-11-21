@@ -157,6 +157,7 @@ export function MarqueeStrip({
       )}
       style={{ borderColor: "var(--border)" }}
       aria-hidden="true"
+      data-cursor="interactive"
     >
       <motion.div
         className="flex gap-12 whitespace-nowrap"
@@ -207,7 +208,7 @@ export function ScrollTriggeredScale({
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={{ opacity: 0, scale: 0.95 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] }}
@@ -225,7 +226,7 @@ export function RevealOnScroll({
   children,
   className,
   delay = 0,
-  y = 32,
+  y = 20,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -237,7 +238,7 @@ export function RevealOnScroll({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.7, delay, ease: [0.2, 0.7, 0.2, 1] }}
     >
       {children}

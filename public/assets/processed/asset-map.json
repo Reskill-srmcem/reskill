@@ -1,0 +1,226 @@
+[
+  {
+    "filename": "Chrome and Cobalt Fluid Sculpture.png",
+    "original_path": "/assests/Chrome and Cobalt Fluid Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Chrome and Cobalt Fluid Sculpture.png",
+    "status": "success",
+    "output_size_kb": 2173,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Chrome Orb with Blue Orbit Ring.png",
+    "original_path": "/assests/Chrome Orb with Blue Orbit Ring.png",
+    "processed_path": "/assets/processed/cutouts/Chrome Orb with Blue Orbit Ring.png",
+    "status": "success",
+    "output_size_kb": 1659,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Cobalt Glass Geometric Sculpture.png",
+    "original_path": "/assests/Cobalt Glass Geometric Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Cobalt Glass Geometric Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1943,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Cobalt Loop with Tangerine Sphere.png",
+    "original_path": "/assests/Cobalt Loop with Tangerine Sphere.png",
+    "processed_path": "/assets/processed/cutouts/Cobalt Loop with Tangerine Sphere.png",
+    "status": "success",
+    "output_size_kb": 2100,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Cobalt Ribbon in Warm Minimalism.png",
+    "original_path": "/assests/Cobalt Ribbon in Warm Minimalism.png",
+    "processed_path": "/assets/processed/cutouts/Cobalt Ribbon in Warm Minimalism.png",
+    "status": "success",
+    "output_size_kb": 1962,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Exploded Chrome and Cobalt Glass Sculpture.png",
+    "original_path": "/assests/Exploded Chrome and Cobalt Glass Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Exploded Chrome and Cobalt Glass Sculpture.png",
+    "status": "success",
+    "output_size_kb": 2357,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Floating Blue Chrome Glass Cube.png",
+    "original_path": "/assests/Floating Blue Chrome Glass Cube.png",
+    "processed_path": "/assets/processed/cutouts/Floating Blue Chrome Glass Cube.png",
+    "status": "success",
+    "output_size_kb": 2002,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Blue Helix Sculpture.png",
+    "original_path": "/assests/Futuristic Blue Helix Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Blue Helix Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1953,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Blue Ribbon Sculpture.png",
+    "original_path": "/assests/Futuristic Blue Ribbon Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Blue Ribbon Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1888,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Chrome Cube Sculpture.png",
+    "original_path": "/assests/Futuristic Chrome Cube Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Chrome Cube Sculpture.png",
+    "status": "success",
+    "output_size_kb": 2333,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Chrome Shield Emblem.png",
+    "original_path": "/assests/Futuristic Chrome Shield Emblem.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Chrome Shield Emblem.png",
+    "status": "success",
+    "output_size_kb": 2449,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Cobalt and Lime Glass Vortex.png",
+    "original_path": "/assests/Futuristic Cobalt and Lime Glass Vortex.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Cobalt and Lime Glass Vortex.png",
+    "status": "success",
+    "output_size_kb": 2580,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Neon Cybersecurity Lock.png",
+    "original_path": "/assests/Futuristic Neon Cybersecurity Lock.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Neon Cybersecurity Lock.png",
+    "status": "success",
+    "output_size_kb": 1945,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Futuristic Neon Orbital Assembly.png",
+    "original_path": "/assests/Futuristic Neon Orbital Assembly.png",
+    "processed_path": "/assets/processed/cutouts/Futuristic Neon Orbital Assembly.png",
+    "status": "success",
+    "output_size_kb": 2273,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Geometric Blue and Orange Sculpture.png",
+    "original_path": "/assests/Geometric Blue and Orange Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Geometric Blue and Orange Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1839,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Abstract Book Sculpture.png",
+    "original_path": "/assests/Glossy Abstract Book Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Abstract Book Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1963,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Blue Abstract Sculpture Landscape.png",
+    "original_path": "/assests/Glossy Blue Abstract Sculpture Landscape.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Blue Abstract Sculpture Landscape.png",
+    "status": "success",
+    "output_size_kb": 1773,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Blue Ring with Chrome Sphere.png",
+    "original_path": "/assests/Glossy Blue Ring with Chrome Sphere.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Blue Ring with Chrome Sphere.png",
+    "status": "success",
+    "output_size_kb": 1677,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Cobalt Bridge Sculpture.png",
+    "original_path": "/assests/Glossy Cobalt Bridge Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Cobalt Bridge Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1917,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Geometric Progression Sculpture.png",
+    "original_path": "/assests/Glossy Geometric Progression Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Geometric Progression Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1772,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glossy Orbital Blue Sphere Sculpture.png",
+    "original_path": "/assests/Glossy Orbital Blue Sphere Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Glossy Orbital Blue Sphere Sculpture.png",
+    "status": "success",
+    "output_size_kb": 2051,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Glowing Blue Network Globe.png",
+    "original_path": "/assests/Glowing Blue Network Globe.png",
+    "processed_path": "/assets/processed/cutouts/Glowing Blue Network Globe.png",
+    "status": "success",
+    "output_size_kb": 2700,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Neon Blue Maze with Green Pathways.png",
+    "original_path": "/assests/Neon Blue Maze with Green Pathways.png",
+    "processed_path": "/assets/processed/cutouts/Neon Blue Maze with Green Pathways.png",
+    "status": "success",
+    "output_size_kb": 2487,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Neon Geometric Sci-Fi Sculpture.png",
+    "original_path": "/assests/Neon Geometric Sci-Fi Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Neon Geometric Sci-Fi Sculpture.png",
+    "status": "success",
+    "output_size_kb": 2328,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Neon Lime Network Lattice.png",
+    "original_path": "/assests/Neon Lime Network Lattice.png",
+    "processed_path": "/assets/processed/cutouts/Neon Lime Network Lattice.png",
+    "status": "success",
+    "output_size_kb": 2417,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Orbiting Forms in Blue and Orange.png",
+    "original_path": "/assests/Orbiting Forms in Blue and Orange.png",
+    "processed_path": "/assets/processed/cutouts/Orbiting Forms in Blue and Orange.png",
+    "status": "success",
+    "output_size_kb": 1729,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Reflective Geometric Molecular Sculpture.png",
+    "original_path": "/assests/Reflective Geometric Molecular Sculpture.png",
+    "processed_path": "/assets/processed/cutouts/Reflective Geometric Molecular Sculpture.png",
+    "status": "success",
+    "output_size_kb": 1889,
+    "notes": "Background removed via luminance threshold + color sampling"
+  },
+  {
+    "filename": "Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "original_path": "/assests/Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "processed_path": "/assets/processed/cutouts/Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "status": "success",
+    "output_size_kb": 1707,
+    "notes": "Background removed via luminance threshold + color sampling"
+  }
+]

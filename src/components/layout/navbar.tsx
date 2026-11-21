@@ -74,6 +74,7 @@ export function Navbar() {
               key={n.to}
               to={n.to}
               className="navlink"
+              data-cursor="link"
             >
               {n.label}
             </NavLink>

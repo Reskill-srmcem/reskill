@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { CTA } from "@/components/page";
-import { Reveal } from "@/components/ui/reveal";
 import { CrayonShield, CrayonLock, CrayonMagnify, CrayonTerminal, CrayonFlag, CrayonNetwork } from "@/components/ui/handdrawn";
 import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
 import { AnimatedNotebook } from "@/components/ui/animated-notebook";
@@ -11,39 +11,41 @@ import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, ScrollTriggeredScale } from "@/components/ui/section-transitions";
 
+const cut = (name: string) => `/assets/processed/cutouts/${name}`;
+
 // Crayon illustrations mapped to each program
 const programIcons = [CrayonShield, CrayonLock, CrayonMagnify, CrayonTerminal, CrayonFlag, CrayonNetwork];
 
 // Editorial sculptural images for each program
 const programVisuals: Record<string, { light: string; dark: string; alt: string }> = {
   "cybersecurity-fundamentals": {
-    light: "/assests/Futuristic Chrome Shield Emblem.png",
-    dark: "/assests/Futuristic Neon Cybersecurity Lock.png",
+    light: cut("Futuristic Chrome Shield Emblem.png"),
+    dark: cut("Futuristic Neon Cybersecurity Lock.png"),
     alt: "Cybersecurity shield emblem",
   },
   "security-workshops": {
-    light: "/assests/Cobalt Glass Geometric Sculpture.png",
-    dark: "/assests/Neon Geometric Sci-Fi Sculpture.png",
+    light: cut("Cobalt Glass Geometric Sculpture.png"),
+    dark: cut("Neon Geometric Sci-Fi Sculpture.png"),
     alt: "Abstract geometric sculpture representing structured learning",
   },
   "reasoning-aptitude": {
-    light: "/assests/Glossy Geometric Progression Sculpture.png",
-    dark: "/assests/Reflective Geometric Molecular Sculpture.png",
+    light: cut("Glossy Geometric Progression Sculpture.png"),
+    dark: cut("Reflective Geometric Molecular Sculpture.png"),
     alt: "Geometric progression sculpture",
   },
   "webinars-showcases": {
-    light: "/assests/Glossy Blue Ring with Chrome Sphere.png",
-    dark: "/assests/Glowing Blue Network Globe.png",
+    light: cut("Glossy Blue Ring with Chrome Sphere.png"),
+    dark: cut("Glowing Blue Network Globe.png"),
     alt: "Abstract sphere representing presentations and webinars",
   },
   "hackathons-builds": {
-    light: "/assests/Geometric Blue and Orange Sculpture.png",
-    dark: "/assests/Orbiting Forms in Blue and Orange.png",
+    light: cut("Geometric Blue and Orange Sculpture.png"),
+    dark: cut("Orbiting Forms in Blue and Orange.png"),
     alt: "Abstract geometric forms representing collaborative building",
   },
   "capture-the-flag": {
-    light: "/assests/Futuristic Blue Ribbon Sculpture.png",
-    dark: "/assests/Neon Lime Network Lattice.png",
+    light: cut("Futuristic Blue Ribbon Sculpture.png"),
+    dark: cut("Neon Lime Network Lattice.png"),
     alt: "Abstract ribbon sculpture representing CTF challenges",
   },
 };
@@ -60,32 +62,56 @@ export default function ProgramsPage() {
     <>
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+        className="section-hero relative"
+        style={{ background: "var(--bg)", overflow: "visible" }}
       >
         <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
-        <div className="relative z-10 max-w-3xl">
-          <FadeReveal>
-            <p className="label accent-bar">What we explore</p>
-          </FadeReveal>
-          <div className="mt-6">
-            <LineReveal className="display" delay={0}>
-              Six ways
-            </LineReveal>
-            <LineReveal
-              className="display"
-              style={{ color: "var(--accent)", fontStyle: "italic" }}
-              delay={0.1}
-            >
-              to level up.
-            </LineReveal>
+        <div className="pointer-events-none absolute inset-0 mesh-bg-blue" aria-hidden="true" />
+
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.55fr]" style={{ overflow: "visible" }}>
+          <div className="max-w-3xl">
+            <FadeReveal>
+              <p className="label accent-bar">What we explore</p>
+            </FadeReveal>
+            <div className="mt-6">
+              <LineReveal className="display" delay={0}>
+                Six ways
+              </LineReveal>
+              <LineReveal
+                className="display"
+                style={{ color: "var(--accent)", fontStyle: "italic" }}
+                delay={0.1}
+              >
+                to level up.
+              </LineReveal>
+            </div>
+            <FadeReveal delay={0.3}>
+              <p className="lead" style={{ maxWidth: "54ch" }}>
+                Choose a direction, develop practical skills, and turn curiosity
+                into something you can demonstrate.
+              </p>
+            </FadeReveal>
           </div>
-          <FadeReveal delay={0.3}>
-            <p className="lead" style={{ maxWidth: "54ch" }}>
-              Choose a direction, develop practical skills, and turn curiosity
-              into something you can demonstrate.
-            </p>
-          </FadeReveal>
+
+          {/* Hero floating object */}
+          <div className="relative hidden lg:block" style={{ overflow: "visible" }}>
+            <motion.img
+              src={isDark ? cut("Futuristic Cobalt and Lime Glass Vortex.png") : cut("Exploded Chrome and Cobalt Glass Sculpture.png")}
+              alt=""
+              loading="eager"
+              draggable={false}
+              className="w-full object-contain select-none"
+              style={{
+                maxHeight: "420px",
+                filter: isDark
+                  ? "drop-shadow(0 0 50px rgba(85,112,255,0.35)) drop-shadow(0 24px 64px rgba(0,0,0,0.7))"
+                  : "drop-shadow(0 0 30px rgba(33,75,255,0.18)) drop-shadow(0 20px 56px rgba(0,0,0,0.14))",
+              }}
+              animate={{ y: [0, -14, -4, 0], rotate: [0, 1.5, -0.8, 0] }}
+              transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+              aria-hidden="true"
+            />
+          </div>
         </div>
       </section>
 
@@ -102,9 +128,9 @@ export default function ProgramsPage() {
             <RevealOnScroll key={p.slug} delay={0.05}>
               <article
                 id={p.slug}
-                className="rule grid gap-8 py-12 lg:grid-cols-[1fr_2fr] lg:gap-16"
+                className="rule grid gap-8 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16"
               >
-                {/* Number + name column */}
+                {/* Number + name + floating visual column */}
                 <div className="flex flex-col justify-between">
                   <div>
                     <p
@@ -133,14 +159,24 @@ export default function ProgramsPage() {
                     </h2>
                   </div>
 
-                  {/* Sculptural visual */}
+                  {/* Sculptural floating visual — no box, just the object */}
                   {visual && (
-                    <div className="mt-6 max-w-[180px] hidden lg:block" aria-hidden="true">
-                      <img
+                    <div className="mt-6 hidden lg:flex items-center justify-start" aria-hidden="true" data-cursor="image" style={{ overflow: "visible" }}>
+                      <motion.img
                         src={isDark ? visual.dark : visual.light}
                         alt={visual.alt}
                         loading="lazy"
-                        className="w-full object-contain max-h-40"
+                        draggable={false}
+                        className="object-contain select-none"
+                        style={{
+                          maxWidth: "280px",
+                          maxHeight: "240px",
+                          filter: isDark
+                            ? "drop-shadow(0 16px 48px rgba(0,0,0,0.6))"
+                            : "drop-shadow(0 12px 36px rgba(0,0,0,0.16))",
+                        }}
+                        animate={{ y: [0, -10, 0] }}
+                        transition={{ duration: 7 + idx, repeat: Infinity, ease: "easeInOut", delay: idx * 0.5 }}
                       />
                     </div>
                   )}
@@ -188,12 +224,13 @@ export default function ProgramsPage() {
                     {p.eventCategory ? (
                       <Link
                         className="ulink"
+                        data-cursor="link"
                         to={`/events?category=${p.eventCategory}`}
                       >
                         See related events
                       </Link>
                     ) : (
-                      <Link className="ulink" to="/contact">
+                      <Link className="ulink" data-cursor="link" to="/contact">
                         Ask about this program
                       </Link>
                     )}

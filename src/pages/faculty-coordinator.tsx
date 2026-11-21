@@ -11,6 +11,8 @@ import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll } from "@/components/ui/section-transitions";
 
+const cut = (name: string) => `/assets/processed/cutouts/${name}`;
+
 /** Elegant portrait placeholder — monogram on textured background */
 function PortraitPlaceholder({ name }: { name: string }) {
   const initial = name.split(" ").map((w) => w[0]).join("").slice(0, 2).toUpperCase();
@@ -68,26 +70,75 @@ export default function FacultyCoordinatorPage() {
     <>
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
+        className="section-hero relative overflow-hidden"
         style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)" }}
         aria-labelledby="faculty-name"
       >
-        {/* Background decorative sculptural element */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-full w-1/4 opacity-[0.07] hidden lg:block"
+        {/* Floating accent — upper right, behind portrait */}
+        <motion.img
+          src={cut(isDark
+            ? "Reflective Geometric Molecular Sculpture.png"
+            : "Cobalt Glass Geometric Sculpture.png")}
+          alt=""
           aria-hidden="true"
-        >
-          <img
-            src={
-              isDark
-                ? "/assests/Reflective Geometric Molecular Sculpture.png"
-                : "/assests/Cobalt Glass Geometric Sculpture.png"
-            }
-            alt=""
-            loading="eager"
-            className="h-full w-full object-cover"
-          />
-        </div>
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden xl:block"
+          style={{
+            position: "absolute",
+            right: "2%",
+            top: "4%",
+            width: "clamp(80px, 8vw, 120px)",
+            opacity: isDark ? 0.45 : 0.3,
+            zIndex: 1,
+          }}
+          initial={{ opacity: 0, scale: 0.7, rotate: -20 }}
+          animate={{
+            opacity: isDark ? 0.45 : 0.3,
+            scale: 1,
+            rotate: 0,
+            y: [0, -12, 0],
+          }}
+          transition={{
+            opacity: { duration: 0.9, delay: 0.4 },
+            scale: { duration: 0.9, delay: 0.4 },
+            rotate: { duration: 0.9, delay: 0.4 },
+            y: { duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.3 },
+          }}
+          draggable={false}
+        />
+
+        {/* Floating accent — lower left corner */}
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Neon Cybersecurity Lock.png"
+            : "Chrome Orb with Blue Orbit Ring.png")}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            left: "1%",
+            bottom: "5%",
+            width: "clamp(70px, 7vw, 100px)",
+            opacity: isDark ? 0.4 : 0.22,
+            zIndex: 1,
+          }}
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{
+            opacity: isDark ? 0.4 : 0.22,
+            scale: 1,
+            y: [0, -10, 0],
+            rotate: [0, 6, 0],
+          }}
+          transition={{
+            opacity: { duration: 0.8, delay: 0.6 },
+            scale: { duration: 0.8, delay: 0.6 },
+            y: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 },
+            rotate: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.6 },
+          }}
+          draggable={false}
+        />
 
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.75fr] lg:gap-16 xl:gap-24 relative z-10">
           {/* Text column */}
@@ -100,7 +151,7 @@ export default function FacultyCoordinatorPage() {
 
             <div className="mt-5">
               <LineReveal className="display" delay={0.05}>
-                {f.name}
+                <span id="faculty-name">{f.name}</span>
               </LineReveal>
             </div>
 
@@ -158,10 +209,33 @@ export default function FacultyCoordinatorPage() {
       {/* ── INTRODUCTION ──────────────────────────────────────────── */}
       {hasIntro && (
         <section
-          className="section"
+          className="section relative overflow-hidden"
           style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
         >
-          <div className="grid gap-[var(--gutter)] lg:grid-cols-[1fr_1.4fr]">
+          {/* Floating accent for introduction section */}
+          <motion.img
+            src={cut(isDark
+              ? "Glossy Blue Abstract Sculpture Landscape.png"
+              : "Glossy Cobalt Bridge Sculpture.png")}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none select-none object-contain hidden lg:block"
+            style={{
+              position: "absolute",
+              right: "3%",
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: "clamp(100px, 11vw, 160px)",
+              opacity: isDark ? 0.3 : 0.18,
+              zIndex: 0,
+            }}
+            animate={{ y: ["-50%", "calc(-50% - 14px)", "-50%"], rotate: [0, 3, 0] }}
+            transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+            draggable={false}
+          />
+
+          <div className="relative z-10 grid gap-[var(--gutter)] lg:grid-cols-[0.4fr_1fr]">
             <Reveal>
               <p className="label accent-bar">About</p>
               <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
@@ -180,32 +254,67 @@ export default function FacultyCoordinatorPage() {
       {/* ── EXPERTISE AREAS ───────────────────────────────────────── */}
       {hasExpertise && (
         <section
-          className="section"
+          className="section-compact relative overflow-hidden"
           style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         >
-          <Reveal>
-            <p className="label accent-bar">Areas of expertise</p>
-            <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
-              Expertise.
-            </h2>
-          </Reveal>
-          <div className="mt-10 flex flex-wrap gap-3">
-            {f.expertiseAreas!.map((area, i) => (
-              <RevealOnScroll key={area} delay={i * 0.06}>
-                <span
-                  style={{
-                    display: "inline-block",
-                    padding: "6px 16px",
-                    border: "1.5px solid var(--border)",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: "13px",
-                    color: "var(--fg)",
-                  }}
-                >
-                  {area}
-                </span>
-              </RevealOnScroll>
-            ))}
+          {/* Floating molecular sculpture — expertise section */}
+          <motion.img
+            src={cut(isDark
+              ? "Neon Geometric Sci-Fi Sculpture.png"
+              : "Geometric Blue and Orange Sculpture.png")}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none select-none object-contain hidden lg:block"
+            style={{
+              position: "absolute",
+              right: "2%",
+              bottom: "10%",
+              width: "clamp(90px, 10vw, 140px)",
+              opacity: isDark ? 0.38 : 0.22,
+              zIndex: 0,
+            }}
+            animate={{ y: [0, -12, 0], rotate: [0, -4, 0] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut" }}
+            draggable={false}
+          />
+
+          <div className="relative z-10">
+            <Reveal>
+              <p className="label accent-bar">Areas of expertise</p>
+              <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
+                Expertise.
+              </h2>
+            </Reveal>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {f.expertiseAreas!.map((area, i) => (
+                <RevealOnScroll key={area} delay={i * 0.06}>
+                  <span
+                    data-cursor="interactive"
+                    style={{
+                      display: "inline-block",
+                      padding: "6px 16px",
+                      border: "1.5px solid var(--border)",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "13px",
+                      color: "var(--fg)",
+                      transition: "border-color 0.2s, color 0.2s",
+                      cursor: "default",
+                    }}
+                    onMouseEnter={(e) => {
+                      (e.currentTarget as HTMLElement).style.borderColor = "var(--accent)";
+                      (e.currentTarget as HTMLElement).style.color = "var(--accent)";
+                    }}
+                    onMouseLeave={(e) => {
+                      (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+                      (e.currentTarget as HTMLElement).style.color = "var(--fg)";
+                    }}
+                  >
+                    {area}
+                  </span>
+                </RevealOnScroll>
+              ))}
+            </div>
           </div>
         </section>
       )}
@@ -213,41 +322,66 @@ export default function FacultyCoordinatorPage() {
       {/* ── MESSAGE TO STUDENTS ───────────────────────────────────── */}
       {hasMessage && (
         <section
-          className="section"
+          className="section-compact relative overflow-hidden"
           style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         >
-          <ScrollReveal>
-            <p className="label accent-bar">Message to Students</p>
-          </ScrollReveal>
+          {/* Floating sculptural accent — quote section */}
+          <motion.img
+            src={cut(isDark
+              ? "Futuristic Blue Helix Sculpture.png"
+              : "Futuristic Blue Ribbon Sculpture.png")}
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            className="pointer-events-none select-none object-contain hidden lg:block"
+            style={{
+              position: "absolute",
+              left: "2%",
+              top: "50%",
+              transform: "translateY(-50%)",
+              width: "clamp(80px, 9vw, 130px)",
+              opacity: isDark ? 0.35 : 0.2,
+              zIndex: 0,
+            }}
+            animate={{ y: ["-50%", "calc(-50% - 10px)", "-50%"], rotate: [0, 2, 0] }}
+            transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+            draggable={false}
+          />
 
-          <Reveal delay={0.08}>
-            <blockquote
-              className="mt-8"
-              style={{
-                borderLeft: `4px solid var(--accent)`,
-                paddingLeft: "clamp(20px, 3vw, 48px)",
-                maxWidth: "72ch",
-              }}
-            >
-              <p
+          <div className="relative z-10">
+            <ScrollReveal>
+              <p className="label accent-bar">Message to Students</p>
+            </ScrollReveal>
+
+            <Reveal delay={0.08}>
+              <blockquote
+                className="mt-8"
                 style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(22px, 2.8vw, 36px)",
-                  lineHeight: 1.35,
-                  color: "var(--fg)",
-                  fontStyle: "italic",
+                  borderLeft: `4px solid var(--accent)`,
+                  paddingLeft: "clamp(20px, 3vw, 48px)",
+                  maxWidth: "72ch",
                 }}
               >
-                "{f.messageToStudents}"
-              </p>
-              <footer
-                className="mt-5"
-                style={{ color: "var(--muted-fg)", fontSize: "14px", fontStyle: "normal" }}
-              >
-                — {f.name}, {f.title}
-              </footer>
-            </blockquote>
-          </Reveal>
+                <p
+                  style={{
+                    fontFamily: "var(--font-serif)",
+                    fontSize: "clamp(22px, 2.8vw, 36px)",
+                    lineHeight: 1.35,
+                    color: "var(--fg)",
+                    fontStyle: "italic",
+                  }}
+                >
+                  "{f.messageToStudents}"
+                </p>
+                <footer
+                  className="mt-5"
+                  style={{ color: "var(--muted-fg)", fontSize: "14px", fontStyle: "normal" }}
+                >
+                  — {f.name}, {f.title}
+                </footer>
+              </blockquote>
+            </Reveal>
+          </div>
         </section>
       )}
 
@@ -271,10 +405,33 @@ export default function FacultyCoordinatorPage() {
 
       {/* ── CLOSING ───────────────────────────────────────────────── */}
       <section
-        className="section"
+        className="section relative overflow-hidden"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
       >
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        {/* Floating accent — closing section */}
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Chrome Cube Sculpture.png"
+            : "Floating Blue Chrome Glass Cube.png")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "4%",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "clamp(100px, 12vw, 160px)",
+            opacity: isDark ? 0.35 : 0.2,
+            zIndex: 0,
+          }}
+          animate={{ y: ["-50%", "calc(-50% - 16px)", "-50%"], rotate: [0, -3, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          draggable={false}
+        />
+
+        <div className="relative z-10 grid gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <h2 className="headline" style={{ color: "var(--fg)" }}>
               Guided learning.
@@ -293,6 +450,7 @@ export default function FacultyCoordinatorPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/about"
+                data-cursor="link"
                 className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider no-underline transition-colors"
                 style={{ color: "var(--accent)" }}
               >
@@ -303,6 +461,7 @@ export default function FacultyCoordinatorPage() {
               </Link>
               <Link
                 to="/team"
+                data-cursor="link"
                 className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wider no-underline transition-colors"
                 style={{ color: "var(--muted-fg)" }}
               >

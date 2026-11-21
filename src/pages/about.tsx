@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { CTA } from "@/components/page";
-import { Reveal } from "@/components/ui/reveal";
 import { HandBracket, CrayonShield } from "@/components/ui/handdrawn";
 import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
 import { MEDIA_ASSETS } from "@/data/media-assets";
@@ -10,6 +10,9 @@ import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, MarqueeStrip, ScrollTriggeredScale } from "@/components/ui/section-transitions";
 import { ParallaxLayer } from "@/components/ui/parallax-section";
+
+const cut = (name: string) => `/assets/processed/cutouts/${name}`;
+const orig = (name: string) => `/assests/${name}`;
 
 const principles = [
   ["Learn in public", "Ask questions and share what you're working through. Confusion is part of the process."],
@@ -29,67 +32,109 @@ export default function AboutPage() {
     <>
       {/* ── HERO ──────────────────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+        className="section-hero relative"
+        style={{ background: "var(--bg)", overflow: "visible" }}
         aria-label="About Reskilll"
       >
         {/* Background grid */}
         <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
 
-        {/* Background sculptural element */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 h-full w-1/3 opacity-[0.07] hidden lg:block"
-          aria-hidden="true"
-        >
-          <img
-            src={
-              isDark
-                ? "/assests/Futuristic Cobalt and Lime Glass Vortex.png"
-                : "/assests/Chrome and Cobalt Fluid Sculpture.png"
-            }
-            alt=""
-            loading="eager"
-            className="h-full w-full object-cover"
-          />
-        </div>
+        {/* Mesh gradient ambient light */}
+        <div className="pointer-events-none absolute inset-0 mesh-bg-blue" aria-hidden="true" />
 
-        {/* Hand-drawn decoration */}
-        <div
-          className="pointer-events-none absolute top-0 right-[var(--gutter)] hidden lg:block"
-          aria-hidden="true"
-        >
-          {isDark ? (
-            <CrayonShield className="h-28 w-24 opacity-30" />
-          ) : (
-            <HandBracket className="h-24 w-6 opacity-30" />
-          )}
-        </div>
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.6fr]" style={{ overflow: "visible" }}>
+          <div>
+            <FadeReveal>
+              <p className="label accent-bar">About the community</p>
+            </FadeReveal>
 
-        <div className="relative z-10 max-w-4xl">
-          <FadeReveal>
-            <p className="label accent-bar">About the community</p>
-          </FadeReveal>
+            <div className="mt-6">
+              <LineReveal className="display" delay={0}>
+                We are
+              </LineReveal>
+              <LineReveal
+                className="display"
+                delay={0.1}
+                style={{ color: "var(--accent)", fontStyle: "italic" }}
+              >
+                builders.
+              </LineReveal>
+            </div>
 
-          <div className="mt-6">
-            <LineReveal className="display" delay={0}>
-              We are
-            </LineReveal>
-            <LineReveal
-              className="display"
-              delay={0.1}
-              style={{ color: "var(--accent)", fontStyle: "italic" }}
-            >
-              builders.
-            </LineReveal>
+            <FadeReveal delay={0.3}>
+              <p className="lead" style={{ maxWidth: "58ch" }}>
+                Reskilll is a student-led technology community built around practical
+                skills, hands-on experimentation, and peer learning. We exist because
+                real ability comes from doing, not observing.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <Link to="/programs" className="ulink" data-cursor="link">
+                  Explore programs →
+                </Link>
+                <Link to="/team" className="ulink" data-cursor="link">
+                  Meet the team →
+                </Link>
+              </div>
+            </FadeReveal>
           </div>
 
-          <FadeReveal delay={0.3}>
-            <p className="lead" style={{ maxWidth: "58ch" }}>
-              Reskilll is a student-led technology community built around practical
-              skills, hands-on experimentation, and peer learning. We exist because
-              real ability comes from doing, not observing.
-            </p>
+          {/* Right column: large floating 2.5D object */}
+          <div className="hidden lg:block" style={{ overflow: "visible" }}>
+          <FadeReveal delay={0.2}>
+            <div className="relative" style={{ overflow: "visible" }}>
+              {/* Primary large floating object — no box, just the cutout */}
+              <motion.img
+                src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Cobalt Ribbon in Warm Minimalism.png")}
+                alt={isDark ? "Abstract neon network maze" : "Abstract cobalt ribbon sculpture"}
+                loading="eager"
+                draggable={false}
+                className="w-full object-contain select-none"
+                style={{
+                  maxHeight: "500px",
+                  filter: isDark
+                    ? "drop-shadow(0 0 50px rgba(85,112,255,0.35)) drop-shadow(0 24px 64px rgba(0,0,0,0.65))"
+                    : "drop-shadow(0 0 32px rgba(33,75,255,0.18)) drop-shadow(0 20px 56px rgba(0,0,0,0.14))",
+                }}
+                animate={{ y: [0, -16, -6, 0], rotate: [0, 1, -0.6, 0] }}
+                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                data-cursor="image"
+              />
+
+              {/* Small rotating accent behind */}
+              <div
+                className="pointer-events-none absolute -bottom-4 -right-4 z-[-1]"
+                aria-hidden="true"
+              >
+                <motion.img
+                  src={cut("Futuristic Blue Helix Sculpture.png")}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                  className="object-contain select-none"
+                  style={{
+                    width: "90px",
+                    opacity: 0.6,
+                    filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))",
+                  }}
+                  animate={{ rotate: [0, 360] }}
+                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                />
+              </div>
+
+              {/* Hand-drawn decoration */}
+              <div
+                className="pointer-events-none absolute top-8 right-0 hidden lg:block"
+                aria-hidden="true"
+              >
+                {isDark ? (
+                  <CrayonShield className="h-20 w-16 opacity-25" />
+                ) : (
+                  <HandBracket className="h-20 w-5 opacity-25" />
+                )}
+              </div>
+            </div>
           </FadeReveal>
+          </div>
         </div>
       </section>
 
@@ -119,20 +164,18 @@ export default function AboutPage() {
               <p className="lead" style={{ marginTop: "1rem" }}>
                 We believe technical ability grows through experimenting, getting
                 things wrong, working with others, and showing up consistently —
-                not through slides alone. The curriculum is built around doing,
-                and doing it properly.
+                not through slides alone.
               </p>
               <p className="mt-4 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
                 Like modular components locking together, each participant brings
                 a different perspective — whether in systems architecture, defensive
-                analysis, or product design. Together, the community builds
-                cohesive capability.
+                analysis, or product design.
               </p>
             </FadeReveal>
           </div>
 
           <ScrollTriggeredScale delay={0.15}>
-            <div className="w-full">
+            <div className="w-full" data-cursor="image">
               <ThemeAwareVideo
                 asset={MEDIA_ASSETS.geometricShapes}
                 withAccentCorner={true}
@@ -146,40 +189,49 @@ export default function AboutPage() {
 
       {/* ── OUR MISSION ──────────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
-        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        className="section relative"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)", overflow: "visible" }}
         aria-label="Our mission"
       >
-        {/* Background abstract visual */}
-        <div
-          className="pointer-events-none absolute left-0 top-0 h-full w-1/3 opacity-[0.06] hidden lg:block"
-          aria-hidden="true"
-        >
-          <img
-            src="/assests/Reflective Geometric Molecular Sculpture.png"
-            alt=""
-            loading="lazy"
-            className="h-full w-full object-cover"
-          />
-        </div>
-
         <div className="relative z-10 grid gap-[var(--gutter)] lg:grid-cols-[0.9fr_1.1fr]">
           <ScrollTriggeredScale delay={0.1} className="lg:order-2">
-            <div className="relative">
-              <img
-                src={
-                  isDark
-                    ? "/assests/Neon Blue Maze with Green Pathways.png"
-                    : "/assests/Cobalt Ribbon in Warm Minimalism.png"
-                }
-                alt={
-                  isDark
-                    ? "Abstract neon blue network maze illustration"
-                    : "Abstract cobalt ribbon sculpture in warm minimalism"
-                }
+            <div className="relative" data-cursor="image" style={{ overflow: "visible" }}>
+              {/* Primary floating object — no box */}
+              <motion.img
+                src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Cobalt Ribbon in Warm Minimalism.png")}
+                alt={isDark ? "Abstract neon blue network maze" : "Abstract cobalt ribbon sculpture"}
                 loading="lazy"
-                className="w-full max-h-96 object-contain"
+                draggable={false}
+                className="w-full object-contain select-none"
+                style={{
+                  maxHeight: "420px",
+                  filter: isDark
+                    ? "drop-shadow(0 24px 64px rgba(0,0,0,0.6))"
+                    : "drop-shadow(0 20px 56px rgba(0,0,0,0.14))",
+                }}
+                animate={{ y: [0, -12, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
               />
+              {/* Floating accent top-right */}
+              <div
+                className="pointer-events-none absolute -top-6 -right-6 hidden lg:block"
+                aria-hidden="true"
+              >
+                <motion.img
+                  src={cut("Glossy Cobalt Bridge Sculpture.png")}
+                  alt=""
+                  loading="lazy"
+                  draggable={false}
+                  className="object-contain select-none"
+                  style={{
+                    width: "90px",
+                    opacity: 0.65,
+                    filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.25))",
+                  }}
+                  animate={{ y: [0, -8, 0] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
             </div>
           </ScrollTriggeredScale>
 
@@ -217,51 +269,55 @@ export default function AboutPage() {
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
         aria-label="Our principles"
       >
-        <FadeReveal>
-          <p className="label accent-bar">How we operate</p>
-        </FadeReveal>
-        <div className="mt-5">
-          <LineReveal className="headline" delay={0.05}>
-            Four things we
-          </LineReveal>
-          <LineReveal
-            className="headline"
-            style={{ fontStyle: "italic" }}
-            delay={0.15}
-          >
-            believe deeply.
-          </LineReveal>
-        </div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] items-start">
+          <div>
+            <FadeReveal>
+              <p className="label accent-bar">How we operate</p>
+            </FadeReveal>
+            <div className="mt-5">
+              <LineReveal className="headline" delay={0.05}>
+                Four things we
+              </LineReveal>
+              <LineReveal
+                className="headline"
+                style={{ fontStyle: "italic" }}
+                delay={0.15}
+              >
+                believe deeply.
+              </LineReveal>
+            </div>
+          </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {principles.map(([title, body], i) => (
-            <RevealOnScroll key={title} delay={i * 0.08}>
-              <div className="rule pt-5 h-full">
-                <span
-                  className="mono text-[11px]"
-                  style={{ color: "var(--accent)" }}
-                  aria-hidden="true"
-                >
-                  0{i + 1}
-                </span>
-                <h3
-                  className="mt-3"
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "clamp(20px, 2.5vw, 28px)",
-                    lineHeight: 1.1,
-                    letterSpacing: "-0.01em",
-                    color: "var(--fg)",
-                  }}
-                >
-                  {title}
-                </h3>
-                <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
-                  {body}
-                </p>
-              </div>
-            </RevealOnScroll>
-          ))}
+          <div className="grid gap-6 sm:grid-cols-2">
+            {principles.map(([title, body], i) => (
+              <RevealOnScroll key={title} delay={i * 0.08}>
+                <div className="rule pt-5 h-full">
+                  <span
+                    className="mono text-[11px]"
+                    style={{ color: "var(--accent)" }}
+                    aria-hidden="true"
+                  >
+                    0{i + 1}
+                  </span>
+                  <h3
+                    className="mt-3"
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(20px, 2.5vw, 28px)",
+                      lineHeight: 1.1,
+                      letterSpacing: "-0.01em",
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
+                    {body}
+                  </p>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -271,36 +327,39 @@ export default function AboutPage() {
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         aria-label="Programs overview"
       >
-        <FadeReveal>
-          <p className="label accent-bar">What we offer</p>
-        </FadeReveal>
-        <div className="mt-5 flex items-end justify-between gap-6 flex-wrap">
+        <div className="flex items-end justify-between gap-6 flex-wrap">
           <div>
-            <LineReveal className="headline" delay={0.05}>
-              Six programs.
-            </LineReveal>
-            <LineReveal
-              className="headline"
-              style={{ fontStyle: "italic" }}
-              delay={0.15}
-            >
-              One direction.
-            </LineReveal>
+            <FadeReveal>
+              <p className="label accent-bar">What we offer</p>
+            </FadeReveal>
+            <div className="mt-5">
+              <LineReveal className="headline" delay={0.05}>
+                Six programs.
+              </LineReveal>
+              <LineReveal
+                className="headline"
+                style={{ fontStyle: "italic" }}
+                delay={0.15}
+              >
+                One direction.
+              </LineReveal>
+            </div>
           </div>
           <FadeReveal delay={0.2}>
-            <Link to="/programs" className="ulink shrink-0">
+            <Link to="/programs" className="ulink shrink-0" data-cursor="link">
               View all programs →
             </Link>
           </FadeReveal>
         </div>
 
-        <div className="mt-10 space-y-3">
+        <div className="mt-8 space-y-2">
           {programs.map((p, i) => (
             <RevealOnScroll key={p.slug} delay={i * 0.05}>
               <Link
                 to={`/programs#${p.slug}`}
-                className="group flex items-center gap-6 p-5 no-underline border transition-colors"
+                className="group flex items-center gap-6 p-5 no-underline border transition-all duration-200"
                 style={{ background: "var(--surface)", borderColor: "var(--border)" }}
+                data-cursor="link"
               >
                 <span className="shrink-0 font-mono text-xs font-bold" style={{ color: "var(--accent)" }}>
                   0{p.n}
@@ -330,10 +389,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── LEARNING JOURNEY ─────────────────────────────────────── */}
-      <MarqueeStrip
-        items={journey}
-        speed={18}
-      />
+      <MarqueeStrip items={journey} speed={18} />
 
       <CTA title="Start somewhere." />
     </>

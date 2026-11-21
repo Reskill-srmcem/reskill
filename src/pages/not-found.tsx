@@ -9,7 +9,7 @@ export default function NotFoundPage() {
 
   return (
     <section
-      className="section relative overflow-hidden"
+      className="section-hero relative overflow-hidden"
       style={{ background: "var(--bg)", minHeight: "80vh" }}
     >
       {/* ── Background decorative sculpture ─────────────────── */}
@@ -90,10 +90,10 @@ export default function NotFoundPage() {
         {/* CTA */}
         <FadeReveal delay={0.44}>
           <div className="mt-10 flex flex-wrap gap-4">
-            <Button asChild>
+            <Button asChild data-cursor="button">
               <Link to="/">Back to home</Link>
             </Button>
-            <Button asChild variant="outline">
+            <Button asChild variant="outline" data-cursor="button">
               <Link to="/events">Browse events</Link>
             </Button>
           </div>

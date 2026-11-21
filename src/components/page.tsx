@@ -105,7 +105,7 @@ export const CTA = ({
       aria-hidden="true"
     >
       <img
-        src="/assests/Geometric Shapes and Forms.png"
+        src="/assests/Geometric Blue and Orange Sculpture.png"
         alt=""
         className="h-full w-full object-contain"
         loading="lazy"
@@ -146,11 +146,11 @@ export const CTA = ({
     {/* Buttons */}
     <FadeReveal delay={0.3}>
       <div className="mt-10 flex flex-wrap gap-3.5">
-        <Button asChild>
-          <Link to="/events">Explore upcoming events</Link>
+        <Button asChild magnetic>
+          <Link to="/events" data-cursor="button">Explore upcoming events</Link>
         </Button>
         <Button asChild variant="outline">
-          <Link to="/contact">Get in touch</Link>
+          <Link to="/contact" data-cursor="button">Get in touch</Link>
         </Button>
       </div>
     </FadeReveal>

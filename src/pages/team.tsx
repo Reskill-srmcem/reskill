@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { CTA, PageHead } from "@/components/page";
+import { CTA } from "@/components/page";
 import { Reveal } from "@/components/ui/reveal";
-import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ResponsiveImage } from "@/components/ui/image";
 import { CrayonFlag, CrayonShield } from "@/components/ui/handdrawn";
 import { team } from "@/data/team";
@@ -12,6 +11,8 @@ import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll } from "@/components/ui/section-transitions";
+
+const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
 export default function TeamPage() {
   usePageMeta(
@@ -27,218 +28,353 @@ export default function TeamPage() {
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
+      {/* ── HERO + FEATURED LEADS (combined, no dead gap) ─────── */}
       <section
-        className="section relative overflow-hidden"
+        className="section-hero relative overflow-hidden"
         style={{ background: "var(--bg)" }}
       >
         <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
-        <div className="relative z-10 max-w-3xl">
-          <FadeReveal>
-            <p className="label accent-bar">The people behind the community</p>
-          </FadeReveal>
-          <div className="mt-6">
-            <LineReveal className="display" delay={0}>
-              Eight roles.
-            </LineReveal>
-            <LineReveal
-              className="display"
-              style={{ color: "var(--accent)", fontStyle: "italic" }}
-              delay={0.1}
-            >
-              One community.
-            </LineReveal>
-          </div>
-          <FadeReveal delay={0.3}>
-            <p className="lead" style={{ maxWidth: "54ch" }}>
-              Meet the team building the spaces, experiences, and opportunities
-              that help students learn by doing.
-            </p>
-          </FadeReveal>
-        </div>
-      </section>
 
-      {/* ── FEATURED: LEAD + CAMPUS AMBASSADOR ───────────────────── */}
-      <section
-        className="grid gap-x-6 gap-y-16 px-[var(--gutter)] pb-12 pt-4 lg:grid-cols-12"
-        style={{ background: "var(--bg)" }}
-        aria-label="Featured leadership"
-      >
-        {/* Lead — prominent */}
-        {lead && (
-          <Reveal className={cn("group", lead.className)}>
-            <article>
-              <ResponsiveImage
-                src={lead.photo?.src}
-                alt={lead.photo?.alt ?? `Portrait of ${lead.name}`}
-                ratio={lead.ratio}
-                label={lead.name?.[0] ?? "S"}
-              />
-              <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                {isDark && (
-                  <div className="pointer-events-none mb-2 opacity-40" aria-hidden="true">
-                    <CrayonShield className="h-8 w-7" />
+        {/* Large floating sculptural element — right side */}
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Cobalt and Lime Glass Vortex.png"
+            : "Glossy Blue Abstract Sculpture Landscape.png")}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "-5%",
+            top: "50%",
+            transform: "translateY(-50%)",
+            width: "clamp(300px, 34vw, 540px)",
+            opacity: isDark ? 0.3 : 0.26,
+            zIndex: 1,
+          }}
+          initial={{ opacity: 0, x: 60, scale: 0.9 }}
+          animate={{
+            opacity: isDark ? 0.3 : 0.26,
+            x: 0,
+            scale: 1,
+            y: ["-50%", "calc(-50% - 16px)", "-50%"],
+            rotate: [0, 1.5, 0],
+          }}
+          transition={{
+            opacity: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            x: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            scale: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.1 },
+            rotate: { duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1.1 },
+          }}
+          draggable={false}
+        />
+
+        {/* Small accent floating top corner */}
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Neon Cybersecurity Lock.png"
+            : "Chrome Orb with Blue Orbit Ring.png")}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          className="pointer-events-none select-none object-contain hidden xl:block"
+          style={{
+            position: "absolute",
+            right: "12%",
+            top: "6%",
+            width: "clamp(70px, 7vw, 100px)",
+            opacity: isDark ? 0.55 : 0.35,
+            zIndex: 2,
+          }}
+          initial={{ opacity: 0, scale: 0.7, rotate: -15 }}
+          animate={{
+            opacity: isDark ? 0.55 : 0.35,
+            scale: 1,
+            rotate: 0,
+            y: [0, -10, 0],
+          }}
+          transition={{
+            opacity: { duration: 0.8, delay: 0.5 },
+            scale: { duration: 0.8, delay: 0.5 },
+            rotate: { duration: 0.8, delay: 0.5 },
+            y: { duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 1.3 },
+          }}
+          draggable={false}
+        />
+
+        <div className="relative z-10">
+          {/* Page heading */}
+          <div className="max-w-3xl">
+            <FadeReveal>
+              <p className="label accent-bar">The people behind the community</p>
+            </FadeReveal>
+            <div className="mt-6">
+              <LineReveal className="display" delay={0}>
+                Eight roles.
+              </LineReveal>
+              <LineReveal
+                className="display"
+                delay={0.1}
+                style={{ color: "var(--accent)", fontStyle: "italic" }}
+              >
+                One community.
+              </LineReveal>
+            </div>
+            <FadeReveal delay={0.3}>
+              <p className="lead" style={{ maxWidth: "54ch" }}>
+                Meet the team building the spaces, experiences, and opportunities
+                that help students learn by doing.
+              </p>
+            </FadeReveal>
+          </div>
+
+          {/* Featured: lead + ambassador — integrated into hero section */}
+          <div className="mt-14 grid gap-x-6 gap-y-14 lg:grid-cols-12">
+            {/* Lead — prominent */}
+            {lead && (
+              <Reveal className={cn("group", lead.className)}>
+                <article>
+                  <ResponsiveImage
+                    src={lead.photo?.src}
+                    alt={lead.photo?.alt ?? `Portrait of ${lead.name}`}
+                    ratio={lead.ratio}
+                    label={lead.name?.[0] ?? "S"}
+                  />
+                  <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+                    {isDark && (
+                      <div className="pointer-events-none mb-2 opacity-40" aria-hidden="true">
+                        <CrayonShield className="h-8 w-7" />
+                      </div>
+                    )}
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="label accent-bar" style={{ color: "var(--accent)" }}>{lead.role}</p>
+                        <h2
+                          className="mt-1.5"
+                          style={{
+                            fontFamily: "var(--font-serif)",
+                            fontSize: "clamp(36px, 5vw, 72px)",
+                            lineHeight: 1.0,
+                            letterSpacing: "-0.015em",
+                            color: "var(--fg)",
+                          }}
+                        >
+                          {lead.name ?? (
+                            <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>
+                              Name awaiting confirmation
+                            </span>
+                          )}
+                        </h2>
+                      </div>
+                      <span
+                        className="hidden shrink-0 text-5xl opacity-20 lg:block"
+                        style={{ fontFamily: "var(--font-serif)", color: "var(--accent)", lineHeight: 1 }}
+                        aria-hidden="true"
+                      >
+                        ◆
+                      </span>
+                    </div>
+                    <ul
+                      className="mt-3 space-y-1"
+                      style={{ listStyle: "disc", paddingLeft: "18px", color: "var(--muted-fg)", fontSize: "14px" }}
+                    >
+                      {lead.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
                   </div>
-                )}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="label accent-bar" style={{ color: "var(--accent)" }}>{lead.role}</p>
+                </article>
+              </Reveal>
+            )}
+
+            {/* Campus Ambassador — secondary position */}
+            {ambassador && (
+              <Reveal className={cn("group", ambassador.className)}>
+                <article>
+                  <ResponsiveImage
+                    src={ambassador.photo?.src}
+                    alt={ambassador.photo?.alt ?? `Portrait of ${ambassador.name}`}
+                    ratio={ambassador.ratio}
+                    label={ambassador.name?.[0] ?? "H"}
+                  />
+                  <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
+                    <p className="label">{ambassador.role}</p>
                     <h2
                       className="mt-1.5"
                       style={{
                         fontFamily: "var(--font-serif)",
-                        fontSize: "clamp(36px, 5vw, 72px)",
-                        lineHeight: 1.0,
-                        letterSpacing: "-0.015em",
+                        fontSize: "clamp(28px, 3.5vw, 48px)",
+                        lineHeight: 1.05,
+                        letterSpacing: "-0.01em",
                         color: "var(--fg)",
                       }}
                     >
-                      {lead.name ?? (
+                      {ambassador.name ?? (
                         <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>
                           Name awaiting confirmation
                         </span>
                       )}
                     </h2>
+                    <ul
+                      className="mt-2 space-y-1"
+                      style={{ listStyle: "disc", paddingLeft: "18px", color: "var(--muted-fg)", fontSize: "13px" }}
+                    >
+                      {ambassador.responsibilities.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
                   </div>
-                  {/* Decorative accent mark */}
-                  <span
-                    className="hidden shrink-0 text-5xl opacity-20 lg:block"
-                    style={{ fontFamily: "var(--font-serif)", color: "var(--accent)", lineHeight: 1 }}
-                    aria-hidden="true"
-                  >
-                    ◆
-                  </span>
-                </div>
-                <ul
-                  className="mt-3 space-y-1"
-                  style={{ listStyle: "disc", paddingLeft: "18px", color: "var(--muted-fg)", fontSize: "14px" }}
-                >
-                  {lead.responsibilities.map((r) => <li key={r}>{r}</li>)}
-                </ul>
-              </div>
-            </article>
-          </Reveal>
-        )}
-
-        {/* Campus Ambassador — secondary position */}
-        {ambassador && (
-          <Reveal className={cn("group", ambassador.className)}>
-            <article>
-              <ResponsiveImage
-                src={ambassador.photo?.src}
-                alt={ambassador.photo?.alt ?? `Portrait of ${ambassador.name}`}
-                ratio={ambassador.ratio}
-                label={ambassador.name?.[0] ?? "H"}
-              />
-              <div className="mt-4 pt-4" style={{ borderTop: "1px solid var(--border)" }}>
-                <p className="label">{ambassador.role}</p>
-                <h2
-                  className="mt-1.5"
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "clamp(28px, 3.5vw, 48px)",
-                    lineHeight: 1.05,
-                    letterSpacing: "-0.01em",
-                    color: "var(--fg)",
-                  }}
-                >
-                  {ambassador.name ?? (
-                    <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>
-                      Name awaiting confirmation
-                    </span>
-                  )}
-                </h2>
-                <ul
-                  className="mt-2 space-y-1"
-                  style={{ listStyle: "disc", paddingLeft: "18px", color: "var(--muted-fg)", fontSize: "13px" }}
-                >
-                  {ambassador.responsibilities.map((r) => <li key={r}>{r}</li>)}
-                </ul>
-              </div>
-            </article>
-          </Reveal>
-        )}
+                </article>
+              </Reveal>
+            )}
+          </div>
+        </div>
       </section>
 
       {/* ── REMAINING TEAM ───────────────────────────────────────── */}
       <section
-        className="section"
+        className="section relative overflow-hidden"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
         aria-label="Core team"
       >
-        <FadeReveal>
-          <p className="label accent-bar">Core team</p>
-        </FadeReveal>
+        {/* Subtle floating accent for team section */}
+        <motion.img
+          src={cut(isDark
+            ? "Neon Lime Network Lattice.png"
+            : "Glossy Geometric Progression Sculpture.png")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "2%",
+            top: "5%",
+            width: "clamp(80px, 9vw, 130px)",
+            opacity: isDark ? 0.35 : 0.2,
+            zIndex: 0,
+          }}
+          animate={{ y: [0, -14, 0], rotate: [0, -4, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          draggable={false}
+        />
 
-        <div className="mt-10 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((member, i) => (
-            <RevealOnScroll key={member.role} delay={i * 0.07}>
-              <article className="group">
-                <div
-                  style={{
-                    aspectRatio: "4/5",
-                    background: "var(--surface-muted)",
-                    border: "1px solid var(--border)",
-                    overflow: "hidden",
-                    backgroundImage:
-                      "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
-                  }}
-                >
-                  {member.photo && (
-                    <img
-                      src={member.photo.src}
-                      alt={member.photo.alt}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-top"
-                      onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).style.display = "none";
-                      }}
-                    />
-                  )}
-                </div>
-                <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                  <p className="label" style={{ color: "var(--muted-fg)" }}>{member.role}</p>
-                  <p
-                    className="mt-1"
+        <div className="relative z-10">
+          <FadeReveal>
+            <p className="label accent-bar">Core team</p>
+          </FadeReveal>
+
+          <div className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((member, i) => (
+              <RevealOnScroll key={member.role} delay={i * 0.07}>
+                <article className="group">
+                  <div
                     style={{
-                      fontFamily: "var(--font-serif)",
-                      fontSize: "clamp(20px, 2.5vw, 32px)",
-                      lineHeight: 1.1,
-                      letterSpacing: "-0.01em",
-                      color: "var(--fg)",
+                      aspectRatio: "4/5",
+                      background: "var(--surface-muted)",
+                      border: "1px solid var(--border)",
+                      overflow: "hidden",
+                      backgroundImage:
+                        "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
+                      position: "relative",
                     }}
+                    className="transition-all duration-500 group-hover:border-[var(--accent)]"
+                    data-cursor="image"
                   >
-                    {member.name ?? (
-                      <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>
-                        To be announced
-                      </span>
+                    {member.photo && (
+                      <img
+                        src={member.photo.src}
+                        alt={member.photo.alt}
+                        loading="lazy"
+                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                        }}
+                      />
                     )}
-                  </p>
-                </div>
-              </article>
-            </RevealOnScroll>
-          ))}
+                    {/* Monogram fallback */}
+                    <div
+                      className="absolute inset-0 flex items-end p-5 opacity-25"
+                      aria-hidden="true"
+                      style={{ pointerEvents: "none" }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: "var(--font-serif)",
+                          fontSize: "clamp(60px, 10vw, 100px)",
+                          lineHeight: 1,
+                          color: "var(--accent)",
+                        }}
+                      >
+                        {member.name?.[0] ?? "?"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
+                    <p className="label" style={{ color: "var(--muted-fg)" }}>{member.role}</p>
+                    <p
+                      className="mt-1 group-hover:text-[var(--accent)] transition-colors duration-200"
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: "clamp(20px, 2.5vw, 32px)",
+                        lineHeight: 1.1,
+                        letterSpacing: "-0.01em",
+                        color: "var(--fg)",
+                      }}
+                    >
+                      {member.name ?? (
+                        <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>
+                          To be announced
+                        </span>
+                      )}
+                    </p>
+                  </div>
+                </article>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ── FACULTY COORDINATOR ──────────────────────────────────── */}
       <section
-        className="section"
+        className="section relative overflow-hidden"
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         aria-label="Faculty Coordinator"
       >
-        <div className="grid items-center gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
+        {/* Floating accent near faculty section */}
+        <motion.img
+          src={cut(isDark
+            ? "Reflective Geometric Molecular Sculpture.png"
+            : "Cobalt Glass Geometric Sculpture.png")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            left: "3%",
+            bottom: "8%",
+            width: "clamp(60px, 7vw, 100px)",
+            opacity: isDark ? 0.4 : 0.22,
+            zIndex: 0,
+          }}
+          animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          draggable={false}
+        />
+
+        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-16">
           <Reveal>
             <div
               className="overflow-hidden"
               style={{
                 aspectRatio: "4/5",
-                maxWidth: "240px",
+                width: "clamp(160px, 20vw, 240px)",
                 background: "var(--surface-muted)",
                 border: "1px solid var(--border)",
                 backgroundImage:
                   "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
               }}
+              data-cursor="image"
             >
               {facultyCoordinator.portrait && (
                 <img
@@ -275,7 +411,7 @@ export default function TeamPage() {
               {facultyCoordinator.title}
             </p>
             <div className="mt-8">
-              <Link to="/faculty-coordinator" className="ulink">
+              <Link to="/faculty-coordinator" className="ulink" data-cursor="link">
                 Faculty profile
               </Link>
             </div>
