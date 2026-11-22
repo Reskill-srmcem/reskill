@@ -1,0 +1,958 @@
+[
+  {
+    "name": "Chrome Orb with Blue Orbit Ring.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Chrome Orb with Blue Orbit Ring.png",
+    "original_path": "assests\\Chrome Orb with Blue Orbit Ring.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 1659,
+    "original_size_kb": 1685,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9217,
+      "transparent_ratio": 0.0309,
+      "semi_ratio": 0.0475,
+      "border_opaque": 0.9994,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0044,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2151,
+    "dominant_color_rgb": [
+      231,
+      199,
+      168
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Chrome and Cobalt Fluid Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Chrome and Cobalt Fluid Sculpture.png",
+    "original_path": "assests\\Chrome and Cobalt Fluid Sculpture.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2173,
+    "original_size_kb": 2058,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.879,
+      "transparent_ratio": 0.0322,
+      "semi_ratio": 0.0888,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0182,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2108,
+    "dominant_color_rgb": [
+      234,
+      203,
+      174
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Cobalt Glass Geometric Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Cobalt Glass Geometric Sculpture.png",
+    "original_path": "assests\\Cobalt Glass Geometric Sculpture.png",
+    "dimensions": "1536\u00d71024",
+    "aspect_ratio": 1.5,
+    "cutout_size_kb": 1943,
+    "original_size_kb": 1892,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9458,
+      "transparent_ratio": 0.0138,
+      "semi_ratio": 0.0404,
+      "border_opaque": 0.9984,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0077,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2267,
+    "dominant_color_rgb": [
+      225,
+      196,
+      174
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Cobalt Loop with Tangerine Sphere.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Cobalt Loop with Tangerine Sphere.png",
+    "original_path": "assests\\Cobalt Loop with Tangerine Sphere.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 2100,
+    "original_size_kb": 2039,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9327,
+      "transparent_ratio": 0.0437,
+      "semi_ratio": 0.0236,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0086,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.3609,
+    "dominant_color_rgb": [
+      230,
+      163,
+      162
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Cobalt Ribbon in Warm Minimalism.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Cobalt Ribbon in Warm Minimalism.png",
+    "original_path": "assests\\Cobalt Ribbon in Warm Minimalism.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 1962,
+    "original_size_kb": 1792,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.862,
+      "transparent_ratio": 0.0684,
+      "semi_ratio": 0.0697,
+      "border_opaque": 0.8089,
+      "coverage": 0.9983,
+      "corner_opaque": 0.25,
+      "white_halo": 0.3511,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.3298,
+    "dominant_color_rgb": [
+      227,
+      208,
+      199
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Border opacity 81% \u2014 edges not transparent",
+      "White halo detected (35% of edge pixels)"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Exploded Chrome and Cobalt Glass Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Exploded Chrome and Cobalt Glass Sculpture.png",
+    "original_path": "assests\\Exploded Chrome and Cobalt Glass Sculpture.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 2357,
+    "original_size_kb": 1957,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.3093,
+      "transparent_ratio": 0.3095,
+      "semi_ratio": 0.3811,
+      "border_opaque": 0.2317,
+      "coverage": 0.9039,
+      "corner_opaque": 0.2622,
+      "white_halo": 0.0005,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.5964,
+    "dominant_color_rgb": [
+      61,
+      67,
+      85
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Border opacity 23% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Floating Blue Chrome Glass Cube.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Floating Blue Chrome Glass Cube.png",
+    "original_path": "assests\\Floating Blue Chrome Glass Cube.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2002,
+    "original_size_kb": 1926,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9158,
+      "transparent_ratio": 0.0253,
+      "semi_ratio": 0.059,
+      "border_opaque": 0.9731,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0849,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.22,
+    "dominant_color_rgb": [
+      232,
+      210,
+      202
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 97% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Futuristic Blue Helix Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Blue Helix Sculpture.png",
+    "original_path": "assests\\Futuristic Blue Helix Sculpture.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 1953,
+    "original_size_kb": 1898,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9813,
+      "transparent_ratio": 0.001,
+      "semi_ratio": 0.0177,
+      "border_opaque": 0.9986,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0032,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2467,
+    "dominant_color_rgb": [
+      239,
+      204,
+      173
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Futuristic Blue Ribbon Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Blue Ribbon Sculpture.png",
+    "original_path": "assests\\Futuristic Blue Ribbon Sculpture.png",
+    "dimensions": "1536\u00d71024",
+    "aspect_ratio": 1.5,
+    "cutout_size_kb": 1888,
+    "original_size_kb": 1857,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9512,
+      "transparent_ratio": 0.0202,
+      "semi_ratio": 0.0286,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0104,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2301,
+    "dominant_color_rgb": [
+      242,
+      207,
+      174
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Futuristic Chrome Cube Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Chrome Cube Sculpture.png",
+    "original_path": "assests\\Futuristic Chrome Cube Sculpture.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2333,
+    "original_size_kb": 1924,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.34,
+      "transparent_ratio": 0.2291,
+      "semi_ratio": 0.4309,
+      "border_opaque": 0.2155,
+      "coverage": 0.9171,
+      "corner_opaque": 0.75,
+      "white_halo": 0.0003,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.6039,
+    "dominant_color_rgb": [
+      66,
+      69,
+      76
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 75% \u2014 background likely not removed",
+      "Border opacity 22% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Futuristic Chrome Shield Emblem.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Chrome Shield Emblem.png",
+    "original_path": "assests\\Futuristic Chrome Shield Emblem.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 2449,
+    "original_size_kb": 2118,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.3239,
+      "transparent_ratio": 0.426,
+      "semi_ratio": 0.2501,
+      "border_opaque": 0.1709,
+      "coverage": 0.9122,
+      "corner_opaque": 0.0,
+      "white_halo": 0.0018,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.5809,
+    "dominant_color_rgb": [
+      54,
+      77,
+      88
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Border opacity 17% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Futuristic Cobalt and Lime Glass Vortex.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Cobalt and Lime Glass Vortex.png",
+    "original_path": "assests\\Futuristic Cobalt and Lime Glass Vortex.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2580,
+    "original_size_kb": 2133,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.3,
+      "transparent_ratio": 0.3202,
+      "semi_ratio": 0.3798,
+      "border_opaque": 0.1846,
+      "coverage": 0.9275,
+      "corner_opaque": 0.25,
+      "white_halo": 0.0006,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.6429,
+    "dominant_color_rgb": [
+      43,
+      59,
+      98
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Border opacity 18% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Futuristic Neon Cybersecurity Lock.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Neon Cybersecurity Lock.png",
+    "original_path": "assests\\Futuristic Neon Cybersecurity Lock.png",
+    "dimensions": "1536\u00d71024",
+    "aspect_ratio": 1.5,
+    "cutout_size_kb": 1945,
+    "original_size_kb": 1741,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.1648,
+      "transparent_ratio": 0.4408,
+      "semi_ratio": 0.3944,
+      "border_opaque": 0.0416,
+      "coverage": 0.7658,
+      "corner_opaque": 0.0,
+      "white_halo": 0.0008,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.6478,
+    "dominant_color_rgb": [
+      42,
+      55,
+      71
+    ],
+    "light_visible": true,
+    "category": "A",
+    "issues": [],
+    "needs_reprocessing": false,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Futuristic Neon Orbital Assembly.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Futuristic Neon Orbital Assembly.png",
+    "original_path": "assests\\Futuristic Neon Orbital Assembly.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2273,
+    "original_size_kb": 1830,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.3509,
+      "transparent_ratio": 0.1502,
+      "semi_ratio": 0.4989,
+      "border_opaque": 0.2857,
+      "coverage": 0.9984,
+      "corner_opaque": 0.7396,
+      "white_halo": 0.0003,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.5857,
+    "dominant_color_rgb": [
+      71,
+      74,
+      71
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 74% \u2014 background likely not removed",
+      "Border opacity 29% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Geometric Blue and Orange Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Geometric Blue and Orange Sculpture.png",
+    "original_path": "assests\\Geometric Blue and Orange Sculpture.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 1839,
+    "original_size_kb": 1794,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.961,
+      "transparent_ratio": 0.0142,
+      "semi_ratio": 0.0248,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.01,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2497,
+    "dominant_color_rgb": [
+      237,
+      197,
+      164
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Glossy Abstract Book Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Abstract Book Sculpture.png",
+    "original_path": "assests\\Glossy Abstract Book Sculpture.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 1963,
+    "original_size_kb": 1893,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9326,
+      "transparent_ratio": 0.0205,
+      "semi_ratio": 0.0469,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0035,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2645,
+    "dominant_color_rgb": [
+      223,
+      186,
+      160
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Glossy Blue Abstract Sculpture Landscape.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Blue Abstract Sculpture Landscape.png",
+    "original_path": "assests\\Glossy Blue Abstract Sculpture Landscape.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 1773,
+    "original_size_kb": 1740,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9641,
+      "transparent_ratio": 0.0028,
+      "semi_ratio": 0.0331,
+      "border_opaque": 0.9912,
+      "coverage": 0.9983,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0146,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2668,
+    "dominant_color_rgb": [
+      233,
+      195,
+      163
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 99% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Glossy Blue Ring with Chrome Sphere.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Blue Ring with Chrome Sphere.png",
+    "original_path": "assests\\Glossy Blue Ring with Chrome Sphere.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 1677,
+    "original_size_kb": 1677,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9562,
+      "transparent_ratio": 0.0221,
+      "semi_ratio": 0.0217,
+      "border_opaque": 0.9952,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0031,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.3589,
+    "dominant_color_rgb": [
+      231,
+      195,
+      174
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Glossy Cobalt Bridge Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Cobalt Bridge Sculpture.png",
+    "original_path": "assests\\Glossy Cobalt Bridge Sculpture.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 1917,
+    "original_size_kb": 1854,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9517,
+      "transparent_ratio": 0.0047,
+      "semi_ratio": 0.0436,
+      "border_opaque": 1.0,
+      "coverage": 0.9983,
+      "corner_opaque": 1.0,
+      "white_halo": 0.005,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2309,
+    "dominant_color_rgb": [
+      234,
+      200,
+      166
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Glossy Geometric Progression Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Geometric Progression Sculpture.png",
+    "original_path": "assests\\Glossy Geometric Progression Sculpture.png",
+    "dimensions": "1536\u00d71024",
+    "aspect_ratio": 1.5,
+    "cutout_size_kb": 1772,
+    "original_size_kb": 1766,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9656,
+      "transparent_ratio": 0.0026,
+      "semi_ratio": 0.0318,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0131,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2182,
+    "dominant_color_rgb": [
+      236,
+      200,
+      166
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Glossy Orbital Blue Sphere Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glossy Orbital Blue Sphere Sculpture.png",
+    "original_path": "assests\\Glossy Orbital Blue Sphere Sculpture.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 2051,
+    "original_size_kb": 1999,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9659,
+      "transparent_ratio": 0.0069,
+      "semi_ratio": 0.0272,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0219,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.2107,
+    "dominant_color_rgb": [
+      244,
+      208,
+      173
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Glowing Blue Network Globe.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Glowing Blue Network Globe.png",
+    "original_path": "assests\\Glowing Blue Network Globe.png",
+    "dimensions": "1254\u00d71254",
+    "aspect_ratio": 1.0,
+    "cutout_size_kb": 2700,
+    "original_size_kb": 2294,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.1911,
+      "transparent_ratio": 0.5385,
+      "semi_ratio": 0.2704,
+      "border_opaque": 0.1,
+      "coverage": 0.8223,
+      "corner_opaque": 0.0,
+      "white_halo": 0.0049,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.636,
+    "dominant_color_rgb": [
+      14,
+      66,
+      114
+    ],
+    "light_visible": true,
+    "category": "A",
+    "issues": [],
+    "needs_reprocessing": false,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Neon Blue Maze with Green Pathways.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Neon Blue Maze with Green Pathways.png",
+    "original_path": "assests\\Neon Blue Maze with Green Pathways.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 2487,
+    "original_size_kb": 2057,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.326,
+      "transparent_ratio": 0.3805,
+      "semi_ratio": 0.2935,
+      "border_opaque": 0.1015,
+      "coverage": 0.8851,
+      "corner_opaque": 0.0,
+      "white_halo": 0.0006,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.667,
+    "dominant_color_rgb": [
+      32,
+      58,
+      99
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Border opacity 10% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Neon Geometric Sci-Fi Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Neon Geometric Sci-Fi Sculpture.png",
+    "original_path": "assests\\Neon Geometric Sci-Fi Sculpture.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 2328,
+    "original_size_kb": 1876,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.2255,
+      "transparent_ratio": 0.2893,
+      "semi_ratio": 0.4851,
+      "border_opaque": 0.073,
+      "coverage": 0.8568,
+      "corner_opaque": 0.0,
+      "white_halo": 0.0007,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.6244,
+    "dominant_color_rgb": [
+      47,
+      57,
+      53
+    ],
+    "light_visible": true,
+    "category": "A",
+    "issues": [],
+    "needs_reprocessing": false,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Neon Lime Network Lattice.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Neon Lime Network Lattice.png",
+    "original_path": "assests\\Neon Lime Network Lattice.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 2417,
+    "original_size_kb": 1898,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.1617,
+      "transparent_ratio": 0.428,
+      "semi_ratio": 0.4103,
+      "border_opaque": 0.1021,
+      "coverage": 0.9983,
+      "corner_opaque": 0.4375,
+      "white_halo": 0.0001,
+      "dark_halo": 1.0
+    },
+    "light_contrast": 0.6551,
+    "dominant_color_rgb": [
+      28,
+      55,
+      94
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 44% \u2014 background likely not removed",
+      "Border opacity 10% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": false
+  },
+  {
+    "name": "Orbiting Forms in Blue and Orange.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Orbiting Forms in Blue and Orange.png",
+    "original_path": "assests\\Orbiting Forms in Blue and Orange.png",
+    "dimensions": "1122\u00d71402",
+    "aspect_ratio": 0.8,
+    "cutout_size_kb": 1729,
+    "original_size_kb": 1711,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9522,
+      "transparent_ratio": 0.0138,
+      "semi_ratio": 0.034,
+      "border_opaque": 0.9992,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.2198,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.1813,
+    "dominant_color_rgb": [
+      239,
+      214,
+      198
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Reflective Geometric Molecular Sculpture.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Reflective Geometric Molecular Sculpture.png",
+    "original_path": "assests\\Reflective Geometric Molecular Sculpture.png",
+    "dimensions": "1536\u00d71024",
+    "aspect_ratio": 1.5,
+    "cutout_size_kb": 1889,
+    "original_size_kb": 1895,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9549,
+      "transparent_ratio": 0.0096,
+      "semi_ratio": 0.0355,
+      "border_opaque": 1.0,
+      "coverage": 0.9984,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0077,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.1866,
+    "dominant_color_rgb": [
+      240,
+      207,
+      170
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  },
+  {
+    "name": "Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "cutout_path": "public\\assets\\processed\\cutouts\\Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "original_path": "assests\\Sculptural Glass Orb in a Futuristic Abstract Composition.png",
+    "dimensions": "1672\u00d7941",
+    "aspect_ratio": 1.777,
+    "cutout_size_kb": 1707,
+    "original_size_kb": 1724,
+    "original_has_alpha": false,
+    "alpha_metrics": {
+      "opaque_ratio": 0.9825,
+      "transparent_ratio": 0.0025,
+      "semi_ratio": 0.015,
+      "border_opaque": 1.0,
+      "coverage": 0.9983,
+      "corner_opaque": 1.0,
+      "white_halo": 0.0107,
+      "dark_halo": 0.0
+    },
+    "light_contrast": 0.175,
+    "dominant_color_rgb": [
+      242,
+      212,
+      179
+    ],
+    "light_visible": true,
+    "category": "B",
+    "issues": [
+      "Corner opacity 100% \u2014 background likely not removed",
+      "Very little transparency \u2014 background may still be present",
+      "Border opacity 100% \u2014 edges not transparent"
+    ],
+    "needs_reprocessing": true,
+    "needs_light_enhancement": true
+  }
+]
