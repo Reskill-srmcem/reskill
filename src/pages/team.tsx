@@ -4,6 +4,8 @@ import { CTA } from "@/components/page";
 import { Reveal } from "@/components/ui/reveal";
 import { ResponsiveImage } from "@/components/ui/image";
 import { CrayonFlag, CrayonShield } from "@/components/ui/handdrawn";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { team } from "@/data/team";
 import { facultyCoordinator } from "@/data/faculty";
 import { usePageMeta } from "@/lib/meta";
@@ -16,11 +18,12 @@ const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
 export default function TeamPage() {
   usePageMeta(
-    "Leadership Team — Reskilll",
-    "Meet the eight-person leadership team building Reskilll."
+    "Leadership Team — Reskilll Student Chapter",
+    "Meet the leadership team building Reskilll Student Chapter at SRMCEM Lucknow."
   );
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const heroConfig = isDark ? VIDEO_CONFIG.team.hero.dark : VIDEO_CONFIG.team.hero.light;
 
   const lead = team.find((m) => m.featured);
   const ambassador = team.find((m) => m.role === "Campus Ambassador");
@@ -28,12 +31,23 @@ export default function TeamPage() {
 
   return (
     <>
-      {/* ── HERO + FEATURED LEADS (combined, no dead gap) ─────── */}
-      <section
-        className="section-hero relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+      {/* ── CINEMATIC HERO + FEATURED LEADS ───────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.08}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="px-[var(--gutter)] py-24 overflow-hidden"
+        as="section"
       >
-        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
+        {/* Annotation */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>Leadership · 2024–25</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>SRMCEM · Lucknow</span>
+        </div>
 
         {/* Large floating sculptural element — right side */}
         <motion.img
@@ -50,12 +64,12 @@ export default function TeamPage() {
             top: "50%",
             transform: "translateY(-50%)",
             width: "clamp(300px, 34vw, 540px)",
-            opacity: isDark ? 0.3 : 0.26,
-            zIndex: 1,
+            opacity: isDark ? 0.18 : 0.14,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, x: 60, scale: 0.9 }}
           animate={{
-            opacity: isDark ? 0.3 : 0.26,
+            opacity: isDark ? 0.18 : 0.14,
             x: 0,
             scale: 1,
             y: ["-50%", "calc(-50% - 16px)", "-50%"],
@@ -85,12 +99,12 @@ export default function TeamPage() {
             right: "12%",
             top: "6%",
             width: "clamp(70px, 7vw, 100px)",
-            opacity: isDark ? 0.55 : 0.35,
-            zIndex: 2,
+            opacity: isDark ? 0.4 : 0.28,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, scale: 0.7, rotate: -15 }}
           animate={{
-            opacity: isDark ? 0.55 : 0.35,
+            opacity: isDark ? 0.4 : 0.28,
             scale: 1,
             rotate: 0,
             y: [0, -10, 0],
@@ -104,7 +118,7 @@ export default function TeamPage() {
           draggable={false}
         />
 
-        <div className="relative z-10">
+        <div className="relative z-20 w-full">
           {/* Page heading */}
           <div className="max-w-3xl">
             <FadeReveal>
@@ -227,7 +241,19 @@ export default function TeamPage() {
             )}
           </div>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── REMAINING TEAM ───────────────────────────────────────── */}
       <section

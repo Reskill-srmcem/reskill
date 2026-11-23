@@ -4,9 +4,12 @@ import { EventRow, EventTags, QueryState } from "@/components/events";
 import { Button } from "@/components/ui/button";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll } from "@/components/ui/section-transitions";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { formatEventDate } from "@/lib/date";
 import { useEvent, useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
+import { useTheme } from "@/lib/theme";
 import type { EventItem } from "@/types";
 
 /* ─── DetailList ──────────────────────────────────────────────── */
@@ -45,11 +48,14 @@ export default function EventDetailPage() {
   const { slug = "" } = useParams();
   const { data: e, isLoading, error } = useEvent(slug);
   const { data: all } = useEvents();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   usePageMeta(
-    e ? `${e.title} — Reskilll` : "Event — Reskilll",
-    e?.summary ?? "Event details from the Reskilll community."
+    e ? `${e.title} — Reskilll Student Chapter` : "Event — Reskilll Student Chapter",
+    e?.summary ?? "Event details from the Reskilll Student Chapter community."
   );
+  const heroConfig = isDark ? VIDEO_CONFIG.events.hero.dark : VIDEO_CONFIG.events.hero.light;
 
   /* ── Loading / error ── */
   if (isLoading || error) {
@@ -112,59 +118,51 @@ export default function EventDetailPage() {
 
   return (
     <>
-      {/* ── EVENT HEADER ───────────────────────────────────────── */}
-      <section
-        className="section relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+      {/* ── CINEMATIC EVENT HEADER ─────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        style={{ minHeight: "50vh" }}
+        className="px-[var(--gutter)] py-20 flex items-end"
+        as="section"
       >
-        {/* Decorative background sculpture */}
-        <div
-          className="pointer-events-none absolute right-[-4%] top-[-8%] h-[120%] w-[52%] opacity-[0.045]"
-          aria-hidden="true"
-        >
-          <img
-            src="/assests/Futuristic Cyber Lock.png"
-            alt=""
-            className="h-full w-full object-contain"
-            loading="eager"
-          />
-        </div>
-
         {/* Category / tags */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <EventTags e={e} />
-        </motion.div>
-
-        {/* Title */}
-        <div className="mt-5">
-          <LineReveal
-            className="display"
-            style={{
-              fontSize: "clamp(44px, 10vw, 140px)",
-              color: "var(--fg)",
-            }}
-            delay={0.08}
+        <div className="relative z-20 w-full">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
-            {e.title}
-          </LineReveal>
+            <EventTags e={e} />
+          </motion.div>
+
+          {/* Title */}
+          <div className="mt-5">
+            <LineReveal
+              className="display"
+              style={{
+                fontSize: "clamp(44px, 10vw, 140px)",
+                color: "var(--fg)",
+              }}
+              delay={0.08}
+            >
+              {e.title}
+            </LineReveal>
+          </div>
+
+          {/* Summary + meta */}
+          <FadeReveal delay={0.22}>
+            <p className="lead mt-6">{e.summary}</p>
+            <p
+              className="label mt-4"
+              style={{ color: "var(--muted-fg)" }}
+            >
+              {formatEventDate(e, true)} · {e.location ?? "Location to be announced"}
+              {e.demo && " · Demonstration content, not a confirmed event"}
+            </p>
+          </FadeReveal>
         </div>
-
-        {/* Summary + meta */}
-        <FadeReveal delay={0.22}>
-          <p className="lead mt-6">{e.summary}</p>
-          <p
-            className="label mt-4"
-            style={{ color: "var(--muted-fg)" }}
-          >
-            {formatEventDate(e, true)} · {e.location ?? "Location to be announced"}
-            {e.demo && " · Demonstration content, not a confirmed event"}
-          </p>
-        </FadeReveal>
-      </section>
+      </VideoBackground>
 
       {/* ── Thin accent line ──────────────────────────────────── */}
       <div

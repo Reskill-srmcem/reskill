@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { Reveal } from "@/components/ui/reveal";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { MediaGallery } from "@/components/ui/media-gallery";
@@ -50,13 +52,14 @@ function PortraitPlaceholder({ name }: { name: string }) {
 
 export default function FacultyCoordinatorPage() {
   usePageMeta(
-    "Faculty Coordinator — Reskilll",
-    "Dr. Shiv Charan is the Faculty Coordinator of Reskilll, guiding the student-led technology community."
+    "Faculty Coordinator — Reskilll Student Chapter",
+    "Faculty Coordinator of Reskilll Student Chapter, guiding the student-led technology community at SRMCEM Lucknow."
   );
 
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const f = facultyCoordinator;
+  const heroConfig = isDark ? VIDEO_CONFIG.faculty.hero.dark : VIDEO_CONFIG.faculty.hero.light;
   const [portraitBad, setPortraitBad] = useState(false);
 
   const hasGallery = f.gallery && f.gallery.length > 0;
@@ -68,13 +71,26 @@ export default function FacultyCoordinatorPage() {
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section
-        className="section-hero relative overflow-hidden"
-        style={{ background: "var(--bg)", borderBottom: "1px solid var(--border)" }}
+      {/* ── CINEMATIC HERO ────────────────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.08}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="px-[var(--gutter)] py-24 overflow-hidden"
+        as="section"
         aria-labelledby="faculty-name"
       >
-        {/* Floating accent — upper right, behind portrait */}
+        {/* Annotation top-right */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>Faculty Coordinator</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Reskilll Student Chapter · SRMCEM</span>
+        </div>
+
+        {/* Floating accent — upper right */}
         <motion.img
           src={cut(isDark
             ? "Reflective Geometric Molecular Sculpture.png"
@@ -88,12 +104,12 @@ export default function FacultyCoordinatorPage() {
             right: "2%",
             top: "4%",
             width: "clamp(80px, 8vw, 120px)",
-            opacity: isDark ? 0.45 : 0.3,
-            zIndex: 1,
+            opacity: isDark ? 0.3 : 0.2,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, scale: 0.7, rotate: -20 }}
           animate={{
-            opacity: isDark ? 0.45 : 0.3,
+            opacity: isDark ? 0.3 : 0.2,
             scale: 1,
             rotate: 0,
             y: [0, -12, 0],
@@ -121,12 +137,12 @@ export default function FacultyCoordinatorPage() {
             left: "1%",
             bottom: "5%",
             width: "clamp(70px, 7vw, 100px)",
-            opacity: isDark ? 0.4 : 0.22,
-            zIndex: 1,
+            opacity: isDark ? 0.28 : 0.15,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{
-            opacity: isDark ? 0.4 : 0.22,
+            opacity: isDark ? 0.28 : 0.15,
             scale: 1,
             y: [0, -10, 0],
             rotate: [0, 6, 0],
@@ -140,12 +156,12 @@ export default function FacultyCoordinatorPage() {
           draggable={false}
         />
 
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.75fr] lg:gap-16 xl:gap-24 relative z-10">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_0.75fr] lg:gap-16 xl:gap-24 relative z-20 w-full">
           {/* Text column */}
           <div>
             <FadeReveal>
               <p className="label accent-bar" style={{ color: "var(--accent)" }}>
-                Faculty Coordinator · Reskilll
+                Faculty Coordinator · Reskilll Student Chapter
               </p>
             </FadeReveal>
 
@@ -204,7 +220,19 @@ export default function FacultyCoordinatorPage() {
             </div>
           </motion.div>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── INTRODUCTION ──────────────────────────────────────────── */}
       {hasIntro && (

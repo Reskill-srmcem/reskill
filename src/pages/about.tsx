@@ -4,15 +4,15 @@ import { CTA } from "@/components/page";
 import { HandBracket, CrayonShield } from "@/components/ui/handdrawn";
 import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
 import { MEDIA_ASSETS } from "@/data/media-assets";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, MarqueeStrip, ScrollTriggeredScale } from "@/components/ui/section-transitions";
-import { ParallaxLayer } from "@/components/ui/parallax-section";
 
 const cut = (name: string) => `/assets/processed/cutouts/${name}`;
-const orig = (name: string) => `/assests/${name}`;
 
 const principles = [
   ["Learn in public", "Ask questions and share what you're working through. Confusion is part of the process."],
@@ -24,28 +24,36 @@ const principles = [
 const journey = ["Discover", "Learn", "Practice", "Compete", "Showcase"];
 
 export default function AboutPage() {
-  usePageMeta("About — Reskilll", "Why Reskilll exists and how its student community learns by doing.");
+  usePageMeta("About — Reskilll Student Chapter", "Why Reskilll Student Chapter exists and how its community learns by doing.");
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const heroConfig = isDark ? VIDEO_CONFIG.about.hero.dark : VIDEO_CONFIG.about.hero.light;
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section
-        className="section-hero relative"
-        style={{ background: "var(--bg)", overflow: "visible" }}
-        aria-label="About Reskilll"
+      {/* ── CINEMATIC HERO ────────────────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.12}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="flex items-center px-[var(--gutter)] py-24"
+        as="section"
+        aria-label="About Reskilll Student Chapter"
       >
-        {/* Background grid */}
-        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
+        {/* Floating annotation — upper right */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>SRMCEM · Lucknow</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Est. 2024</span>
+        </div>
 
-        {/* Mesh gradient ambient light */}
-        <div className="pointer-events-none absolute inset-0 mesh-bg-blue" aria-hidden="true" />
-
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.6fr]" style={{ overflow: "visible" }}>
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.6fr] w-full" style={{ overflow: "visible" }}>
           <div>
             <FadeReveal>
-              <p className="label accent-bar">About the community</p>
+              <p className="label accent-bar" style={{ color: isDark ? "var(--accent)" : "var(--accent)" }}>About the community</p>
             </FadeReveal>
 
             <div className="mt-6">
@@ -63,9 +71,9 @@ export default function AboutPage() {
 
             <FadeReveal delay={0.3}>
               <p className="lead" style={{ maxWidth: "58ch" }}>
-                Reskilll is a student-led technology community built around practical
-                skills, hands-on experimentation, and peer learning. We exist because
-                real ability comes from doing, not observing.
+                Reskilll Student Chapter is a student-led technology community at SRMCEM Lucknow,
+                built around practical skills, hands-on experimentation, and peer learning.
+                We exist because real ability comes from doing, not observing.
               </p>
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link to="/programs" className="ulink" data-cursor="link">
@@ -80,63 +88,75 @@ export default function AboutPage() {
 
           {/* Right column: large floating 2.5D object */}
           <div className="hidden lg:block" style={{ overflow: "visible" }}>
-          <FadeReveal delay={0.2}>
-            <div className="relative" style={{ overflow: "visible" }}>
-              {/* Primary large floating object — no box, just the cutout */}
-              <motion.img
-                src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Cobalt Ribbon in Warm Minimalism.png")}
-                alt={isDark ? "Abstract neon network maze" : "Abstract cobalt ribbon sculpture"}
-                loading="eager"
-                draggable={false}
-                className="w-full object-contain select-none"
-                style={{
-                  maxHeight: "500px",
-                  filter: isDark
-                    ? "drop-shadow(0 0 50px rgba(85,112,255,0.35)) drop-shadow(0 24px 64px rgba(0,0,0,0.65))"
-                    : "drop-shadow(0 0 32px rgba(33,75,255,0.18)) drop-shadow(0 20px 56px rgba(0,0,0,0.14))",
-                }}
-                animate={{ y: [0, -16, -6, 0], rotate: [0, 1, -0.6, 0] }}
-                transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-                data-cursor="image"
-              />
-
-              {/* Small rotating accent behind */}
-              <div
-                className="pointer-events-none absolute -bottom-4 -right-4 z-[-1]"
-                aria-hidden="true"
-              >
+            <FadeReveal delay={0.2}>
+              <div className="relative" style={{ overflow: "visible" }}>
                 <motion.img
-                  src={cut("Futuristic Blue Helix Sculpture.png")}
-                  alt=""
-                  loading="lazy"
+                  src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Cobalt Ribbon in Warm Minimalism.png")}
+                  alt={isDark ? "Abstract neon network maze" : "Abstract cobalt ribbon sculpture"}
+                  loading="eager"
                   draggable={false}
-                  className="object-contain select-none"
+                  className="w-full object-contain select-none"
                   style={{
-                    width: "90px",
-                    opacity: 0.6,
-                    filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))",
+                    maxHeight: "480px",
+                    filter: isDark
+                      ? "drop-shadow(0 0 50px rgba(85,112,255,0.4)) drop-shadow(0 24px 64px rgba(0,0,0,0.65))"
+                      : "drop-shadow(0 0 32px rgba(33,75,255,0.22)) drop-shadow(0 20px 56px rgba(0,0,0,0.18))",
                   }}
-                  animate={{ rotate: [0, 360] }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  animate={{ y: [0, -16, -6, 0], rotate: [0, 1, -0.6, 0] }}
+                  transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+                  data-cursor="image"
                 />
-              </div>
 
-              {/* Hand-drawn decoration */}
-              <div
-                className="pointer-events-none absolute top-8 right-0 hidden lg:block"
-                aria-hidden="true"
-              >
-                {isDark ? (
-                  <CrayonShield className="h-20 w-16 opacity-25" />
-                ) : (
-                  <HandBracket className="h-20 w-5 opacity-25" />
-                )}
+                {/* Small rotating accent behind */}
+                <div
+                  className="pointer-events-none absolute -bottom-4 -right-4 z-[-1]"
+                  aria-hidden="true"
+                >
+                  <motion.img
+                    src={cut("Futuristic Blue Helix Sculpture.png")}
+                    alt=""
+                    loading="lazy"
+                    draggable={false}
+                    className="object-contain select-none"
+                    style={{
+                      width: "90px",
+                      opacity: 0.6,
+                      filter: "drop-shadow(0 8px 20px rgba(0,0,0,0.3))",
+                    }}
+                    animate={{ rotate: [0, 360] }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                  />
+                </div>
+
+                {/* Hand-drawn decoration */}
+                <div
+                  className="pointer-events-none absolute top-8 right-0 hidden lg:block"
+                  aria-hidden="true"
+                >
+                  {isDark ? (
+                    <CrayonShield className="h-20 w-16 opacity-25" />
+                  ) : (
+                    <HandBracket className="h-20 w-5 opacity-25" />
+                  )}
+                </div>
               </div>
-            </div>
-          </FadeReveal>
+            </FadeReveal>
           </div>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Scroll</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── SKILLS FROM PRACTICE ─────────────────────────────────── */}
       <section
@@ -196,7 +216,6 @@ export default function AboutPage() {
         <div className="relative z-10 grid gap-[var(--gutter)] lg:grid-cols-[0.9fr_1.1fr]">
           <ScrollTriggeredScale delay={0.1} className="lg:order-2">
             <div className="relative" data-cursor="image" style={{ overflow: "visible" }}>
-              {/* Primary floating object — no box */}
               <motion.img
                 src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Cobalt Ribbon in Warm Minimalism.png")}
                 alt={isDark ? "Abstract neon blue network maze" : "Abstract cobalt ribbon sculpture"}
@@ -212,7 +231,6 @@ export default function AboutPage() {
                 animate={{ y: [0, -12, 0] }}
                 transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
               />
-              {/* Floating accent top-right */}
               <div
                 className="pointer-events-none absolute -top-6 -right-6 hidden lg:block"
                 aria-hidden="true"

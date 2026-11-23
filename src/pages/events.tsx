@@ -11,6 +11,8 @@ import {
 } from "@/lib/events";
 import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { useTheme } from "@/lib/theme";
 
@@ -18,11 +20,12 @@ const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
 export default function EventsPage() {
   usePageMeta(
-    "Events — Reskilll",
-    "Workshops, competitions, conversations and projects from the Reskilll community."
+    "Events — Reskilll Student Chapter",
+    "Workshops, competitions, conversations and projects from the Reskilll Student Chapter community."
   );
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const heroConfig = isDark ? VIDEO_CONFIG.events.hero.dark : VIDEO_CONFIG.events.hero.light;
 
   const [sp, setSp] = useSearchParams();
   const { data, isLoading, error } = useEvents();
@@ -49,13 +52,24 @@ export default function EventsPage() {
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section
-        className="section-hero relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+      {/* ── CINEMATIC HERO ────────────────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.1}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="flex items-center px-[var(--gutter)] py-24 overflow-hidden"
+        as="section"
         aria-label="Events"
       >
-        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
+        {/* Annotation top-right */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>Community Calendar</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Workshops · Competitions · Showcases</span>
+        </div>
 
         {/* Large floating sculptural object — right side */}
         <motion.img
@@ -72,12 +86,12 @@ export default function EventsPage() {
             top: "50%",
             transform: "translateY(-50%)",
             width: "clamp(320px, 36vw, 560px)",
-            opacity: isDark ? 0.32 : 0.28,
-            zIndex: 1,
+            opacity: isDark ? 0.22 : 0.18,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, x: 60, scale: 0.9 }}
           animate={{
-            opacity: isDark ? 0.32 : 0.28,
+            opacity: isDark ? 0.22 : 0.18,
             x: 0,
             scale: 1,
             y: ["-50%", "calc(-50% - 18px)", "-50%"],
@@ -107,12 +121,12 @@ export default function EventsPage() {
             right: "5%",
             top: "8%",
             width: "clamp(80px, 8vw, 120px)",
-            opacity: isDark ? 0.5 : 0.35,
-            zIndex: 2,
+            opacity: isDark ? 0.4 : 0.28,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, scale: 0.7 }}
           animate={{
-            opacity: isDark ? 0.5 : 0.35,
+            opacity: isDark ? 0.4 : 0.28,
             scale: 1,
             y: [0, -10, 0],
             rotate: [0, -6, 0],
@@ -126,7 +140,7 @@ export default function EventsPage() {
           draggable={false}
         />
 
-        <div className="relative max-w-3xl" style={{ zIndex: 10 }}>
+        <div className="relative max-w-3xl" style={{ zIndex: 20 }}>
           <FadeReveal>
             <p className="label accent-bar">The community calendar</p>
           </FadeReveal>
@@ -148,7 +162,19 @@ export default function EventsPage() {
             </p>
           </FadeReveal>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── FILTER + LISTING ─────────────────────────────────────── */}
       <div

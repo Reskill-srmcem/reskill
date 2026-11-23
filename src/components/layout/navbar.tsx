@@ -5,16 +5,13 @@ import { nav } from "@/data/site";
 import { Wordmark } from "./wordmark";
 import { useTheme } from "@/lib/theme";
 
-/** Moon/Sun icon for the theme toggle */
 function ThemeIcon({ isDark }: { isDark: boolean }) {
   return isDark ? (
-    /* Sun icon */
     <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="5" />
       <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
     </svg>
   ) : (
-    /* Moon icon */
     <svg viewBox="0 0 24 24" className="size-[18px]" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
     </svg>
@@ -32,7 +29,6 @@ export function Navbar() {
 
   useEffect(() => setOpen(false), [pathname]);
 
-  // Scroll awareness for elevated nav shadow
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -50,25 +46,28 @@ export function Navbar() {
     return () => removeEventListener("keydown", k);
   }, [open]);
 
-  const pillBase = "inline-flex items-center gap-1.5 px-4 py-2.5 text-[12.5px] font-extrabold uppercase tracking-[0.05em] no-underline transition-colors duration-200";
+  const pillBase = "inline-flex items-center gap-1.5 px-4 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.06em] no-underline transition-all duration-200";
 
   return (
     <>
       <header
-        className="sticky top-0 z-20 flex items-center justify-between py-3.5 gutter transition-shadow duration-300"
+        className="sticky top-0 z-20 flex items-center justify-between py-3 gutter transition-all duration-300"
         style={{
-          background: "var(--nav-bg)",
-          borderBottom: "1px solid var(--nav-border)",
-          backdropFilter: "blur(16px)",
-          WebkitBackdropFilter: "blur(16px)",
-          boxShadow: scrolled ? "0 2px 20px var(--shadow)" : "none",
-          transition: "background-color 0.22s, border-color 0.22s, box-shadow 0.3s",
+          background: scrolled
+            ? (isDark ? "rgba(12,13,16,0.95)" : "rgba(255,255,255,0.95)")
+            : (isDark ? "rgba(12,13,16,0.75)" : "rgba(255,255,255,0.80)"),
+          borderBottom: scrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          boxShadow: scrolled ? "0 2px 24px var(--shadow)" : "none",
+          transition: "background 0.25s, border-color 0.25s, box-shadow 0.3s",
         }}
       >
+        {/* Logo — official SRMCEM × Reskilll */}
         <Wordmark />
 
         {/* Desktop nav */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
             <NavLink
               key={n.to}
@@ -113,7 +112,7 @@ export function Navbar() {
 
           <Link
             to="/events"
-            className={pillBase}
+            className={`${pillBase} btn-sweep relative overflow-hidden`}
             style={{
               background: "var(--accent)",
               color: "#fff",
@@ -125,7 +124,6 @@ export function Navbar() {
 
         {/* Mobile hamburger */}
         <div className="flex items-center gap-2 md:hidden">
-          {/* Mobile theme toggle */}
           <button
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
@@ -171,12 +169,17 @@ export function Navbar() {
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             style={{
               top: "62px",
-              background: "var(--nav-bg)",
-              backdropFilter: "blur(16px)",
-              WebkitBackdropFilter: "blur(16px)",
+              background: isDark ? "rgba(12,13,16,0.97)" : "rgba(255,255,255,0.97)",
+              backdropFilter: "blur(20px)",
+              WebkitBackdropFilter: "blur(20px)",
               borderTop: "1px solid var(--nav-border)",
             }}
           >
+            {/* Mobile brand */}
+            <div className="mb-4 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
+              <Wordmark compact />
+            </div>
+
             {[...nav, { to: "/contact", label: "Contact" }].map((n, i) => (
               <motion.div
                 key={n.to}
@@ -190,7 +193,7 @@ export function Navbar() {
                   className="block no-underline"
                   style={{
                     fontFamily: "var(--font-serif)",
-                    fontSize: "clamp(36px, 11vw, 60px)",
+                    fontSize: "clamp(32px, 10vw, 54px)",
                     lineHeight: 1.05,
                     color: "var(--fg)",
                     transition: "color 0.15s",
@@ -207,14 +210,14 @@ export function Navbar() {
             >
               <Link
                 to="/events"
-                className="mt-4 inline-flex items-center gap-2 self-start px-5 py-3 no-underline"
+                className="mt-4 inline-flex items-center gap-2 self-start px-5 py-3 no-underline btn-sweep relative overflow-hidden"
                 style={{
                   background: "var(--accent)",
                   color: "#fff",
                   fontWeight: 800,
                   fontSize: "13px",
                   textTransform: "uppercase",
-                  letterSpacing: "0.05em",
+                  letterSpacing: "0.06em",
                 }}
               >
                 Join community

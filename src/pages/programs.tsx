@@ -4,6 +4,8 @@ import { CTA } from "@/components/page";
 import { CrayonShield, CrayonLock, CrayonMagnify, CrayonTerminal, CrayonFlag, CrayonNetwork } from "@/components/ui/handdrawn";
 import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
 import { AnimatedNotebook } from "@/components/ui/animated-notebook";
+import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
@@ -52,23 +54,35 @@ const programVisuals: Record<string, { light: string; dark: string; alt: string 
 
 export default function ProgramsPage() {
   usePageMeta(
-    "Programs — Reskilll",
+    "Programs — Reskilll Student Chapter",
     "Six long-term programs: fundamentals, workshops, aptitude, showcases, hackathons and CTFs."
   );
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const heroConfig = VIDEO_CONFIG.programs.hero;
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section
-        className="section-hero relative"
-        style={{ background: "var(--bg)", overflow: "visible" }}
+      {/* ── CINEMATIC HERO ────────────────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.1}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="flex items-center px-[var(--gutter)] py-24"
+        as="section"
+        aria-label="Programs"
       >
-        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
-        <div className="pointer-events-none absolute inset-0 mesh-bg-blue" aria-hidden="true" />
+        {/* Annotation */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>6 Tracks</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Practical · Competitive · Applied</span>
+        </div>
 
-        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.55fr]" style={{ overflow: "visible" }}>
+        <div className="relative z-10 grid items-center gap-12 lg:grid-cols-[1fr_0.55fr] w-full" style={{ overflow: "visible" }}>
           <div className="max-w-3xl">
             <FadeReveal>
               <p className="label accent-bar">What we explore</p>
@@ -113,7 +127,20 @@ export default function ProgramsPage() {
             />
           </div>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>Scroll to explore</span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── PROGRAM LISTING ──────────────────────────────────────── */}
       <div
@@ -236,16 +263,26 @@ export default function ProgramsPage() {
                     )}
                   </p>
 
-                  {/* Video assets for flagship programs */}
+                  {/* Video panels for flagship programs */}
                   {p.slug === "cybersecurity-fundamentals" && (
-                    <ScrollTriggeredScale delay={0.1} className="mt-8 max-w-xl">
-                      <ThemeAwareVideo
-                        asset={MEDIA_ASSETS.securityShield}
-                        withAccentCorner={true}
-                        caption="Defensive Security Crest · Hand-drawn Animated Shield"
-                        className="shadow-lg"
-                      />
-                    </ScrollTriggeredScale>
+                    <div className="mt-8 grid gap-6 md:grid-cols-2">
+                      <ScrollTriggeredScale delay={0.1} className="max-w-xl">
+                        <VideoPanel
+                          config={VIDEO_CONFIG.programs.cybersecurity}
+                          withCornerAccents
+                          caption="Defensive Security Crest · Animated Shield"
+                          aspectRatio="16/9"
+                        />
+                      </ScrollTriggeredScale>
+                      <ScrollTriggeredScale delay={0.18} className="max-w-xl">
+                        <VideoPanel
+                          config={VIDEO_CONFIG.programs.cyber_network}
+                          withCornerAccents
+                          caption="Cyber Network Mesh · Threat Intelligence"
+                          aspectRatio="16/9"
+                        />
+                      </ScrollTriggeredScale>
+                    </div>
                   )}
 
                   {p.slug === "security-workshops" && (
@@ -256,22 +293,22 @@ export default function ProgramsPage() {
 
                   {p.slug === "hackathons-builds" && (
                     <ScrollTriggeredScale delay={0.1} className="mt-8 max-w-xl">
-                      <ThemeAwareVideo
-                        asset={MEDIA_ASSETS.geometricShapes}
-                        withAccentCorner={true}
+                      <VideoPanel
+                        config={VIDEO_CONFIG.programs.hackathons}
+                        withCornerAccents
                         caption="Collaborative Prototyping · Dynamic Modular Assembly"
-                        className="shadow-lg"
+                        aspectRatio="16/9"
                       />
                     </ScrollTriggeredScale>
                   )}
 
                   {p.slug === "capture-the-flag" && (
                     <ScrollTriggeredScale delay={0.1} className="mt-8 max-w-xl">
-                      <ThemeAwareVideo
-                        asset={MEDIA_ASSETS.ctfFlag}
-                        withAccentCorner={true}
+                      <VideoPanel
+                        config={VIDEO_CONFIG.programs.ctf}
+                        withCornerAccents
                         caption="Capture The Flag · Holographic Electric Blue Flag"
-                        className="shadow-lg"
+                        aspectRatio="16/9"
                       />
                     </ScrollTriggeredScale>
                   )}

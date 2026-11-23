@@ -6,6 +6,8 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/field";
 import { Reveal } from "@/components/ui/reveal";
+import { VideoBackground } from "@/components/ui/video-background";
+import { VIDEO_CONFIG } from "@/data/video-config";
 import { site } from "@/data/site";
 import { usePageMeta } from "@/lib/meta";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
@@ -35,11 +37,12 @@ type Values = z.infer<typeof schema>;
 
 export default function ContactPage() {
   usePageMeta(
-    "Contact — Reskilll",
-    "Get in touch with the Reskilll community."
+    "Contact — Reskilll Student Chapter",
+    "Get in touch with the Reskilll Student Chapter community at SRMCEM Lucknow."
   );
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  const heroConfig = isDark ? VIDEO_CONFIG.contact.hero.dark : VIDEO_CONFIG.contact.hero.light;
 
   const [status, setStatus] = useState("");
   const {
@@ -65,12 +68,23 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section
-        className="section-hero relative overflow-hidden"
-        style={{ background: "var(--bg)" }}
+      {/* ── CINEMATIC HERO ────────────────────────────────────────── */}
+      <VideoBackground
+        config={heroConfig}
+        priority
+        parallaxFactor={0.1}
+        style={{ minHeight: "calc(100svh - 64px)" }}
+        className="flex items-center px-[var(--gutter)] py-24 overflow-hidden"
+        as="section"
       >
-        <div className="pointer-events-none absolute inset-0 tech-grid" aria-hidden="true" />
+        {/* Annotation top-right */}
+        <div
+          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          aria-hidden="true"
+        >
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>Reskilll Student Chapter</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>SRMCEM · Lucknow</span>
+        </div>
 
         {/* Large floating sculptural object — right side */}
         <motion.img
@@ -87,12 +101,12 @@ export default function ContactPage() {
             top: "50%",
             transform: "translateY(-50%)",
             width: "clamp(280px, 32vw, 500px)",
-            opacity: isDark ? 0.35 : 0.3,
-            zIndex: 1,
+            opacity: isDark ? 0.22 : 0.18,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, x: 50, scale: 0.9 }}
           animate={{
-            opacity: isDark ? 0.35 : 0.3,
+            opacity: isDark ? 0.22 : 0.18,
             x: 0,
             scale: 1,
             y: ["-50%", "calc(-50% - 20px)", "-50%"],
@@ -108,7 +122,7 @@ export default function ContactPage() {
           draggable={false}
         />
 
-        {/* Small accent floating top-left */}
+        {/* Small accent floating bottom-center */}
         <motion.img
           src={cut(isDark
             ? "Neon Blue Maze with Green Pathways.png"
@@ -122,12 +136,12 @@ export default function ContactPage() {
             right: "30%",
             bottom: "10%",
             width: "clamp(70px, 7vw, 110px)",
-            opacity: isDark ? 0.4 : 0.25,
-            zIndex: 1,
+            opacity: isDark ? 0.3 : 0.2,
+            zIndex: 15,
           }}
           initial={{ opacity: 0, scale: 0.6 }}
           animate={{
-            opacity: isDark ? 0.4 : 0.25,
+            opacity: isDark ? 0.3 : 0.2,
             scale: 1,
             y: [0, -12, 0],
             rotate: [0, 8, 0],
@@ -141,7 +155,7 @@ export default function ContactPage() {
           draggable={false}
         />
 
-        <div className="relative max-w-2xl" style={{ zIndex: 10 }}>
+        <div className="relative max-w-2xl" style={{ zIndex: 20 }}>
           <FadeReveal>
             <p className="label accent-bar">Say hello</p>
           </FadeReveal>
@@ -164,7 +178,19 @@ export default function ContactPage() {
             </p>
           </FadeReveal>
         </div>
-      </section>
+
+        {/* Scroll indicator */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
+          aria-hidden="true"
+        >
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
+          />
+        </div>
+      </VideoBackground>
 
       {/* ── FORM + CONTACT INFO ──────────────────────────────────── */}
       <div
