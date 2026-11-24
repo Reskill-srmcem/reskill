@@ -57,6 +57,9 @@ export function ThemeAwareVideo({
   const [reducedMotion, setReducedMotion] = useState(false);
   const [manualPause, setManualPause] = useState(false);
 
+  // Tracks the last loaded src to avoid spurious video.load() calls
+  const loadedSrcRef = useRef("");
+
   // 1. Detect reduced motion preference
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,7 +70,17 @@ export function ThemeAwareVideo({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // 2. IntersectionObserver for viewport-aware loading and playback
+  // Ref mirrors for use inside callbacks without being deps
+  const inViewRef = useRef(false);
+  const autoPlayRef = useRef(autoPlay);
+  const reducedMotionRef = useRef(reducedMotion);
+  const manualPauseRef = useRef(manualPause);
+  autoPlayRef.current = autoPlay;
+  reducedMotionRef.current = reducedMotion;
+  manualPauseRef.current = manualPause;
+
+  // 2. IntersectionObserver: play/pause only — never loads video
+  //    Fixed: removed reducedMotion/manualPause from deps (use refs instead)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -75,20 +88,17 @@ export function ThemeAwareVideo({
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
+        inViewRef.current = entry.isIntersecting;
         setInView(entry.isIntersecting);
 
         const video = videoRef.current;
         if (!video) return;
 
         if (entry.isIntersecting) {
-          if (autoPlay && !reducedMotion && !manualPause) {
-            video.play().catch(() => {
-              // Autoplay rejected (e.g. mobile battery saver mode)
-              setIsPlaying(false);
-            });
+          if (autoPlayRef.current && !reducedMotionRef.current && !manualPauseRef.current) {
+            video.play().catch(() => setIsPlaying(false));
           }
         } else {
-          // Pause immediately when outside viewport to conserve GPU & CPU
           if (!video.paused) {
             video.pause();
             setIsPlaying(false);
@@ -103,24 +113,29 @@ export function ThemeAwareVideo({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [autoPlay, reducedMotion, manualPause, priority]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [priority]);
 
-  // 3. Handle theme transition or activeAsset change
+  // 3. Src-change guard: ONLY reload when video file actually changes.
+  //    Critical fix: inView removed from deps — previously caused video.load()
+  //    on EVERY scroll-in, restarting playback with a full network fetch.
   useEffect(() => {
     const video = videoRef.current;
     if (!video || !activeAsset) return;
 
-    // Reset error state on source switch
+    const newSrc = activeAsset.sources.webm || activeAsset.sources.mp4 || "";
+    if (loadedSrcRef.current === newSrc) return; // Same file — do NOTHING
+
+    loadedSrcRef.current = newSrc;
     setHasError(false);
     setIsLoaded(false);
+    video.load(); // only fires when file genuinely changes
 
-    // Reload video with new sources
-    video.load();
-
-    if (inView && autoPlay && !reducedMotion && !manualPause) {
+    if (inViewRef.current && autoPlayRef.current && !reducedMotionRef.current && !manualPauseRef.current) {
       video.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
     }
-  }, [activeAsset?.id, inView, autoPlay, reducedMotion, manualPause]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeAsset?.id]); // ONLY depends on asset identity — NOT inView
 
   // Play/Pause manual toggle
   const togglePlay = () => {
@@ -176,8 +191,8 @@ export function ThemeAwareVideo({
           />
         </picture>
 
-        {/* Cinematic Video Element */}
-        {!reducedMotion && inView && !hasError && (
+        {/* Cinematic Video Element — always mounted once in view, never unmounted on scroll-out */}
+        {!reducedMotion && !hasError && (
           <video
             ref={videoRef}
             aria-label={activeAsset.ariaLabel}

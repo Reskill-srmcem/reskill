@@ -60,11 +60,11 @@
   --nav-bg:        rgba(255,255,255,0.90);
   --nav-border:    #E9E6DE;
 
-  /* Theme transition */
-  --theme-transition: background-color 0.3s var(--ease-out-soft),
-                      color 0.3s var(--ease-out-soft),
-                      border-color 0.3s var(--ease-out-soft),
-                      box-shadow 0.3s var(--ease-out-soft);
+  /* Theme transition — only color properties; box-shadow removed (causes
+     expensive layer rasterization and paint storms on every theme toggle) */
+  --theme-transition: background-color 0.25s var(--ease-out-soft),
+                      color 0.25s var(--ease-out-soft),
+                      border-color 0.25s var(--ease-out-soft);
 }
 
 /* ---------- DARK MODE TOKENS ---------- */
