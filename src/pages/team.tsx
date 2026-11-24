@@ -4,7 +4,7 @@ import { CTA } from "@/components/page";
 import { Reveal } from "@/components/ui/reveal";
 import { ResponsiveImage } from "@/components/ui/image";
 import { CrayonFlag, CrayonShield } from "@/components/ui/handdrawn";
-import { VideoBackground } from "@/components/ui/video-background";
+import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
 import { team } from "@/data/team";
 import { facultyCoordinator } from "@/data/faculty";
@@ -357,6 +357,192 @@ export default function TeamPage() {
               </RevealOnScroll>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── HOW THE TEAM WORKS ───────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        aria-label="How the team works"
+      >
+        <motion.img
+          src={cut(isDark
+            ? "Futuristic Cobalt and Lime Glass Vortex.png"
+            : "Glossy Blue Abstract Sculpture Landscape.png")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "2%",
+            top: "12%",
+            width: "clamp(80px, 9vw, 130px)",
+            opacity: isDark ? 0.35 : 0.2,
+            zIndex: 0,
+          }}
+          animate={{ y: [0, -14, 0], rotate: [0, 3, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          draggable={false}
+        />
+
+        <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
+          <Reveal>
+            <p className="label accent-bar">Structure</p>
+            <h2
+              className="mt-5"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 4.5vw, 60px)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                color: "var(--fg)",
+              }}
+            >
+              Eight roles.
+              <br />
+              <em style={{ color: "var(--accent)" }}>One direction.</em>
+            </h2>
+            <p className="lead mt-5" style={{ maxWidth: "50ch" }}>
+              The Reskilll leadership team is organized into distinct roles — not a hierarchy.
+              Every role has clear ownership, defined responsibilities, and direct involvement in running programs and events.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="space-y-6">
+              {[
+                {
+                  role: "Chapter Lead",
+                  description:
+                    "Sets direction and coordinates across all functions. The chapter lead is accountable for strategy, partnerships with the institution, and ensuring programs deliver on their intent.",
+                },
+                {
+                  role: "Campus Ambassador",
+                  description:
+                    "Bridges Reskilll and the wider student community. The ambassador drives awareness, outreach, and onboarding of new members.",
+                },
+                {
+                  role: "Technical Leads",
+                  description:
+                    "Own the design and delivery of technical programs: cybersecurity workshops, CTFs, hackathons, and reasoning sessions. They set the technical standard.",
+                },
+                {
+                  role: "Creative & Media",
+                  description:
+                    "Responsible for the visual identity, content, and community communications. This includes documentation of events, social presence, and design output.",
+                },
+                {
+                  role: "Operations",
+                  description:
+                    "Event logistics, member records, and coordination. The operations role keeps everything running on time and to plan.",
+                },
+              ].map((item, i) => (
+                <RevealOnScroll key={item.role} delay={i * 0.06}>
+                  <div
+                    style={{
+                      borderLeft: "2px solid var(--border)",
+                      paddingLeft: "clamp(16px, 2vw, 24px)",
+                      transition: "border-color 0.2s",
+                    }}
+                    onMouseEnter={(e) =>
+                      ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent)")
+                    }
+                    onMouseLeave={(e) =>
+                      ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")
+                    }
+                  >
+                    <p
+                      style={{
+                        fontFamily: "var(--font-serif)",
+                        fontSize: "clamp(16px, 1.6vw, 20px)",
+                        color: "var(--fg)",
+                        lineHeight: 1.2,
+                        letterSpacing: "-0.01em",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      {item.role}
+                    </p>
+                    <p className="text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}>
+                      {item.description}
+                    </p>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── COMMUNITY IN ACTION — real footage ───────────────────── */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          borderTop: "1px solid var(--border)",
+          minHeight: "clamp(300px, 40vw, 520px)",
+        }}
+        aria-label="Community in action"
+      >
+        {/* Real WhatsApp event footage */}
+        <video
+          src="/media/videos/community-02.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+          aria-hidden="true"
+        />
+        {/* Overlay */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="relative z-10 flex flex-col justify-end px-[var(--gutter)] pb-16 pt-24"
+          style={{ minHeight: "clamp(300px, 40vw, 520px)" }}
+        >
+          <Reveal>
+            <p
+              className="label"
+              style={{ color: "rgba(255,255,255,0.6)" }}
+            >
+              Community in action
+            </p>
+            <h2
+              className="mt-3"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(28px, 4.5vw, 56px)",
+                lineHeight: 1.0,
+                letterSpacing: "-0.02em",
+                color: "#fff",
+              }}
+            >
+              The team shows up.
+              <br />
+              <em style={{ color: "var(--accent)" }}>Every time.</em>
+            </h2>
+            <p
+              className="mt-4 text-sm"
+              style={{ color: "rgba(255,255,255,0.65)", maxWidth: "46ch", lineHeight: 1.75 }}
+            >
+              Every session, workshop, and competition is planned and executed by the
+              student leadership team. The community runs because people choose to run it.
+            </p>
+          </Reveal>
         </div>
       </section>
 

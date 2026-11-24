@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { nav, site } from "@/data/site";
 import { programs } from "@/data/programs";
-import { Wordmark } from "./wordmark";
+import { WordmarkFooter } from "./wordmark";
 
 export function Footer() {
   return (
@@ -37,7 +37,7 @@ export function Footer() {
           >
             {/* Official logo in footer */}
             <div className="mb-6">
-              <Wordmark />
+              <WordmarkFooter />
             </div>
 
             <p

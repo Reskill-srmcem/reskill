@@ -2,11 +2,8 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CTA } from "@/components/page";
 import { CrayonShield, CrayonLock, CrayonMagnify, CrayonTerminal, CrayonFlag, CrayonNetwork } from "@/components/ui/handdrawn";
-import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
-import { AnimatedNotebook } from "@/components/ui/animated-notebook";
 import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
-import { MEDIA_ASSETS } from "@/data/media-assets";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -55,7 +52,7 @@ const programVisuals: Record<string, { light: string; dark: string; alt: string 
 export default function ProgramsPage() {
   usePageMeta(
     "Programs — Reskilll Student Chapter",
-    "Six long-term programs: fundamentals, workshops, aptitude, showcases, hackathons and CTFs."
+    "Six program tracks — cybersecurity fundamentals, workshops, reasoning & aptitude, webinars, hackathons and CTFs."
   );
   const { theme } = useTheme();
   const isDark = theme === "dark";
@@ -101,9 +98,28 @@ export default function ProgramsPage() {
             </div>
             <FadeReveal delay={0.3}>
               <p className="lead" style={{ maxWidth: "54ch" }}>
-                Choose a direction, develop practical skills, and turn curiosity
-                into something you can demonstrate.
+                Every program at Reskilll is designed around doing rather than observing.
+                Pick a direction, develop practical skills, and build something you can demonstrate.
               </p>
+              <p className="mt-4 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.75, maxWidth: "52ch" }}>
+                Programs run across cybersecurity, analytical reasoning, collaborative building, and knowledge sharing — covering both technical depth and broader problem-solving ability.
+              </p>
+            </FadeReveal>
+
+            {/* Quick nav */}
+            <FadeReveal delay={0.5}>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {programs.map((p) => (
+                  <a
+                    key={p.slug}
+                    href={`#${p.slug}`}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest no-underline border transition-all hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                    style={{ borderColor: "var(--border)", color: "var(--muted-fg)" }}
+                  >
+                    {p.n < 10 ? `0${p.n}` : p.n} {p.name.split(" ")[0]}
+                  </a>
+                ))}
+              </div>
             </FadeReveal>
           </div>
 
@@ -155,7 +171,7 @@ export default function ProgramsPage() {
             <RevealOnScroll key={p.slug} delay={0.05}>
               <article
                 id={p.slug}
-                className="rule grid gap-8 py-10 lg:grid-cols-[1fr_2fr] lg:gap-16"
+                className="rule grid gap-8 py-14 lg:grid-cols-[1fr_2fr] lg:gap-16"
               >
                 {/* Number + name + floating visual column */}
                 <div className="flex flex-col justify-between">
@@ -186,7 +202,7 @@ export default function ProgramsPage() {
                     </h2>
                   </div>
 
-                  {/* Sculptural floating visual — no box, just the object */}
+                  {/* Sculptural floating visual */}
                   {visual && (
                     <div className="mt-6 hidden lg:flex items-center justify-start" aria-hidden="true" data-cursor="image" style={{ overflow: "visible" }}>
                       <motion.img
@@ -211,10 +227,41 @@ export default function ProgramsPage() {
 
                 {/* Content column */}
                 <div>
-                  <p style={{ color: "var(--muted-fg)", fontSize: "16px", lineHeight: 1.7 }}>
+                  {/* Introduction */}
+                  {p.intro && (
+                    <p style={{ color: "var(--fg)", fontSize: "17px", lineHeight: 1.75, maxWidth: "64ch", marginBottom: "1.25rem" }}>
+                      {p.intro}
+                    </p>
+                  )}
+
+                  <p style={{ color: "var(--muted-fg)", fontSize: "15px", lineHeight: 1.7, maxWidth: "64ch" }}>
                     {p.description}
                   </p>
 
+                  {/* Why it matters */}
+                  {p.whyItMatters && (
+                    <div className="mt-6 pl-4" style={{ borderLeft: "2px solid var(--accent)" }}>
+                      <p className="label" style={{ color: "var(--accent)", marginBottom: "6px" }}>Why it matters</p>
+                      <p style={{ color: "var(--muted-fg)", fontSize: "15px", lineHeight: 1.7 }}>{p.whyItMatters}</p>
+                    </div>
+                  )}
+
+                  {/* What you explore */}
+                  {p.whatYouExplore && p.whatYouExplore.length > 0 && (
+                    <div className="mt-7">
+                      <h3 className="label" style={{ color: "var(--muted-fg)" }}>What you explore</h3>
+                      <ul className="mt-3 space-y-2" style={{ listStyle: "none", padding: 0 }}>
+                        {p.whatYouExplore.map((item) => (
+                          <li key={item} className="flex items-start gap-3" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.65 }}>
+                            <span style={{ color: "var(--accent)", marginTop: "3px", flexShrink: 0 }}>→</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Topics */}
                   <h3 className="label mt-7" style={{ color: "var(--muted-fg)" }}>Topics</h3>
                   <div className="mt-2 flex flex-wrap gap-2">
                     {p.topics.map((t) => (
@@ -233,6 +280,14 @@ export default function ProgramsPage() {
                       </span>
                     ))}
                   </div>
+
+                  {/* Approach */}
+                  {p.approach && (
+                    <div className="mt-6">
+                      <h3 className="label" style={{ color: "var(--muted-fg)" }}>Learning approach</h3>
+                      <p className="mt-2" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.7 }}>{p.approach}</p>
+                    </div>
+                  )}
 
                   <h3
                     className="label mt-6"
@@ -285,10 +340,26 @@ export default function ProgramsPage() {
                     </div>
                   )}
 
-                  {p.slug === "security-workshops" && (
-                    <div className="mt-8 max-w-xl">
-                      <AnimatedNotebook />
-                    </div>
+                  {p.slug === "reasoning-aptitude" && (
+                    <ScrollTriggeredScale delay={0.1} className="mt-8 max-w-xl">
+                      <VideoPanel
+                        config={VIDEO_CONFIG.programs.reasoning}
+                        withCornerAccents
+                        caption="Geometric Studio Forms · Structured Analytical Thinking"
+                        aspectRatio="16/9"
+                      />
+                    </ScrollTriggeredScale>
+                  )}
+
+                  {p.slug === "webinars-showcases" && (
+                    <ScrollTriggeredScale delay={0.1} className="mt-8 max-w-xl">
+                      <VideoPanel
+                        config={VIDEO_CONFIG.programs.webinars}
+                        withCornerAccents
+                        caption="Abstract Shapes Assembling · Knowledge Connections"
+                        aspectRatio="16/9"
+                      />
+                    </ScrollTriggeredScale>
                   )}
 
                   {p.slug === "hackathons-builds" && (
@@ -324,9 +395,18 @@ export default function ProgramsPage() {
         className="section"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
       >
+        <FadeReveal>
+          <p className="label accent-bar">Your path</p>
+          <h2 className="headline mt-4" style={{ color: "var(--fg)" }}>
+            The learning journey.
+          </h2>
+          <p className="lead mt-3" style={{ maxWidth: "52ch" }}>
+            Every program at Reskilll follows a natural progression — from first exposure through to practised ability and public demonstration.
+          </p>
+        </FadeReveal>
         <h2 className="sr-only">Learning journey</h2>
         <ol
-          className="flex flex-col md:flex-row md:flex-wrap"
+          className="mt-10 flex flex-col md:flex-row md:flex-wrap"
           style={{ listStyle: "none", padding: 0 }}
         >
           {["Discover", "Learn", "Practice", "Compete", "Showcase"].map((s, i) => (

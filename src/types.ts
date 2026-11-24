@@ -14,7 +14,21 @@ export interface EventItem {
   featured?: boolean; publicationStatus: "draft" | "published";
   demo?: boolean; // seed content, not a confirmed event
 }
-export interface Program { slug: string; n: number; name: string; description: string; topics: string[]; activities: string; availability: "planned" | "available"; eventCategory?: EventCategory }
+export interface Program {
+  slug: string;
+  n: number;
+  name: string;
+  description: string;
+  topics: string[];
+  activities: string;
+  availability: "planned" | "available";
+  eventCategory?: EventCategory;
+  // Extended content fields
+  intro?: string;
+  whyItMatters?: string;
+  whatYouExplore?: string[];
+  approach?: string;
+}
 
 export interface TeamMember {
   name?: string;

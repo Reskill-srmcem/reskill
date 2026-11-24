@@ -12,6 +12,7 @@ import { site } from "@/data/site";
 import { usePageMeta } from "@/lib/meta";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { useTheme } from "@/lib/theme";
+import { RevealOnScroll } from "@/components/ui/section-transitions";
 
 const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
@@ -350,6 +351,209 @@ export default function ContactPage() {
           </div>
         </Reveal>
       </div>
+
+      {/* ── WHAT TO INCLUDE ──────────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
+        aria-label="Inquiry guidance"
+      >
+        <motion.img
+          src={cut(isDark
+            ? "Neon Lime Network Lattice.png"
+            : "Glossy Geometric Progression Sculpture.png")}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          className="pointer-events-none select-none object-contain hidden lg:block"
+          style={{
+            position: "absolute",
+            right: "2%",
+            top: "10%",
+            width: "clamp(80px, 9vw, 130px)",
+            opacity: isDark ? 0.35 : 0.2,
+            zIndex: 0,
+          }}
+          animate={{ y: [0, -14, 0], rotate: [0, -4, 0] }}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          draggable={false}
+        />
+
+        <div className="relative z-10">
+          <Reveal>
+            <p className="label accent-bar">What to include</p>
+            <h2
+              className="mt-5"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 4.5vw, 60px)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                color: "var(--fg)",
+              }}
+            >
+              Help us respond
+              <br />
+              <em style={{ color: "var(--accent)" }}>meaningfully.</em>
+            </h2>
+          </Reveal>
+
+          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                label: "General inquiry",
+                body: "Tell us who you are and what you're looking for. If you're a student interested in getting involved, include your year of study and what areas interest you most.",
+              },
+              {
+                label: "Workshop or speaking proposal",
+                body: "Include a brief description of your topic, expected depth level (beginner / intermediate / advanced), and your preferred session format. Length and timing can be discussed.",
+              },
+              {
+                label: "Partnership or collaboration",
+                body: "Describe the nature of the partnership, what you bring, and what you're looking for from Reskilll. We consider proposals that genuinely benefit our student community.",
+              },
+              {
+                label: "Sponsorship",
+                body: "Tell us about your organization and what kind of involvement you have in mind. Include relevant context about your products or services and how they relate to our community.",
+              },
+              {
+                label: "Volunteering",
+                body: "Explain your background, your skills, and the kind of contribution you'd like to make. Reskilll is built on student involvement — your time and expertise matter.",
+              },
+              {
+                label: "Media & documentation",
+                body: "If you're interested in covering or documenting a Reskilll event, let us know the format (photography, video, written) and your intended audience or platform.",
+              },
+            ].map((item, i) => (
+              <RevealOnScroll key={item.label} delay={i * 0.07}>
+                <div
+                  style={{
+                    border: "1px solid var(--border)",
+                    background: "var(--bg)",
+                    padding: "clamp(20px, 2.5vw, 28px)",
+                    transition: "border-color 0.25s",
+                  }}
+                  onMouseEnter={(e) =>
+                    ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent)")
+                  }
+                  onMouseLeave={(e) =>
+                    ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")
+                  }
+                >
+                  <p
+                    style={{
+                      fontFamily: "var(--font-mono)",
+                      fontSize: "11px",
+                      color: "var(--accent)",
+                      letterSpacing: "0.1em",
+                      textTransform: "uppercase",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    {item.label}
+                  </p>
+                  <p className="text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}>
+                    {item.body}
+                  </p>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── WAYS TO CONNECT ───────────────────────────────────────── */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+        aria-label="Ways to connect"
+      >
+        <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
+          <Reveal>
+            <p className="label accent-bar">Ways to connect</p>
+            <h2
+              className="mt-5"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(32px, 4.5vw, 60px)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                color: "var(--fg)",
+              }}
+            >
+              Three ways
+              <br />
+              <em style={{ color: "var(--accent)" }}>to get involved.</em>
+            </h2>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="space-y-10">
+              {[
+                {
+                  n: "01",
+                  title: "Join as a member",
+                  body: "SRMCEM students can join Reskilll as active members. Participation in programs, events, and community activities is open to all enrolled students. Reach out through this form or connect with an existing member.",
+                },
+                {
+                  n: "02",
+                  title: "Contribute as a practitioner",
+                  body: "If you have domain expertise in cybersecurity, software engineering, or a related field, we welcome guest speakers, workshop facilitators, and mentors. You set the format — we handle the logistics.",
+                },
+                {
+                  n: "03",
+                  title: "Support as a partner",
+                  body: "Organizations that support student-led technology education can explore partnership with Reskilll. This includes sponsoring events, providing tools and resources, or co-organizing initiatives.",
+                },
+              ].map((item, i) => (
+                <RevealOnScroll key={item.n} delay={i * 0.08}>
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "auto 1fr",
+                      gap: "20px",
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontFamily: "var(--font-mono)",
+                        fontSize: "11px",
+                        color: "var(--accent)",
+                        letterSpacing: "0.1em",
+                        paddingTop: "4px",
+                        opacity: 0.8,
+                      }}
+                    >
+                      {item.n}
+                    </span>
+                    <div>
+                      <p
+                        style={{
+                          fontFamily: "var(--font-serif)",
+                          fontSize: "clamp(18px, 1.9vw, 24px)",
+                          color: "var(--fg)",
+                          lineHeight: 1.2,
+                          letterSpacing: "-0.01em",
+                          marginBottom: "8px",
+                        }}
+                      >
+                        {item.title}
+                      </p>
+                      <p
+                        className="text-sm"
+                        style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}
+                      >
+                        {item.body}
+                      </p>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
     </>
   );
 }

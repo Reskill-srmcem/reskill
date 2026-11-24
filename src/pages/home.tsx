@@ -18,6 +18,7 @@ import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, ScrollTriggeredScale, MarqueeStrip } from "@/components/ui/section-transitions";
 import { ParallaxLayer } from "@/components/ui/parallax-section";
+import { WordmarkHero } from "@/components/layout/wordmark";
 
 /* ─── Framer Motion variants ────────────────────────────────────── */
 const heroContainer = {
@@ -445,7 +446,7 @@ export default function HomePage() {
 
       {/* ══ SECTION 04 — CYBERSECURITY (always dark, full video immersion) ═ */}
       <VideoBackground
-        config={isDark ? VIDEO_CONFIG.home.hero.dark : VIDEO_CONFIG.home.cybersecurity}
+        config={VIDEO_CONFIG.home.cybersecurity}
         as="section"
         className="section"
         style={{ borderTop: "1px solid #2A2D36" }}
@@ -667,7 +668,7 @@ export default function HomePage() {
             <VideoPanel
               config={VIDEO_CONFIG.home.programs}
               withCornerAccents
-              caption="Collaborative Engineering · Geometric Assembly"
+              caption="Blue Ribbon Flow · Editorial Programs Visual"
             />
           </ScrollTriggeredScale>
 
@@ -858,7 +859,7 @@ export default function HomePage() {
 
       {/* ══ SECTION 09 — FINAL CTA ═══════════════════════════════════ */}
       <VideoBackground
-        config={isDark ? VIDEO_CONFIG.home.hero.dark : VIDEO_CONFIG.home.hero.light}
+        config={VIDEO_CONFIG.home.community}
         as="section"
         className="section relative"
         style={{ borderTop: "1px solid var(--border)" }}
