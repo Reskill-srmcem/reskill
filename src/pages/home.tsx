@@ -93,6 +93,16 @@ export default function HomePage() {
 
           {/* Copy column */}
           <motion.div variants={heroContainer} initial="hidden" animate="show" className="z-10">
+
+            {/* Official logo — prominent hero lockup */}
+            <motion.div
+              variants={heroFade}
+              className="mb-6"
+              style={{ display: "inline-block" }}
+            >
+              <WordmarkHero />
+            </motion.div>
+
             <motion.p
               className="label"
               variants={heroFade}
@@ -820,6 +830,77 @@ export default function HomePage() {
 
       {/* ══ CINEMATIC BLUE RIBBON TRANSITION ════════════════════════ */}
       <BlueRibbonTransition />
+
+      {/* ══ COMMUNITY IN ACTION — real event footage ════════════════ */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          borderTop: "1px solid var(--border)",
+          minHeight: "clamp(300px, 38vw, 500px)",
+        }}
+        aria-label="Community in action"
+      >
+        {/* Real WhatsApp event footage */}
+        <video
+          src="/media/videos/community-01.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+          aria-hidden="true"
+        />
+        {/* Gradient overlay */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.25) 50%, rgba(0,0,0,0.05) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="relative z-10 flex flex-col justify-end px-[var(--gutter)] pb-16 pt-20"
+          style={{ minHeight: "clamp(300px, 38vw, 500px)" }}
+        >
+          <Reveal>
+            <p
+              className="label"
+              style={{ color: "rgba(255,255,255,0.6)" }}
+            >
+              Community in action
+            </p>
+            <h2
+              className="mt-3"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(28px, 4.5vw, 56px)",
+                lineHeight: 1.0,
+                letterSpacing: "-0.02em",
+                color: "#fff",
+              }}
+            >
+              Real students.
+              <br />
+              <em style={{ color: "#D6FF65" }}>Real learning.</em>
+            </h2>
+            <p
+              className="mt-4 text-sm"
+              style={{ color: "rgba(255,255,255,0.65)", maxWidth: "46ch", lineHeight: 1.75 }}
+            >
+              Every session at Reskilll is planned and run by members.
+              The community grows because students choose to build it together.
+            </p>
+          </Reveal>
+        </div>
+      </section>
 
       {/* ══ FACULTY COORDINATOR ══════════════════════════════════════ */}
       <section className="section" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }} aria-label="Faculty Coordinator">

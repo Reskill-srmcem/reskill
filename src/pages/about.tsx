@@ -11,6 +11,7 @@ import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, MarqueeStrip, ScrollTriggeredScale } from "@/components/ui/section-transitions";
+import { Reveal } from "@/components/ui/reveal";
 
 const cut = (name: string) => `/assets/processed/cutouts/${name}`;
 
@@ -714,6 +715,75 @@ export default function AboutPage() {
 
       {/* ── LEARNING JOURNEY ─────────────────────────────────────── */}
       <MarqueeStrip items={journey} speed={18} />
+
+      {/* ── COMMUNITY IN ACTION — real footage ───────────────────── */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          borderTop: "1px solid var(--border)",
+          minHeight: "clamp(300px, 40vw, 520px)",
+        }}
+        aria-label="Community in action"
+      >
+        {/* Real WhatsApp event footage */}
+        <video
+          src="/media/videos/community-04.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+          }}
+          aria-hidden="true"
+        />
+        {/* Gradient overlay */}
+        <div
+          style={{
+            position: "absolute",
+            inset: 0,
+            background:
+              "linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.08) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="relative z-10 flex flex-col justify-end px-[var(--gutter)] pb-16 pt-20"
+          style={{ minHeight: "clamp(300px, 40vw, 520px)" }}
+        >
+          <FadeReveal>
+            <p className="label" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Reskilll · SRMCEM Lucknow
+            </p>
+            <h2
+              className="mt-3"
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(28px, 4.5vw, 56px)",
+                lineHeight: 1.0,
+                letterSpacing: "-0.02em",
+                color: "#fff",
+              }}
+            >
+              The community
+              <br />
+              <em style={{ color: "var(--accent)" }}>in motion.</em>
+            </h2>
+            <p
+              className="mt-4 text-sm"
+              style={{ color: "rgba(255,255,255,0.65)", maxWidth: "46ch", lineHeight: 1.75 }}
+            >
+              Every event and program is an opportunity to learn something real,
+              meet people building seriously, and contribute to something that lasts
+              longer than a semester.
+            </p>
+          </FadeReveal>
+        </div>
+      </section>
 
       <CTA title="Start somewhere." />
     </>
