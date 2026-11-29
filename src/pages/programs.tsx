@@ -160,7 +160,7 @@ export default function ProgramsPage() {
 
       {/* ── PROGRAM LISTING ──────────────────────────────────────── */}
       <div
-        className="px-[var(--gutter)] pb-20"
+        className="px-[var(--gutter)] pt-12 pb-20"
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       >
         {programs.map((p, idx) => {

@@ -43,6 +43,7 @@ export function ThemeAwareVideo({
 }: ThemeAwareVideoProps) {
   const { theme } = useTheme();
   const isDark = theme === "dark";
+  // Note: theme is now fixed per route — no toggle possible
 
   // Determine current active asset based on theme
   const activeAsset = isDark ? (darkAsset ?? asset ?? lightAsset) : (lightAsset ?? asset ?? darkAsset);

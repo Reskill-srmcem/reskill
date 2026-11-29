@@ -11,10 +11,12 @@ export const site = {
   collegeShort: "SRMCEM",
   city: "Lucknow",
 };
+
+// Faculty Coordinator removed from navigation.
+// nav only contains pages that exist in the router.
 export const nav = [
-  { to: "/about", label: "About" },
-  { to: "/faculty-coordinator", label: "Faculty" },
-  { to: "/team", label: "Team" },
-  { to: "/events", label: "Events" },
+  { to: "/about",    label: "About" },
+  { to: "/team",     label: "Team" },
+  { to: "/events",   label: "Events" },
   { to: "/programs", label: "Programs" },
 ];

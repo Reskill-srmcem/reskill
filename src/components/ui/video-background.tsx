@@ -292,6 +292,20 @@ export const VideoBackground = memo(function VideoBackground({
               videoRef.current?.play().catch(() => {});
           }}
           onError={() => setHasError(true)}
+          onStalled={() => {
+            // On stall, attempt a gentle recovery if we're in view
+            if (inViewRef.current && shouldPlayRef.current && videoRef.current) {
+              const v = videoRef.current;
+              if (v.paused) v.play().catch(() => {});
+            }
+          }}
+          onWaiting={() => {
+            // Buffer underrun — resume as soon as possible
+            const v = videoRef.current;
+            if (v && inViewRef.current && shouldPlayRef.current) {
+              v.play().catch(() => {});
+            }
+          }}
           className="absolute inset-0 w-full h-full select-none"
           style={{
             objectFit: "cover",
@@ -507,6 +521,18 @@ export const VideoPanel = memo(function VideoPanel({
                 videoRef.current?.play().catch(() => {});
             }}
             onError={() => setHasError(true)}
+            onStalled={() => {
+              if (inViewRef.current && shouldPlayRef.current && videoRef.current) {
+                const v = videoRef.current;
+                if (v.paused) v.play().catch(() => {});
+              }
+            }}
+            onWaiting={() => {
+              const v = videoRef.current;
+              if (v && inViewRef.current && shouldPlayRef.current) {
+                v.play().catch(() => {});
+              }
+            }}
             className="absolute inset-0 w-full h-full object-cover select-none"
             style={{
               objectPosition: config.focalPoint ?? "center",

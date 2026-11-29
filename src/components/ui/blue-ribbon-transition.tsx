@@ -15,34 +15,40 @@ export function BlueRibbonTransition({
 }: BlueRibbonTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [inView, setInView] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // Track whether we have ever been in view — video is NEVER unmounted after first view
+  const hasBeenInViewRef = useRef(false);
+  const [hasBeenInView, setHasBeenInView] = useState(false);
+  const [reducedMotion] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; }
+  });
+  const inViewRef = useRef(false);
   const asset = MEDIA_ASSETS.cobaltSculpture;
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
+  // Stable IntersectionObserver — empty deps, created once
   useEffect(() => {
     const el = containerRef.current;
-    if (!el) return;
+    if (!el || reducedMotion) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0];
-        setInView(entry.isIntersecting);
+        inViewRef.current = entry.isIntersecting;
 
-        const video = videoRef.current;
-        if (!video) return;
-
-        if (entry.isIntersecting && !reducedMotion) {
-          video.play().catch(() => {});
+        if (entry.isIntersecting) {
+          if (!hasBeenInViewRef.current) {
+            // First time in view — mount the video
+            hasBeenInViewRef.current = true;
+            setHasBeenInView(true);
+          } else {
+            // Already mounted — just resume playback
+            videoRef.current?.play().catch(() => {});
+          }
         } else {
-          video.pause();
+          // Out of view — pause without destroying
+          if (videoRef.current && !videoRef.current.paused) {
+            videoRef.current.pause();
+          }
         }
       },
       { threshold: 0.1, rootMargin: "100px 0px" }
@@ -50,7 +56,8 @@ export function BlueRibbonTransition({
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [reducedMotion]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (variant === "subtle") {
     return (
@@ -88,7 +95,9 @@ export function BlueRibbonTransition({
         minHeight: "120px",
       }}
     >
-      {/* Background Ribbon Video with soft edge feathering */}
+      {/* Background Ribbon Video with soft edge feathering.
+          ALWAYS render the picture/video — only the video is conditionally mounted
+          after the first viewport entry (never unmounted after that). */}
       <div
         className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-35 dark:opacity-25"
         style={{
@@ -96,25 +105,36 @@ export function BlueRibbonTransition({
           WebkitMaskImage: "linear-gradient(to right, transparent, black 15%, black 85%, transparent)",
         }}
       >
-        {!reducedMotion && inView ? (
+        {/* Static poster — always visible until video loads */}
+        <img
+          src={asset.poster.webp}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+          style={{
+            opacity: hasBeenInView && !reducedMotion ? 0 : 1,
+            transition: "opacity 0.6s ease",
+          }}
+        />
+
+        {/* Video — mounted ONCE after first viewport entry, never unmounted */}
+        {hasBeenInView && !reducedMotion && (
           <video
             ref={videoRef}
             muted
             playsInline
             loop
-            preload="none"
-            className="h-full w-full object-cover object-center"
-            poster={asset.poster.webp}
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            onLoadedData={() => {
+              if (inViewRef.current) {
+                videoRef.current?.play().catch(() => {});
+              }
+            }}
           >
             <source src={asset.sources.webm} type="video/webm" />
             <source src={asset.sources.mp4} type="video/mp4" />
           </video>
-        ) : (
-          <img
-            src={asset.poster.webp}
-            alt="Cobalt ribbon decorative transition"
-            className="h-full w-full object-cover object-center"
-          />
         )}
       </div>
 
@@ -122,7 +142,7 @@ export function BlueRibbonTransition({
       <div className="relative z-10 flex flex-col justify-between px-[var(--gutter)] py-8 md:flex-row md:items-center">
         <div>
           <span className="mono text-xs font-semibold tracking-wider text-[var(--accent)] uppercase">
-            Creative Technology & Motion
+            Creative Technology &amp; Motion
           </span>
           <h3
             className="mt-1 font-serif text-2xl md:text-3xl"

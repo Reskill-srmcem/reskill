@@ -1,53 +1,73 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+/**
+ * RESKILLL — ROUTE-BASED THEME SYSTEM
+ *
+ * Global theme toggle has been removed.
+ * Each route has a fixed, immutable theme determined by its path.
+ * No user preference is stored. No localStorage is used.
+ * The theme applies immediately on route change with zero React rerender overhead.
+ */
+
+import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 
 type Theme = "light" | "dark";
 
-interface ThemeCtx {
-  theme: Theme;
-  toggle: () => void;
-  setTheme: (t: Theme) => void;
+/** Page theme map — route prefix → fixed theme */
+const PAGE_THEME_MAP: Record<string, Theme> = {
+  "/":          "dark",
+  "/about":     "light",
+  "/team":      "light",
+  "/events":    "light",
+  "/programs":  "dark",
+  "/contact":   "light",
+};
+
+/** Resolve theme for a given pathname.
+ *  Exact match first, then prefix match (longest wins), then default light. */
+function resolveTheme(pathname: string): Theme {
+  if (PAGE_THEME_MAP[pathname]) return PAGE_THEME_MAP[pathname];
+
+  // Prefix match — e.g. /events/some-slug → "light"
+  let best: Theme = "light";
+  let bestLen = 0;
+  for (const [prefix, theme] of Object.entries(PAGE_THEME_MAP)) {
+    if (prefix !== "/" && pathname.startsWith(prefix) && prefix.length > bestLen) {
+      best = theme;
+      bestLen = prefix.length;
+    }
+  }
+  return best;
 }
 
-const Ctx = createContext<ThemeCtx | null>(null);
+interface ThemeCtx {
+  theme: Theme;
+}
+
+const Ctx = createContext<ThemeCtx>({ theme: "light" });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => {
-    // Read from localStorage first; fall back to system preference
-    const stored = typeof localStorage !== "undefined" ? localStorage.getItem("rsTheme") : null;
-    if (stored === "dark" || stored === "light") return stored;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark";
-    return "light";
-  });
+  const { pathname } = useLocation();
+  const theme = resolveTheme(pathname);
 
   useEffect(() => {
     const root = document.documentElement;
+    // Apply class synchronously — no transition delay
     if (theme === "dark") {
       root.classList.add("dark");
     } else {
       root.classList.remove("dark");
     }
-    localStorage.setItem("rsTheme", theme);
+    // Set data attribute for any CSS [data-theme] selectors
+    root.setAttribute("data-theme", theme);
   }, [theme]);
 
-  // Listen for OS theme changes when user has no explicit preference stored
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = (e: MediaQueryListEvent) => {
-      const stored = localStorage.getItem("rsTheme");
-      if (!stored) setThemeState(e.matches ? "dark" : "light");
-    };
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  const setTheme = (t: Theme) => setThemeState(t);
-  const toggle = () => setThemeState((prev) => (prev === "dark" ? "light" : "dark"));
-
-  return <Ctx.Provider value={{ theme, toggle, setTheme }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ theme }}>{children}</Ctx.Provider>;
 }
 
+/** Read the current fixed page theme. No toggle exposed. */
 export function useTheme() {
-  const ctx = useContext(Ctx);
-  if (!ctx) throw new Error("useTheme must be used within ThemeProvider");
-  return ctx;
+  return useContext(Ctx);
 }
+
+/** Utility: resolve theme for a pathname without React context */
+export { resolveTheme };

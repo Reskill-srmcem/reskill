@@ -11,7 +11,6 @@ import { BlueRibbonTransition } from "@/components/ui/blue-ribbon-transition";
 import { VIDEO_CONFIG } from "@/data/video-config";
 import { programs } from "@/data/programs";
 import { team } from "@/data/team";
-import { facultyCoordinator } from "@/data/faculty";
 import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -481,7 +480,7 @@ export default function HomePage() {
             <FadeReveal>
               <p className="label accent-bar" style={{ color: "#9298A8", "--accent": "#5570FF" } as React.CSSProperties}>Cybersecurity</p>
             </FadeReveal>
-            <div className="mt-6">
+            <div className="mt-4">
               <LineReveal className="headline" style={{ color: "#F1F0EA" } as React.CSSProperties} delay={0.05}>Know your</LineReveal>
               <LineReveal className="headline" style={{ color: "#5570FF", fontStyle: "italic" } as React.CSSProperties} delay={0.15}>attack surface.</LineReveal>
             </div>
@@ -574,10 +573,10 @@ export default function HomePage() {
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)", overflow: "visible" }}
         aria-label="Community"
       >
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_0.6fr] relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.6fr] relative z-10">
           <div>
             <FadeReveal><p className="label accent-bar">The community</p></FadeReveal>
-            <div className="mt-6">
+            <div className="mt-4">
               <LineReveal className="display" delay={0}>Curiosity</LineReveal>
               <LineReveal className="display" delay={0.1} style={{ color: "var(--accent)", fontStyle: "italic" } as React.CSSProperties}>
                 creates momentum.
@@ -592,7 +591,7 @@ export default function HomePage() {
             </FadeReveal>
 
             {/* Principles list */}
-            <div className="mt-12 grid gap-6 sm:grid-cols-2 relative z-10">
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 relative z-10">
               {[
                 { title: "Learn in public", body: "Ask questions and share what you're working through. Confusion is part of the process.", n: "01" },
                 { title: "Build with intent", body: "Make things that solve a real problem. Prototype, iterate, and ship something real.", n: "02" },
@@ -673,7 +672,7 @@ export default function HomePage() {
         </div>
 
         {/* Two video panels — editorial layout */}
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <ScrollTriggeredScale delay={0}>
             <VideoPanel
               config={VIDEO_CONFIG.home.programs}
@@ -902,41 +901,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ══ FACULTY COORDINATOR ══════════════════════════════════════ */}
-      <section className="section" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }} aria-label="Faculty Coordinator">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.4fr_1fr] lg:gap-16">
-          <Reveal>
-            <div
-              className="overflow-hidden editorial-frame"
-              style={{ aspectRatio: "4/5", maxWidth: "240px", background: "var(--surface-muted)", border: "1px solid var(--border)", backgroundImage: "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)" }}
-              data-cursor="image"
-            >
-              {facultyCoordinator.portrait && (
-                <img
-                  src={facultyCoordinator.portrait.src}
-                  alt={facultyCoordinator.portrait.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                  onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-                />
-              )}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="label accent-bar" style={{ color: "var(--accent)" }}>Under the guidance of</p>
-            <h2 className="mt-3" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(32px, 5vw, 72px)", lineHeight: 1.0, letterSpacing: "-0.015em", color: "var(--fg)" }}>
-              {facultyCoordinator.name}
-            </h2>
-            <p className="mt-2 text-sm uppercase tracking-widest font-bold" style={{ color: "var(--muted-fg)" }}>
-              {facultyCoordinator.title}
-            </p>
-            <div className="mt-8">
-              <Link to="/faculty-coordinator" className="ulink" data-cursor="link">Faculty profile</Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       {/* ══ SECTION 09 — FINAL CTA ═══════════════════════════════════ */}
       <VideoBackground

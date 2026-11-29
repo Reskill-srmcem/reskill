@@ -195,7 +195,7 @@ export default function ContactPage() {
 
       {/* ── FORM + CONTACT INFO ──────────────────────────────────── */}
       <div
-        className="grid gap-[var(--gutter)] px-[var(--gutter)] pb-16 md:grid-cols-2"
+        className="grid gap-[var(--gutter)] px-[var(--gutter)] pt-12 pb-16 md:grid-cols-2"
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
       >
         {/* Form */}
@@ -398,7 +398,7 @@ export default function ContactPage() {
             </h2>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 label: "General inquiry",
@@ -468,7 +468,7 @@ export default function ContactPage() {
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         aria-label="Ways to connect"
       >
-        <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="label accent-bar">Ways to connect</p>
             <h2

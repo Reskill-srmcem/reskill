@@ -296,28 +296,6 @@ export const VIDEO_CONFIG = {
       ariaLabel: "Reskilll Student Chapter team in action",
     } as VideoConfig,
   },
-  faculty: {
-    hero: {
-      light: {
-        src: "/media/videos/cobalt-sculpture.mp4",
-        srcWebm: "/media/videos/cobalt-sculpture.webm",
-        poster: "/media/posters/cobalt-sculpture.webp",
-        overlay: "cinematic-light",
-        overlayOpacity: 0.42,
-        focalPoint: "center center",
-        ariaLabel: "Cobalt sculpture — faculty page background",
-      } as VideoConfig,
-      dark: {
-        src: "/media/videos/security-shield.mp4",
-        srcWebm: "/media/videos/security-shield.webm",
-        poster: "/media/posters/security-shield.webp",
-        overlay: "cinematic-dark",
-        overlayOpacity: 0.6,
-        focalPoint: "center center",
-        ariaLabel: "Security shield — faculty page dark background",
-      } as VideoConfig,
-    },
-  },
 } as const;
 
 /**
@@ -332,7 +310,6 @@ export const VIDEO_MANIFEST = {
     isNew: false,
     assignments: [
       { page: "home", section: "hero (light)", unique: true },
-      { page: "faculty", section: "hero (light)", unique: false, reason: "Warm editorial character fits faculty page" },
       { page: "contact", section: "hero (light)", unique: false, reason: "Only suitable light editorial video not used as primary elsewhere" },
     ],
   },
@@ -351,7 +328,6 @@ export const VIDEO_MANIFEST = {
     assignments: [
       { page: "home", section: "cybersecurity panel", unique: true },
       { page: "programs", section: "cybersecurity video panel", unique: false, reason: "Direct content match — cybersecurity program visual" },
-      { page: "faculty", section: "hero (dark)", unique: false, reason: "Academic authority tone works with shield motif" },
     ],
   },
   "ctf-flag": {

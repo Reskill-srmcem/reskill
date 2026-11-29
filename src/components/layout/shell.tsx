@@ -5,22 +5,24 @@ import { Navbar } from "./navbar";
 import { Footer } from "./footer";
 import { ScrollProgressBar } from "@/components/ui/section-transitions";
 import { FluidCursor } from "@/components/ui/fluid-cursor";
-import { useTheme } from "@/lib/theme";
+import { ThemeProvider, useTheme } from "@/lib/theme";
 
 /**
  * ThemedCursor — isolated theme subscription so Shell itself does NOT
- * subscribe to useTheme(). This prevents Shell (and <Outlet />) from
- * re-rendering on every theme toggle.
+ * re-render on route changes that only affect the cursor color.
  */
 function ThemedCursor() {
   const { theme } = useTheme();
   return <FluidCursor isDark={theme === "dark"} />;
 }
 
-export function Shell() {
+/**
+ * InnerShell — the actual page scaffold.
+ * Lives inside ThemeProvider (which needs router context via useLocation).
+ */
+function InnerShell() {
   const { pathname, hash } = useLocation();
   const main = useRef<HTMLElement>(null);
-  // theme subscription removed from Shell — moved to ThemedCursor above
 
   useEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
@@ -31,7 +33,6 @@ export function Shell() {
   return (
     <>
       {/* Global fluid cursor — WebGL, pointer-events:none */}
-      {/* Isolated in its own component so theme changes don't rerender Shell */}
       <ThemedCursor />
 
       {/* Scroll progress indicator — fixed bar at top of viewport */}
@@ -70,5 +71,17 @@ export function Shell() {
 
       <Footer />
     </>
+  );
+}
+
+/**
+ * Shell — route-level wrapper.
+ * ThemeProvider wraps InnerShell so it can call useLocation() internally.
+ */
+export function Shell() {
+  return (
+    <ThemeProvider>
+      <InnerShell />
+    </ThemeProvider>
   );
 }

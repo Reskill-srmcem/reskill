@@ -269,7 +269,7 @@ export default function EventsPage() {
             </p>
           </Reveal>
 
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {eventTypes.map((type, i) => (
               <RevealOnScroll key={type.label} delay={i * 0.08}>
                 <article
@@ -413,7 +413,7 @@ export default function EventsPage() {
           draggable={false}
         />
 
-        <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="label accent-bar">How events work</p>
             <h2
@@ -509,10 +509,10 @@ export default function EventsPage() {
         className="px-[var(--gutter)] pb-16"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
       >
-        <div className="pt-10 mb-6">
+        <div className="pt-10 mb-4">
           <p className="label accent-bar" style={{ color: "var(--muted-fg)" }}>Events listing</p>
           <h2
-            className="mt-4"
+            className="mt-3"
             style={{
               fontFamily: "var(--font-serif)",
               fontSize: "clamp(28px, 4vw, 48px)",

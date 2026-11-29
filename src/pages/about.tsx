@@ -329,7 +329,7 @@ export default function AboutPage() {
             </FadeReveal>
           </div>
           <FadeReveal delay={0.2}>
-            <div className="pt-[calc(var(--gutter)*0.5)]">
+            <div className="pt-4">
               <div className="space-y-6">
                 {[
                   { title: "Practical learning", body: "Workshops, labs, and guided exercises that give students direct experience with real tools in controlled, authorized environments." },
@@ -513,10 +513,10 @@ export default function AboutPage() {
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)", overflow: "visible" }}
         aria-label="Student development"
       >
-        <div className="grid items-center gap-16 lg:grid-cols-[1fr_0.6fr] relative z-10">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.6fr] relative z-10">
           <div>
             <FadeReveal><p className="label accent-bar">Student development</p></FadeReveal>
-            <div className="mt-6">
+            <div className="mt-4">
               <LineReveal className="display" delay={0}>Curiosity</LineReveal>
               <LineReveal className="display" delay={0.1} style={{ color: "var(--accent)", fontStyle: "italic" } as React.CSSProperties}>
                 creates momentum.
@@ -617,7 +617,7 @@ export default function AboutPage() {
           </FadeReveal>
         </div>
 
-        <div className="mt-8 space-y-2">
+        <div className="mt-6 space-y-2">
           {programs.map((p, i) => (
             <RevealOnScroll key={p.slug} delay={i * 0.05}>
               <Link
@@ -685,7 +685,7 @@ export default function AboutPage() {
             </FadeReveal>
           </div>
           <FadeReveal delay={0.2}>
-            <div className="pt-[calc(var(--gutter)*0.5)]">
+            <div className="pt-4">
               <div className="space-y-5">
                 {[
                   { step: "01", title: "Attend an event", body: "Start with any upcoming workshop, session, or challenge. No prior registration is typically required — check the events page for format details." },

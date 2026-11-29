@@ -7,7 +7,6 @@ import { CrayonFlag, CrayonShield } from "@/components/ui/handdrawn";
 import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
 import { team } from "@/data/team";
-import { facultyCoordinator } from "@/data/faculty";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -387,7 +386,7 @@ export default function TeamPage() {
           draggable={false}
         />
 
-        <div className="relative z-10 grid gap-16 lg:grid-cols-2 lg:gap-24">
+        <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <p className="label accent-bar">Structure</p>
             <h2
@@ -546,90 +545,6 @@ export default function TeamPage() {
         </div>
       </section>
 
-      {/* ── FACULTY COORDINATOR ──────────────────────────────────── */}
-      <section
-        className="section relative overflow-hidden"
-        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
-        aria-label="Faculty Coordinator"
-      >
-        {/* Floating accent near faculty section */}
-        <motion.img
-          src={cut(isDark
-            ? "Reflective Geometric Molecular Sculpture.png"
-            : "Cobalt Glass Geometric Sculpture.png")}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="pointer-events-none select-none object-contain hidden lg:block"
-          style={{
-            position: "absolute",
-            left: "3%",
-            bottom: "8%",
-            width: "clamp(60px, 7vw, 100px)",
-            opacity: isDark ? 0.4 : 0.22,
-            zIndex: 0,
-          }}
-          animate={{ y: [0, -10, 0], rotate: [0, 5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          draggable={false}
-        />
-
-        <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-16">
-          <Reveal>
-            <div
-              className="overflow-hidden"
-              style={{
-                aspectRatio: "4/5",
-                width: "clamp(160px, 20vw, 240px)",
-                background: "var(--surface-muted)",
-                border: "1px solid var(--border)",
-                backgroundImage:
-                  "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
-              }}
-              data-cursor="image"
-            >
-              {facultyCoordinator.portrait && (
-                <img
-                  src={facultyCoordinator.portrait.src}
-                  alt={facultyCoordinator.portrait.alt}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-top"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = "none";
-                  }}
-                />
-              )}
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <p className="label accent-bar" style={{ color: "var(--accent)" }}>Under the guidance of</p>
-            <h2
-              className="mt-3"
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "clamp(32px, 5vw, 72px)",
-                lineHeight: 1.0,
-                letterSpacing: "-0.015em",
-                color: "var(--fg)",
-              }}
-            >
-              {facultyCoordinator.name}
-            </h2>
-            <p
-              className="mt-2 text-sm uppercase tracking-widest font-bold"
-              style={{ color: "var(--muted-fg)" }}
-            >
-              {facultyCoordinator.title}
-            </p>
-            <div className="mt-8">
-              <Link to="/faculty-coordinator" className="ulink" data-cursor="link">
-                Faculty profile
-              </Link>
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
       <CTA title="Join in." />
     </>
