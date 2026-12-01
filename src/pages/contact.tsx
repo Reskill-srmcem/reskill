@@ -1,11 +1,14 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/field";
 import { VideoBackground } from "@/components/ui/video-background";
+import { PlatformIcon } from "@/components/ui/social-icons";
 import { VIDEO_CONFIG } from "@/data/video-config";
+import { COMMUNITY_PLATFORMS, COMMUNITY_ROUTE } from "@/data/community";
 import { site } from "@/data/site";
 import { usePageMeta } from "@/lib/meta";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
@@ -232,15 +235,37 @@ export default function ContactPage() {
               )}
             </p>
 
-            <p className="mt-3" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
-              {site.social.length
-                ? site.social.map((s) => (
-                    <a key={s.url} className="ulink mr-5" data-cursor="link" href={s.url}>
-                      {s.label}
-                    </a>
-                  ))
-                : "Social links will appear here once confirmed."}
-            </p>
+            <div className="mt-5 flex flex-col gap-2.5">
+              {COMMUNITY_PLATFORMS.map((platform) => (
+                <a
+                  key={platform.id}
+                  href={platform.url}
+                  target={platform.target}
+                  rel={platform.rel}
+                  aria-label={platform.ariaLabel}
+                  data-cursor="link"
+                  className="group inline-flex min-h-[40px] w-fit items-center gap-2.5 no-underline transition-colors hover:text-[var(--accent-text,var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                  style={{ color: "var(--fg)", fontSize: "15px" }}
+                >
+                  <PlatformIcon
+                    id={platform.id}
+                    className="size-4 shrink-0 text-[var(--muted-fg)] transition-colors group-hover:text-[var(--accent-text,var(--accent))]"
+                  />
+                  <span>{platform.footerLabel}</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-xs opacity-65 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    ↗
+                  </span>
+                </a>
+              ))}
+              <div className="pt-2">
+                <Link to={COMMUNITY_ROUTE} className="ulink" data-cursor="link">
+                  Join the community →
+                </Link>
+              </div>
+            </div>
 
             <div className="mt-6 pt-6" style={{ borderTop: "1px solid var(--border)" }}>
               <h3 className="label" style={{ color: "var(--muted-fg)" }}>Speakers &amp; partners</h3>

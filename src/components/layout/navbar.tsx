@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { nav } from "@/data/site";
+import { COMMUNITY_ROUTE } from "@/data/community";
 import { Wordmark } from "./wordmark";
 import { useTheme } from "@/lib/theme";
 
@@ -89,7 +90,7 @@ export function Navbar() {
           </Link>
 
           <Link
-            to="/events"
+            to={COMMUNITY_ROUTE}
             className={`${pillBase} btn-sweep relative overflow-hidden`}
             style={{
               background: "var(--accent)",
@@ -166,7 +167,7 @@ export function Navbar() {
 
             <div className="pt-6">
               <Link
-                to="/events"
+                to={COMMUNITY_ROUTE}
                 className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 px-5 py-3 no-underline btn-sweep relative overflow-hidden"
                 style={{
                   background: "var(--accent)",

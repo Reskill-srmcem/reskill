@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { HandArrow } from "@/components/ui/handdrawn";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
+import { COMMUNITY_ROUTE } from "@/data/community";
 
 export const PageHead = ({
   label,
@@ -122,13 +123,16 @@ export const CTA = ({
       </FadeReveal>
 
       <FadeReveal delay={0.22}>
-        <div className="mt-7 flex flex-wrap gap-3.5">
+        <div className="mt-7 flex flex-wrap items-center gap-3.5">
           <Button asChild magnetic>
-            <Link to="/events" data-cursor="button">Explore upcoming events</Link>
+            <Link to={COMMUNITY_ROUTE} data-cursor="button">Join the Community</Link>
           </Button>
           <Button asChild variant="outline">
-            <Link to="/contact" data-cursor="button">Get in touch</Link>
+            <Link to="/events" data-cursor="button">Explore upcoming events</Link>
           </Button>
+          <Link to="/contact" className="ulink" data-cursor="link">
+            Get in touch
+          </Link>
         </div>
       </FadeReveal>
     </div>

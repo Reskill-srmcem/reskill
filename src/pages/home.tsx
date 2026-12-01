@@ -6,6 +6,7 @@ import { HandUnderline, CrayonTerminal } from "@/components/ui/handdrawn";
 import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { BlueRibbonTransition } from "@/components/ui/blue-ribbon-transition";
 import { VIDEO_CONFIG } from "@/data/video-config";
+import { COMMUNITY_ROUTE } from "@/data/community";
 import { programs } from "@/data/programs";
 import { team } from "@/data/team";
 import { facultyCoordinator } from "@/data/faculty";
@@ -923,7 +924,7 @@ export default function HomePage() {
               </p>
               <div className="mt-6 flex flex-wrap gap-3.5">
                 <Button asChild magnetic>
-                  <Link to="/events" data-cursor="button">Join the Community</Link>
+                  <Link to={COMMUNITY_ROUTE} data-cursor="button">Join the Community</Link>
                 </Button>
                 <Button asChild variant="outline">
                   <Link to="/contact" data-cursor="button">Get in touch</Link>

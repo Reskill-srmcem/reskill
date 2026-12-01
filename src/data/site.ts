@@ -1,3 +1,5 @@
+import { COMMUNITY_PLATFORMS } from "@/data/community";
+
 // Only publish details that have been confirmed by the chapter.
 export const site = {
   name: "Reskilll Student Chapter",
@@ -5,7 +7,12 @@ export const site = {
   description: "A student-led technology community at SRMCEM that learns by doing — cybersecurity, hackathons, CTFs, and more.",
   baseUrl: undefined as string | undefined, // set when a production domain exists
   contactEmail: undefined as string | undefined, // e.g. "hello@example.org"
-  social: [] as { label: string; url: string }[],
+  social: COMMUNITY_PLATFORMS.map((p) => ({
+    id: p.id,
+    label: p.footerLabel,
+    url: p.url,
+    ariaLabel: p.ariaLabel,
+  })),
   affiliation: "Reskilll Student Chapter · Shri Ramswaroop Memorial College of Engineering & Management, Lucknow. Affiliation details to be confirmed before launch.",
   college: "Shri Ramswaroop Memorial College of Engineering & Management",
   collegeShort: "SRMCEM",

@@ -19,6 +19,7 @@ const PAGE_THEME_MAP: Record<string, Theme> = {
   "/team":      "dark",
   "/events":    "dark",
   "/programs":  "dark",
+  "/community": "dark",
   "/contact":   "dark",
 };
 

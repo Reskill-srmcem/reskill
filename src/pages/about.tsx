@@ -5,6 +5,7 @@ import { ThemeAwareVideo } from "@/components/ui/theme-aware-video";
 import { MEDIA_ASSETS } from "@/data/media-assets";
 import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
+import { COMMUNITY_ROUTE } from "@/data/community";
 import { programs } from "@/data/programs";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -486,10 +487,10 @@ export default function AboutPage() {
 
             <div className="grid gap-5 sm:grid-cols-2">
               {[
-                { step: "01", title: "Attend an event", body: "Start with any upcoming workshop, session, or challenge on the calendar." },
-                { step: "02", title: "Join the community", body: "Connect with members at campus sessions and follow chapter announcements." },
-                { step: "03", title: "Explore a program", body: "Choose a track that interests you and practice alongside peers." },
-                { step: "04", title: "Contribute", body: "Share what you learn, help others debug, or showcase a project." },
+                { step: "01", title: "Attend an event", body: "Start with any upcoming workshop, session, or challenge on the calendar.", to: "/events", cta: "Browse events →" },
+                { step: "02", title: "Join the community", body: "Connect with members on WhatsApp, LinkedIn, and Instagram for updates.", to: COMMUNITY_ROUTE, cta: "Join the community →" },
+                { step: "03", title: "Explore a program", body: "Choose a track that interests you and practice alongside peers.", to: "/programs", cta: "View programs →" },
+                { step: "04", title: "Contribute", body: "Share what you learn, help others debug, or showcase a project.", to: "/contact", cta: "Get in touch →" },
               ].map((item, i) => (
                 <RevealOnScroll key={item.step} delay={i * 0.05}>
                   <div className="rule pt-4">
@@ -498,6 +499,11 @@ export default function AboutPage() {
                       {item.title}
                     </h3>
                     <p className="mt-1.5 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.6 }}>{item.body}</p>
+                    <div className="mt-2.5">
+                      <Link to={item.to} className="text-xs font-mono uppercase tracking-wider no-underline hover:underline" style={{ color: "var(--accent-text, var(--accent))" }} data-cursor="link">
+                        {item.cta}
+                      </Link>
+                    </div>
                   </div>
                 </RevealOnScroll>
               ))}

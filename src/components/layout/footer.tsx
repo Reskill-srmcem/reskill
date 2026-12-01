@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { COORDINATOR_FORM_URL, nav, site, trustedPartners, type PartnerItem } from "@/data/site";
+import { COMMUNITY_PLATFORMS, COMMUNITY_ROUTE } from "@/data/community";
+import { PlatformIcon } from "@/components/ui/social-icons";
 import { programs } from "@/data/programs";
 import { WordmarkFooter } from "./wordmark";
 
@@ -90,7 +92,7 @@ export function Footer() {
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
-                to="/events"
+                to={COMMUNITY_ROUTE}
                 data-cursor="button"
                 className="inline-flex min-h-[42px] items-center gap-2 px-5 py-2.5 no-underline text-xs font-bold uppercase tracking-widest btn-sweep relative overflow-hidden"
                 style={{ background: "var(--accent)", color: "#fff" }}
@@ -149,7 +151,7 @@ export function Footer() {
         <div>
           <p className="label" style={{ color: "var(--muted-fg)" }}>Explore</p>
           <ul className="mt-3 space-y-2" style={{ listStyle: "none", padding: 0 }}>
-            {[...nav, { to: "/contact", label: "Contact" }].map((n) => (
+            {[...nav, { to: COMMUNITY_ROUTE, label: "Community" }, { to: "/contact", label: "Contact" }].map((n) => (
               <li key={n.to}>
                 <Link
                   to={n.to}
@@ -185,29 +187,37 @@ export function Footer() {
         <div>
           <p className="label" style={{ color: "var(--muted-fg)" }}>Reach us</p>
           <ul className="mt-3 space-y-2" style={{ listStyle: "none", padding: 0, fontSize: "15px" }}>
-            <li style={{ color: "var(--muted-fg)" }}>
-              {site.contactEmail ? (
-                <a href={`mailto:${site.contactEmail}`} style={{ color: "var(--fg)" }}>
-                  {site.contactEmail}
-                </a>
-              ) : (
-                "Contact email not yet published"
-              )}
-            </li>
-            {site.social.map((s) => (
-              <li key={s.url}>
+            {COMMUNITY_PLATFORMS.map((platform) => (
+              <li key={platform.id}>
                 <a
-                  href={s.url}
+                  href={platform.url}
+                  target={platform.target}
+                  rel={platform.rel}
+                  aria-label={platform.ariaLabel}
                   data-cursor="link"
                   style={{ color: "var(--fg)", textDecoration: "none" }}
-                  className="transition-colors hover:text-[var(--accent)]"
+                  className="group inline-flex min-h-[34px] items-center gap-2.5 transition-colors hover:text-[var(--accent-text,var(--accent))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
                 >
-                  {s.label}
+                  <PlatformIcon
+                    id={platform.id}
+                    className="size-4 shrink-0 text-[var(--muted-fg)] transition-colors group-hover:text-[var(--accent-text,var(--accent))]"
+                  />
+                  <span>{platform.footerLabel}</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-xs opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    ↗
+                  </span>
                 </a>
               </li>
             ))}
-            {site.social.length === 0 && (
-              <li style={{ color: "var(--muted-fg)" }}>Social links to be confirmed</li>
+            {site.contactEmail && (
+              <li className="pt-1" style={{ color: "var(--muted-fg)" }}>
+                <a href={`mailto:${site.contactEmail}`} style={{ color: "var(--fg)" }}>
+                  {site.contactEmail}
+                </a>
+              </li>
             )}
           </ul>
         </div>

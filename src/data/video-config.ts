@@ -296,4 +296,25 @@ export const VIDEO_CONFIG = {
       ariaLabel: "Reskilll Student Chapter team in action",
     } as VideoConfig,
   },
+  community: {
+    hero: {
+      src: "/media/videos/abstract-space-drift.mp4",
+      poster: "/media/posters/abstract-space-drift.webp",
+      posterFallback: "/media/posters/abstract-space-drift.jpg",
+      overlay: "cinematic-dark",
+      overlayOpacity: 0.68,
+      focalPoint: "center center",
+      ariaLabel: "Abstract geometric forms drifting in space — community page hero background",
+    } as VideoConfig,
+    campusMoments: {
+      src: "/media/videos/community-01.mp4",
+      srcMobile: "/media/videos/community-01-mobile.mp4",
+      poster: "/media/posters/community-01.webp",
+      posterFallback: "/media/posters/community-01.jpg",
+      overlay: "cinematic-dark",
+      overlayOpacity: 0.42,
+      focalPoint: "center center",
+      ariaLabel: "Reskilll Student Chapter members collaborating on campus",
+    } as VideoConfig,
+  },
 } as const;
