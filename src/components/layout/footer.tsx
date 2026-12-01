@@ -23,7 +23,7 @@ export function Footer() {
           className="pointer-events-none absolute inset-0"
           aria-hidden="true"
           style={{
-            background: "radial-gradient(ellipse 60% 80% at 20% 50%, rgba(33,75,255,0.04) 0%, transparent 70%)",
+            background: "radial-gradient(ellipse 60% 80% at 20% 50%, rgba(85,112,255,0.08) 0%, transparent 70%)",
           }}
         />
 
@@ -56,7 +56,7 @@ export function Footer() {
                 fontSize: "clamp(16px, 2vw, 26px)",
                 lineHeight: 1.1,
                 letterSpacing: "-0.01em",
-                color: "var(--accent)",
+                color: "var(--accent-text, var(--accent))",
                 fontStyle: "italic",
               }}
             >

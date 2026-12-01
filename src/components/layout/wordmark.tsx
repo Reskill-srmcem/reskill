@@ -14,22 +14,24 @@ export const Wordmark = ({ light, compact }: { light?: boolean; compact?: boolea
       style={{ textDecoration: "none", gap: compact ? "10px" : "12px" }}
     >
       {/* Official Logo Image */}
-      <img
-        src="/media/images/logo-srmcem-reskilll.jpg"
-        alt="Reskilll Student Chapter · SRMCEM Lucknow"
-        loading="eager"
-        draggable={false}
-        className="select-none object-contain"
+      <span
+        className="inline-flex items-center overflow-hidden rounded-[3px] bg-white px-1.5 py-0.5 shadow-sm"
         style={{
-          height: compact ? "36px" : "44px",
-          width: "auto",
-          maxWidth: compact ? "180px" : "260px",
-          filter: isDark && !light
-            ? "brightness(1.2) contrast(1.05)"
-            : "none",
-          borderRadius: "2px",
+          border: isDark && !light ? "1px solid rgba(255,255,255,0.16)" : "1px solid var(--border)",
         }}
-      />
+      >
+        <img
+          src="/media/images/logo-srmcem-reskilll.jpg"
+          alt="Reskilll Student Chapter · SRMCEM Lucknow"
+          loading="eager"
+          draggable={false}
+          className="select-none object-cover object-center"
+          style={{
+            height: compact ? "32px" : "38px",
+            width: compact ? "104px" : "126px",
+          }}
+        />
+      </span>
     </Link>
   );
 };
@@ -46,22 +48,24 @@ export const WordmarkFooter = () => {
       className="flex items-center no-underline shrink-0"
       style={{ textDecoration: "none" }}
     >
-      <img
-        src="/media/images/logo-srmcem-reskilll.jpg"
-        alt="Reskilll Student Chapter · SRMCEM Lucknow"
-        loading="lazy"
-        draggable={false}
-        className="select-none object-contain"
+      <span
+        className="inline-flex items-center overflow-hidden rounded-[4px] bg-white px-2.5 py-1 shadow-md"
         style={{
-          height: "clamp(44px, 5.5vw, 72px)",
-          width: "auto",
-          maxWidth: "320px",
-          filter: isDark
-            ? "brightness(1.2) contrast(1.05)"
-            : "none",
-          borderRadius: "2px",
+          border: isDark ? "1px solid rgba(255,255,255,0.16)" : "1px solid var(--border)",
         }}
-      />
+      >
+        <img
+          src="/media/images/logo-srmcem-reskilll.jpg"
+          alt="Reskilll Student Chapter · SRMCEM Lucknow"
+          loading="lazy"
+          draggable={false}
+          className="select-none object-cover object-center"
+          style={{
+            height: "clamp(42px, 5vw, 60px)",
+            width: "clamp(132px, 16vw, 190px)",
+          }}
+        />
+      </span>
     </Link>
   );
 };

@@ -7,7 +7,7 @@
  * The theme applies immediately on route change with zero React rerender overhead.
  */
 
-import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useLayoutEffect, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 
 type Theme = "light" | "dark";
@@ -15,20 +15,20 @@ type Theme = "light" | "dark";
 /** Page theme map — route prefix → fixed theme */
 const PAGE_THEME_MAP: Record<string, Theme> = {
   "/":          "dark",
-  "/about":     "light",
-  "/team":      "light",
-  "/events":    "light",
+  "/about":     "dark",
+  "/team":      "dark",
+  "/events":    "dark",
   "/programs":  "dark",
-  "/contact":   "light",
+  "/contact":   "dark",
 };
 
 /** Resolve theme for a given pathname.
- *  Exact match first, then prefix match (longest wins), then default light. */
+ *  Exact match first, then prefix match (longest wins), then default dark. */
 function resolveTheme(pathname: string): Theme {
   if (PAGE_THEME_MAP[pathname]) return PAGE_THEME_MAP[pathname];
 
-  // Prefix match — e.g. /events/some-slug → "light"
-  let best: Theme = "light";
+  // Prefix match — e.g. /events/some-slug → "dark"
+  let best: Theme = "dark";
   let bestLen = 0;
   for (const [prefix, theme] of Object.entries(PAGE_THEME_MAP)) {
     if (prefix !== "/" && pathname.startsWith(prefix) && prefix.length > bestLen) {
@@ -43,15 +43,15 @@ interface ThemeCtx {
   theme: Theme;
 }
 
-const Ctx = createContext<ThemeCtx>({ theme: "light" });
+const Ctx = createContext<ThemeCtx>({ theme: "dark" });
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   const theme = resolveTheme(pathname);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
-    // Apply class synchronously — no transition delay
+    // Apply class synchronously before paint — no transition delay or light flash
     if (theme === "dark") {
       root.classList.add("dark");
     } else {

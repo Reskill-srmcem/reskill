@@ -65,6 +65,25 @@ export const team: TeamMember[] = [
     ratio: "aspect-[4/5]",
   },
   {
+    id: "aryan-rai",
+    name: "Aryan Rai",
+    role: "Event Management Lead",
+    department: "Operations & Events",
+    responsibilities: [
+      "End-to-end event planning and logistics",
+      "Participant communication and experience",
+      "Speaker and mentor coordination",
+      "Event promotion and operational outreach",
+    ],
+    photo: {
+      src: "/media/images/team/aryan.png",
+      webp: "/media/images/team/aryan.webp",
+      alt: "Portrait of Aryan Rai, Event Management Lead",
+    },
+    className: "lg:col-span-4",
+    ratio: "aspect-[4/5]",
+  },
+  {
     id: "chitransh-singh-rathaur",
     name: "Chitransh Singh Rathaur",
     role: "Creative Lead",
@@ -103,25 +122,6 @@ export const team: TeamMember[] = [
       alt: "Portrait of Anushka Yadav, Creative Co-Lead",
     },
     className: "lg:col-span-6",
-    ratio: "aspect-[4/5]",
-  },
-  {
-    id: "aryan-rai",
-    name: "Aryan Rai",
-    role: "Event Management Lead",
-    department: "Operations & Events",
-    responsibilities: [
-      "End-to-end event planning and logistics",
-      "Participant communication and experience",
-      "Speaker and mentor coordination",
-      "Event promotion and operational outreach",
-    ],
-    photo: {
-      src: "/media/images/team/aryan.png",
-      webp: "/media/images/team/aryan.webp",
-      alt: "Portrait of Aryan Rai, Event Management Lead",
-    },
-    className: "lg:col-span-4",
     ratio: "aspect-[4/5]",
   },
   {

@@ -85,7 +85,7 @@ export const CTA = ({
     </div>
 
     <div
-      className="pointer-events-none absolute right-0 bottom-0 h-60 w-60 opacity-[0.04]"
+      className="pointer-events-none absolute right-0 bottom-0 h-60 w-60 opacity-[0.07]"
       aria-hidden="true"
     >
       <img

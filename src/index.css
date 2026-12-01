@@ -76,25 +76,30 @@
 
 /* ---------- DARK MODE TOKENS ---------- */
 .dark {
-  --bg:            #0C0D10;
-  --fg:            #F1F0EA;
-  --surface:       #141619;
-  --surface-muted: #1E2026;
+  color-scheme: dark;
+  --bg:            #0B0C10;
+  --fg:            #F3F2EF;
+  --surface:       #12141A;
+  --surface-elevated: #181B22;
+  --surface-muted: #1D2028;
   --accent:        #5570FF;
+  --accent-text:   #7C92FF;
   --accent-sec:    #D6FF65;
   --accent-lime:   #D6FF65;
-  --border:        #2A2D36;
-  --muted-fg:      #9298A8;
+  --border:        #262A35;
+  --border-subtle: rgba(255,255,255,0.09);
+  --border-strong: rgba(255,255,255,0.18);
+  --muted-fg:      #9EA4B3;
   --hd-stroke:     #D6FF65;   /* acid-lime hand-drawn strokes */
   --hd-fill:       none;
-  --shadow:        rgba(0,0,0,0.6);
-  --focus-ring:    #5570FF;
+  --shadow:        rgba(0,0,0,0.65);
+  --focus-ring:    #7C92FF;
   --selection-bg:  #5570FF;
-  --selection-fg:  #0C0D10;
-  --scrollbar-thumb: #2A2D36;
-  --scrollbar-track: #0C0D10;
-  --nav-bg:        rgba(20,22,25,0.92);
-  --nav-border:    #2A2D36;
+  --selection-fg:  #F3F2EF;
+  --scrollbar-thumb: #2A2E3A;
+  --scrollbar-track: #0B0C10;
+  --nav-bg:        rgba(11,12,16,0.92);
+  --nav-border:    #262A35;
 }
 
 /* ---------- GLOBAL RESET & BASE ---------- */
@@ -111,7 +116,10 @@ body {
   color: var(--fg);
   font: 400 17px/1.6 var(--font-sans);
   overflow-x: clip;
-  transition: var(--theme-transition);
+}
+.dark select option {
+  background: var(--surface);
+  color: var(--fg);
 }
 ::selection {
   background: var(--selection-bg);
@@ -253,7 +261,7 @@ body {
   }
   .ulink:hover {
     background-size: 0 1.5px;
-    color: var(--accent);
+    color: var(--accent-text, var(--accent));
   }
 
   /* ---------- NAV LINKS ---------- */
@@ -267,8 +275,8 @@ body {
     text-decoration: none;
     transition: color 0.2s;
   }
-  .navlink:hover { color: var(--accent); }
-  .navlink[aria-current="page"] { color: var(--accent); }
+  .navlink:hover { color: var(--accent-text, var(--accent)); }
+  .navlink[aria-current="page"] { color: var(--accent-text, var(--accent)); }
   .navlink[aria-current="page"]::after {
     content: "";
     position: absolute;

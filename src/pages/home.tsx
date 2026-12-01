@@ -111,14 +111,14 @@ export default function HomePage() {
   const chapterLeads = [byId("saumya-singh"), byId("harsh-singh")];
   const deptGroups = [
     {
-      label: "Creative Team",
-      href: "/team#creative-team",
-      members: [byId("chitransh-singh-rathaur"), byId("anushka-yadav")],
-    },
-    {
       label: "Technology & Events",
       href: "/team#tech-events",
       members: [byId("arpit-upadhyaya"), byId("aryan-rai")],
+    },
+    {
+      label: "Creative Team",
+      href: "/team#creative-team",
+      members: [byId("chitransh-singh-rathaur"), byId("anushka-yadav")],
     },
     {
       label: "Media, Comms & PR",
@@ -732,7 +732,7 @@ export default function HomePage() {
               </div>
               <FadeReveal delay={0.18}>
                 <p className="lead" style={{ maxWidth: "56ch" }}>
-                  Organized across chapter leadership, creative direction, technology &amp; events, and media outreach —
+                  Organized across chapter leadership, technology &amp; events, creative direction, and media outreach —
                   under the guidance of {facultyCoordinator.name} ({facultyCoordinator.title}).
                 </p>
               </FadeReveal>

@@ -105,7 +105,7 @@ export default function ContactPage() {
             </FadeReveal>
             <div className="mt-2.5">
               <LineReveal immediate className="display-xl" delay={0}>Get in</LineReveal>
-              <LineReveal immediate className="display-xl" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.06}>
+              <LineReveal immediate className="display-xl" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.06}>
                 touch.
               </LineReveal>
             </div>
@@ -125,6 +125,7 @@ export default function ContactPage() {
             noValidate
             onSubmit={handleSubmit(onSubmit)}
             aria-describedby="proto-notice"
+            className="border border-[var(--border)] bg-[var(--surface-elevated,#181B22)]/65 p-5 sm:p-7"
           >
             <p id="proto-notice" className="label" style={{ color: "var(--muted-fg)" }}>
               Frontend prototype: this form does not send messages yet.
@@ -180,7 +181,11 @@ export default function ContactPage() {
             </Button>
 
             {status && (
-              <p role="status" className="mt-3 text-sm" style={{ color: "var(--muted-fg)" }}>
+              <p
+                role="status"
+                className="mt-4 border border-[var(--border)] bg-[var(--surface)] px-3.5 py-2.5 text-sm"
+                style={{ color: "var(--fg)" }}
+              >
                 {status}
               </p>
             )}
@@ -189,15 +194,15 @@ export default function ContactPage() {
           <div>
             <div className="relative mb-6 hidden md:block" aria-hidden="true">
               <img
-                src={cut(isDark ? "Glossy Blue Abstract Sculpture Landscape.png" : "Sculptural Glass Orb in a Futuristic Abstract Composition.png")}
+                src={cut("Glossy Blue Abstract Sculpture Landscape.png")}
                 alt=""
                 loading="lazy"
                 data-cursor="image"
                 className="select-none object-contain animate-float-b"
                 style={{
                   width: "clamp(120px, 14vw, 170px)",
-                  opacity: 0.8,
-                  filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.2))",
+                  opacity: 0.88,
+                  filter: "drop-shadow(0 0 28px rgba(85,112,255,0.28)) drop-shadow(0 16px 36px rgba(0,0,0,0.65))",
                 }}
                 draggable={false}
               />
@@ -264,7 +269,7 @@ export default function ContactPage() {
           <FadeReveal>
             <p className="label accent-bar">What to include</p>
             <h2 className="headline mt-2.5">
-              Help us respond <em style={{ color: "var(--accent)" }}>meaningfully.</em>
+              Help us respond <em style={{ color: "var(--accent-text, var(--accent))" }}>meaningfully.</em>
             </h2>
           </FadeReveal>
 
@@ -300,7 +305,7 @@ export default function ContactPage() {
                   className="h-full border border-[var(--border)] bg-[var(--bg)] transition-colors hover:border-[var(--accent)]"
                   style={{ padding: "clamp(18px, 2.5vw, 26px)" }}
                 >
-                  <p className="font-mono text-[11px] uppercase tracking-wider mb-2" style={{ color: "var(--accent)" }}>
+                  <p className="font-mono text-[11px] uppercase tracking-wider mb-2" style={{ color: "var(--accent-text, var(--accent))" }}>
                     {item.label}
                   </p>
                   <p className="text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.65 }}>
@@ -324,7 +329,7 @@ export default function ContactPage() {
             <FadeReveal>
               <p className="label accent-bar">Ways to connect</p>
               <h2 className="headline mt-2.5">
-                Three ways <em style={{ color: "var(--accent)" }}>to get involved.</em>
+                Three ways <em style={{ color: "var(--accent-text, var(--accent))" }}>to get involved.</em>
               </h2>
             </FadeReveal>
           </div>
@@ -349,7 +354,7 @@ export default function ContactPage() {
             ].map((item, i) => (
               <RevealOnScroll key={item.n} delay={i * 0.06}>
                 <div className="rule pt-4 grid grid-cols-[auto_1fr] gap-5">
-                  <span className="font-mono text-[11px] pt-1" style={{ color: "var(--accent)" }}>
+                  <span className="font-mono text-[11px] pt-1" style={{ color: "var(--accent-text, var(--accent))" }}>
                     {item.n}
                   </span>
                   <div>

@@ -184,7 +184,7 @@ export default function EventDetailPage() {
                         style={{
                           fontFamily: "var(--font-mono)",
                           fontSize: "12px",
-                          color: "var(--accent)",
+                          color: "var(--accent-text, var(--accent))",
                           display: "inline-block",
                           minWidth: "72px",
                           marginRight: "12px",
@@ -209,24 +209,35 @@ export default function EventDetailPage() {
 
           <aside className="self-start">
             <div
-              className="pointer-events-none mb-5 overflow-hidden hidden sm:flex items-center justify-center"
+              className="pointer-events-none relative mb-5 overflow-hidden hidden sm:flex items-center justify-center"
               aria-hidden="true"
               style={{
                 border: "1px solid var(--border)",
-                background: "var(--surface)",
+                background:
+                  "radial-gradient(circle at 50% 50%, rgba(85,112,255,0.16) 0%, var(--surface) 75%)",
                 padding: "20px",
-                height: "150px",
+                height: "156px",
               }}
             >
               <img
                 src="/assets/processed/cutouts/Futuristic Neon Orbital Assembly.png"
                 alt=""
-                className="h-full w-auto object-contain opacity-65"
+                className="h-full w-auto object-contain opacity-80"
+                style={{
+                  filter: "drop-shadow(0 0 24px rgba(85,112,255,0.35)) drop-shadow(0 12px 28px rgba(0,0,0,0.65))",
+                }}
                 loading="lazy"
               />
             </div>
 
-            <div className="p-6" style={{ background: "var(--surface-muted)", border: "1px solid var(--border)" }}>
+            <div
+              className="p-6"
+              style={{
+                background: "var(--surface)",
+                border: "1px solid var(--border)",
+                borderTop: "2px solid var(--accent)",
+              }}
+            >
               <h2
                 style={{
                   fontFamily: "var(--font-serif)",
@@ -268,7 +279,7 @@ export default function EventDetailPage() {
         <section
           className="section"
           style={{
-            background: "var(--surface-muted)",
+            background: "var(--surface-elevated, #181B22)",
             borderTop: "1px solid var(--border)",
           }}
         >

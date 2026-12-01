@@ -128,7 +128,7 @@ export default function EventsPage() {
             </FadeReveal>
             <div className="mt-2.5">
               <LineReveal immediate className="display-xl" delay={0}>Things</LineReveal>
-              <LineReveal immediate className="display-xl" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.06}>
+              <LineReveal immediate className="display-xl" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.06}>
                 happen here.
               </LineReveal>
             </div>
@@ -155,7 +155,7 @@ export default function EventsPage() {
           <FadeReveal>
             <p className="label accent-bar">What to expect</p>
             <h2 className="headline mt-2.5">
-              Four formats. <em style={{ color: "var(--accent)" }}>One purpose.</em>
+              Four formats. <em style={{ color: "var(--accent-text, var(--accent))" }}>One purpose.</em>
             </h2>
             <p className="lead" style={{ maxWidth: "56ch" }}>
               Every event at Reskilll is designed around active learning. Whether competing, building,
@@ -167,10 +167,10 @@ export default function EventsPage() {
             {eventTypes.map((type, i) => (
               <RevealOnScroll key={type.label} delay={i * 0.06}>
                 <article
-                  className="group flex flex-col h-full border border-[var(--border)] bg-[var(--bg)] transition-colors duration-200 hover:border-[var(--accent)]"
+                  className="group flex flex-col h-full border border-[var(--border)] bg-[var(--bg)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]"
                   style={{ padding: "clamp(18px, 2.5vw, 28px)" }}
                 >
-                  <span className="text-2xl mb-3 block" style={{ color: "var(--accent)", lineHeight: 1 }} aria-hidden="true">
+                  <span className="text-2xl mb-3 block" style={{ color: "var(--accent-text, var(--accent))", lineHeight: 1 }} aria-hidden="true">
                     {type.icon}
                   </span>
                   <h3 style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(20px, 2vw, 26px)", lineHeight: 1.1, color: "var(--fg)" }}>
@@ -254,7 +254,7 @@ export default function EventsPage() {
               <p className="label accent-bar">How events work</p>
               <h2 className="headline mt-2.5">
                 Announced to community.{" "}
-                <em style={{ color: "var(--accent)" }}>Open to SRMCEM.</em>
+                <em style={{ color: "var(--accent-text, var(--accent))" }}>Open to SRMCEM.</em>
               </h2>
             </FadeReveal>
           </div>
@@ -284,7 +284,7 @@ export default function EventsPage() {
             ].map((item, i) => (
               <RevealOnScroll key={item.step} delay={i * 0.05}>
                 <div className="rule pt-4">
-                  <span className="font-mono text-[11px]" style={{ color: "var(--accent)" }}>{item.step}</span>
+                  <span className="font-mono text-[11px]" style={{ color: "var(--accent-text, var(--accent))" }}>{item.step}</span>
                   <h3 className="mt-1.5" style={{ fontFamily: "var(--font-serif)", fontSize: "20px", lineHeight: 1.15, color: "var(--fg)" }}>
                     {item.title}
                   </h3>

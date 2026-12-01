@@ -3,7 +3,7 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import { Shell } from "@/components/layout/shell";
 
 const wrap = (C: React.LazyExoticComponent<React.ComponentType>) => (
-  <Suspense fallback={<p role="status" className="section">Loading…</p>}>
+  <Suspense fallback={<p role="status" className="section" style={{ color: "var(--muted-fg)", minHeight: "60vh" }}>Loading…</p>}>
     <C />
   </Suspense>
 );

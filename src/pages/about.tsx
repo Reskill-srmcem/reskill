@@ -82,7 +82,7 @@ export default function AboutPage() {
 
             <div className="mt-2.5">
               <LineReveal immediate className="display-xl" delay={0}>We are</LineReveal>
-              <LineReveal immediate className="display-xl" delay={0.06} style={{ color: "var(--accent)", fontStyle: "italic" }}>
+              <LineReveal immediate className="display-xl" delay={0.06} style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }}>
                 builders.
               </LineReveal>
             </div>
@@ -179,14 +179,14 @@ export default function AboutPage() {
         <div className="section-inner grid items-center gap-8 lg:gap-12 lg:grid-cols-[0.85fr_1.15fr]">
           <ScrollTriggeredScale delay={0.08} className="lg:order-1 hidden lg:block">
             <img
-              src={isDark ? cut("Neon Blue Maze with Green Pathways.png") : cut("Chrome Orb with Blue Orbit Ring.png")}
+              src={cut("Futuristic Blue Helix Sculpture.png")}
               alt=""
               loading="lazy"
               draggable={false}
               className="w-full object-contain select-none animate-float-b"
               style={{
                 maxHeight: "360px",
-                filter: isDark ? "drop-shadow(0 20px 54px rgba(0,0,0,0.6))" : "drop-shadow(0 18px 46px rgba(0,0,0,0.14))",
+                filter: "drop-shadow(0 0 36px rgba(85,112,255,0.28)) drop-shadow(0 20px 54px rgba(0,0,0,0.68))",
               }}
               aria-hidden="true"
             />
@@ -196,7 +196,7 @@ export default function AboutPage() {
             <FadeReveal><p className="label accent-bar">Vision</p></FadeReveal>
             <div className="mt-2.5">
               <LineReveal className="headline" delay={0.05}>Where students</LineReveal>
-              <LineReveal className="headline" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.12}>
+              <LineReveal className="headline" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.12}>
                 build real skills.
               </LineReveal>
             </div>
@@ -225,7 +225,7 @@ export default function AboutPage() {
             <FadeReveal><p className="label accent-bar">Mission</p></FadeReveal>
             <div className="mt-2.5">
               <LineReveal className="headline" delay={0.05}>Build real skills.</LineReveal>
-              <LineReveal className="headline" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.12}>
+              <LineReveal className="headline" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.12}>
                 Together.
               </LineReveal>
             </div>
@@ -310,7 +310,7 @@ export default function AboutPage() {
             <FadeReveal><p className="label accent-bar">How we operate</p></FadeReveal>
             <div className="mt-2.5">
               <LineReveal className="headline" delay={0.05}>Four things we</LineReveal>
-              <LineReveal className="headline" style={{ fontStyle: "italic", color: "var(--accent)" }} delay={0.12}>
+              <LineReveal className="headline" style={{ fontStyle: "italic", color: "var(--accent-text, var(--accent))" }} delay={0.12}>
                 believe deeply.
               </LineReveal>
             </div>
@@ -323,7 +323,7 @@ export default function AboutPage() {
             {principles.map(([title, body], i) => (
               <RevealOnScroll key={title} delay={i * 0.06}>
                 <div className="rule pt-4 h-full">
-                  <span className="mono text-[11px]" style={{ color: "var(--accent)" }} aria-hidden="true">
+                  <span className="mono text-[11px]" style={{ color: "var(--accent-text, var(--accent))" }} aria-hidden="true">
                     0{i + 1}
                   </span>
                   <h3 className="mt-2" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(20px, 2.2vw, 26px)", lineHeight: 1.1, color: "var(--fg)" }}>
@@ -349,15 +349,15 @@ export default function AboutPage() {
           <FadeReveal>
             <p className="label accent-bar">Community values</p>
             <h2 className="headline mt-2.5" style={{ color: "var(--fg)" }}>
-              What shapes <em style={{ color: "var(--accent)" }}>everything we do.</em>
+              What shapes <em style={{ color: "var(--accent-text, var(--accent))" }}>everything we do.</em>
             </h2>
           </FadeReveal>
 
           <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {values.map((v, i) => (
               <RevealOnScroll key={v.n} delay={i * 0.06}>
-                <div className="p-5 h-full border border-[var(--border)] bg-[var(--surface)]">
-                  <span className="mono text-[11px]" style={{ color: "var(--accent)" }} aria-hidden="true">{v.n}</span>
+                <div className="p-5 h-full border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--accent)]">
+                  <span className="mono text-[11px]" style={{ color: "var(--accent-text, var(--accent))" }} aria-hidden="true">{v.n}</span>
                   <h3 className="mt-2.5" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(19px, 2vw, 24px)", lineHeight: 1.1, color: "var(--fg)" }}>
                     {v.title}
                   </h3>
@@ -382,7 +382,7 @@ export default function AboutPage() {
             <FadeReveal><p className="label accent-bar">Student development</p></FadeReveal>
             <div className="mt-2.5">
               <LineReveal className="headline" delay={0}>Growth</LineReveal>
-              <LineReveal className="headline" delay={0.08} style={{ color: "var(--accent)", fontStyle: "italic" }}>
+              <LineReveal className="headline" delay={0.08} style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }}>
                 that compounds.
               </LineReveal>
             </div>
@@ -402,7 +402,7 @@ export default function AboutPage() {
               ].map((p, i) => (
                 <RevealOnScroll key={p.n} delay={i * 0.06}>
                   <div className="rule pt-4">
-                    <span className="mono text-[11px]" style={{ color: "var(--accent)" }} aria-hidden="true">{p.n}</span>
+                    <span className="mono text-[11px]" style={{ color: "var(--accent-text, var(--accent))" }} aria-hidden="true">{p.n}</span>
                     <h3 className="mt-1.5" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(19px, 2vw, 24px)", lineHeight: 1.1, color: "var(--fg)" }}>
                       {p.title}
                     </h3>
@@ -420,7 +420,11 @@ export default function AboutPage() {
               loading="lazy"
               draggable={false}
               className="w-full object-contain select-none animate-float-a"
-              style={{ maxHeight: "380px", opacity: 0.82, filter: "drop-shadow(0 20px 52px rgba(0,0,0,0.18))" }}
+              style={{
+                maxHeight: "380px",
+                opacity: 0.92,
+                filter: "drop-shadow(0 0 32px rgba(85,112,255,0.24)) drop-shadow(0 24px 60px rgba(0,0,0,0.7))",
+              }}
               aria-hidden="true"
             />
           </div>
@@ -438,7 +442,7 @@ export default function AboutPage() {
             <div>
               <FadeReveal><p className="label accent-bar">What we offer</p></FadeReveal>
               <h2 className="headline mt-2.5">
-                Six programs. <em style={{ color: "var(--accent)" }}>One direction.</em>
+                Six programs. <em style={{ color: "var(--accent-text, var(--accent))" }}>One direction.</em>
               </h2>
             </div>
             <Link to="/programs" className="ulink shrink-0" data-cursor="link">View all programs →</Link>
@@ -455,8 +459,8 @@ export default function AboutPage() {
                 >
                   <div>
                     <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs font-bold" style={{ color: "var(--accent)" }}>0{p.n}</span>
-                      <span className="font-mono text-xs text-[var(--muted-fg)] group-hover:text-[var(--accent)]">→</span>
+                      <span className="font-mono text-xs font-bold" style={{ color: "var(--accent-text, var(--accent))" }}>0{p.n}</span>
+                      <span className="font-mono text-xs text-[var(--muted-fg)] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[var(--accent-text,var(--accent))]">→</span>
                     </div>
                     <p className="mt-2.5" style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(20px, 2vw, 24px)", lineHeight: 1.15, color: "var(--fg)" }}>
                       {p.name}
@@ -473,7 +477,7 @@ export default function AboutPage() {
             <div>
               <p className="label accent-bar">Get involved</p>
               <h2 className="headline mt-2.5">
-                How to <em style={{ color: "var(--accent)" }}>participate.</em>
+                How to <em style={{ color: "var(--accent-text, var(--accent))" }}>participate.</em>
               </h2>
               <p className="lead">
                 Open to all students at SRMCEM. No application barrier, no branch restriction, and no prerequisite expertise.
@@ -489,7 +493,7 @@ export default function AboutPage() {
               ].map((item, i) => (
                 <RevealOnScroll key={item.step} delay={i * 0.05}>
                   <div className="rule pt-4">
-                    <span className="mono text-[11px]" style={{ color: "var(--accent)" }} aria-hidden="true">{item.step}</span>
+                    <span className="mono text-[11px]" style={{ color: "var(--accent-text, var(--accent))" }} aria-hidden="true">{item.step}</span>
                     <h3 className="mt-1.5" style={{ fontFamily: "var(--font-serif)", fontSize: "20px", lineHeight: 1.15, color: "var(--fg)" }}>
                       {item.title}
                     </h3>

@@ -5,13 +5,13 @@ import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const variants = cva(
-  "inline-flex items-center justify-center font-extrabold text-[14px] tracking-[0.02em] px-5 py-3.5 no-underline transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer btn-sweep relative overflow-hidden",
+  "inline-flex items-center justify-center font-extrabold text-[14px] tracking-[0.02em] px-5 py-3.5 no-underline transition-all duration-200 disabled:opacity-40 disabled:pointer-events-none cursor-pointer btn-sweep relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg)]",
   {
     variants: {
       variant: {
         default: "bg-[var(--accent)] text-white hover:opacity-95 active:scale-[0.98]",
-        pink: "bg-[var(--accent-sec)] text-[var(--fg)] hover:opacity-85 active:scale-[0.98]",
-        outline: "ring-2 ring-inset ring-[var(--border)] text-[var(--fg)] hover:bg-[var(--surface-muted)] active:scale-[0.98]",
+        pink: "bg-[var(--accent-sec)] text-[#0B0C10] hover:opacity-90 active:scale-[0.98]",
+        outline: "ring-1.5 ring-inset ring-[var(--border)] bg-[var(--surface)]/50 text-[var(--fg)] hover:border-[var(--accent)] hover:bg-[var(--surface-muted)] active:scale-[0.98]",
         ghost: "text-[var(--fg)] hover:bg-[var(--surface-muted)] active:scale-[0.98]",
       },
     },

@@ -5,22 +5,36 @@ import { Reveal } from "@/components/ui/reveal";
 import { dateParts, formatEventDate } from "@/lib/date";
 import { categoryLabels, statusLabels } from "@/lib/events";
 
-export const EventTags = ({ e }: { e: EventItem }) => (
-  <div className="flex flex-wrap gap-1">
-    <Badge style={{ borderColor: "var(--accent)", color: "var(--accent)" }}>
+export const EventTags = ({ e, onAccent = false }: { e: EventItem; onAccent?: boolean }) => (
+  <div className="flex flex-wrap gap-1.5">
+    <Badge
+      style={{
+        borderColor: onAccent ? "rgba(255,255,255,0.38)" : "rgba(124,146,255,0.55)",
+        color: onAccent ? "#FFFFFF" : "var(--accent-text, var(--accent))",
+        background: onAccent ? "rgba(11,12,16,0.28)" : "rgba(85,112,255,0.08)",
+      }}
+    >
       {categoryLabels[e.category]}
     </Badge>
     <Badge
       style={{
-        borderColor: e.status === "open" ? "var(--accent-sec)" : "var(--border)",
-        color: e.status === "open" ? "var(--fg)" : "var(--muted-fg)",
+        borderColor: e.status === "open" ? "var(--accent-sec)" : onAccent ? "rgba(255,255,255,0.28)" : "var(--border)",
+        color: e.status === "open" ? "#0B0C10" : onAccent ? "rgba(243,242,239,0.88)" : "var(--muted-fg)",
         background: e.status === "open" ? "var(--accent-sec)" : "transparent",
       }}
     >
       {statusLabels[e.status]}
     </Badge>
     {e.demo && (
-      <Badge style={{ borderStyle: "dashed" }}>Demo</Badge>
+      <Badge
+        style={{
+          borderStyle: "dashed",
+          borderColor: onAccent ? "rgba(255,255,255,0.32)" : "var(--border)",
+          color: onAccent ? "rgba(243,242,239,0.82)" : "var(--muted-fg)",
+        }}
+      >
+        Demo
+      </Badge>
     )}
   </div>
 );
@@ -92,46 +106,57 @@ export const EventFeature = ({ e }: { e: EventItem }) => (
   <Link
     to={`/events/${e.slug}`}
     data-cursor="link"
-    className="group mb-4 block no-underline"
+    className="group mb-4 block no-underline border transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7C92FF]"
     style={{
-      background: "var(--accent)",
-      color: "#fff",
+      background:
+        "linear-gradient(135deg, #273BD6 0%, #192466 56%, #121523 100%)",
+      borderColor: "rgba(124,146,255,0.4)",
+      color: "#F3F2EF",
       padding: "var(--gutter)",
       position: "relative",
       overflow: "hidden",
+      boxShadow: "0 20px 52px rgba(0,0,0,0.45)",
     }}
   >
     {/* Background texture */}
     <div
-      className="pointer-events-none absolute inset-0 opacity-[0.06]"
+      className="pointer-events-none absolute inset-0 opacity-[0.07]"
       style={{
         backgroundImage:
           "repeating-linear-gradient(45deg, #fff 0 1px, transparent 1px 24px)",
       }}
       aria-hidden="true"
     />
-    <EventTags e={e} />
-    <h3
-      style={{
-        fontFamily: "var(--font-serif)",
-        fontSize: "clamp(40px, 7vw, 96px)",
-        lineHeight: 0.92,
-        letterSpacing: "-0.02em",
-        margin: "16px 0",
-        color: "#fff",
-      }}
-    >
-      {e.title}
-    </h3>
-    <p style={{ opacity: 0.85 }}>
-      {formatEventDate(e)} · {e.location ?? "Location to be announced"}
-    </p>
-    <p
-      className="mt-2 text-sm"
-      style={{ opacity: 0.7, fontFamily: "var(--font-mono)" }}
-    >
-      Featured event →
-    </p>
+    {/* Subtle radial highlight */}
+    <div
+      className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full opacity-25 blur-3xl"
+      style={{ background: "radial-gradient(circle, #7C92FF 0%, transparent 70%)" }}
+      aria-hidden="true"
+    />
+    <div className="relative z-10">
+      <EventTags e={e} onAccent />
+      <h3
+        style={{
+          fontFamily: "var(--font-serif)",
+          fontSize: "clamp(38px, 6.5vw, 88px)",
+          lineHeight: 0.94,
+          letterSpacing: "-0.02em",
+          margin: "16px 0",
+          color: "#FFFFFF",
+        }}
+      >
+        {e.title}
+      </h3>
+      <p style={{ color: "rgba(243,242,239,0.88)" }}>
+        {formatEventDate(e)} · {e.location ?? "Location to be announced"}
+      </p>
+      <p
+        className="mt-2.5 text-sm inline-flex items-center gap-2 transition-transform duration-200 group-hover:translate-x-1"
+        style={{ color: "#D6FF65", fontFamily: "var(--font-mono)" }}
+      >
+        Featured event →
+      </p>
+    </div>
   </Link>
 );
 
