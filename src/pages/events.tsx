@@ -80,6 +80,8 @@ export default function EventsPage() {
 
   const list = filterEvents(data ?? [], f);
   const filtered = !!(f.q || f.category || f.status);
+  const upcomingList = list.filter((e) => e.status !== "done" && e.status !== "cancelled");
+  const completedList = list.filter((e) => e.status === "done" || e.status === "cancelled");
 
   return (
     <>
@@ -309,7 +311,7 @@ export default function EventsPage() {
             <p className="label accent-bar" style={{ color: "var(--muted-fg)" }}>Events listing</p>
             <h2 className="headline mt-2.5">Browse all events</h2>
             <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)" }}>
-              Listings are demonstration content until confirmed with dates and speakers.
+              Upcoming and completed events from the Reskilll Student Chapter. Exact schedules and registration details are shared as sessions are confirmed.
             </p>
           </div>
 
@@ -377,13 +379,33 @@ export default function EventsPage() {
           <QueryState loading={isLoading} error={error} />
           {data &&
             (list.length ? (
-              list.map((e, i) =>
-                i === 0 && e.featured && !filtered ? (
-                  <EventFeature key={e.id} e={e} />
-                ) : (
-                  <EventRow key={e.id} e={e} />
-                )
-              )
+              <div className="space-y-10">
+                {upcomingList.length > 0 && (
+                  <div>
+                    <p className="label accent-bar mb-4" style={{ color: "var(--muted-fg)" }}>
+                      Upcoming Events
+                    </p>
+                    {upcomingList.map((e, i) =>
+                      i === 0 && e.featured && !filtered ? (
+                        <EventFeature key={e.id} e={e} />
+                      ) : (
+                        <EventRow key={e.id} e={e} />
+                      )
+                    )}
+                  </div>
+                )}
+
+                {completedList.length > 0 && (
+                  <div>
+                    <p className="label accent-bar mb-4" style={{ color: "var(--muted-fg)" }}>
+                      Completed Events
+                    </p>
+                    {completedList.map((e) => (
+                      <EventRow key={e.id} e={e} />
+                    ))}
+                  </div>
+                )}
+              </div>
             ) : (
               <div
                 className="mt-6 border p-10 flex flex-col items-center gap-4 text-center"

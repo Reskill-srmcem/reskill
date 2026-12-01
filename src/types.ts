@@ -5,8 +5,10 @@ export interface ScheduleItem { time: string; title: string }
 export interface Resource { label: string; url: string }
 export interface EventItem {
   id: string; slug: string; title: string; summary: string; description?: string;
-  category: EventCategory; status: EventStatus;
+  category: EventCategory; categoryLabel?: string; status: EventStatus;
   startDate?: string; endDate?: string; timezone: string; // ISO 8601 with offset
+  expectedMonth?: string; displayDate?: string; displayDateSub?: string;
+  displayTime?: string; displayMode?: string;
   location?: string; format: "in-person" | "online" | "hybrid" | "tbd";
   coverImage?: { src: string; alt: string };
   registrationDeadline?: string; registrationUrl?: string; capacity?: number;

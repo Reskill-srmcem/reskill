@@ -7,6 +7,7 @@ import { RevealOnScroll } from "@/components/ui/section-transitions";
 import { VideoBackground } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
 import { formatEventDate } from "@/lib/date";
+import { statusLabels } from "@/lib/events";
 import { useEvent, useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
@@ -135,9 +136,23 @@ export default function EventDetailPage() {
 
           <FadeReveal immediate delay={0.1}>
             <p className="lead">{e.summary}</p>
-            <p className="label mt-3.5" style={{ color: "var(--muted-fg)" }}>
-              {formatEventDate(e, true)} · {e.location ?? "Location to be announced"}
-              {e.demo && " · Demonstration content, not a confirmed event"}
+            <p className="label mt-3.5 flex flex-wrap gap-x-3 gap-y-1" style={{ color: "var(--muted-fg)" }}>
+              {e.startDate ? (
+                <>
+                  <span>{formatEventDate(e, true)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{e.displayMode ?? e.location ?? "Online"}</span>
+                </>
+              ) : (
+                <>
+                  <span>{formatEventDate(e)}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Time: {e.displayTime ?? "To Be Announced"}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Mode: {e.displayMode ?? e.location ?? "To Be Announced"}</span>
+                </>
+              )}
+              {e.demo && <span>· Demonstration content, not a confirmed event</span>}
             </p>
           </FadeReveal>
         </div>
@@ -246,10 +261,50 @@ export default function EventDetailPage() {
                   lineHeight: 1.05,
                 }}
               >
-                Registration
+                {e.status === "done" ? "Session Details" : "Registration"}
               </h2>
 
-              {e.registrationUrl ? (
+              <dl className="mt-4 space-y-2.5 pb-4 border-b border-[var(--border)]" style={{ fontSize: "13px", color: "var(--muted-fg)" }}>
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                    Date
+                  </dt>
+                  <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                    {e.displayDate ?? formatEventDate(e)}
+                    {e.displayDateSub ? ` · ${e.displayDateSub}` : ""}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                    Time
+                  </dt>
+                  <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                    {e.displayTime ?? "To Be Announced"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                    Mode
+                  </dt>
+                  <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                    {e.displayMode ?? e.location ?? "To Be Announced"}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                    Status
+                  </dt>
+                  <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                    {statusLabels[e.status]}
+                  </dd>
+                </div>
+              </dl>
+
+              {e.status === "done" ? (
+                <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.6 }}>
+                  This session concluded on {e.displayDate ?? formatEventDate(e)}.
+                </p>
+              ) : e.registrationUrl ? (
                 <Button asChild className="mt-4 w-full">
                   <a href={e.registrationUrl} target="_blank" rel="noopener noreferrer">
                     Register now
@@ -258,18 +313,13 @@ export default function EventDetailPage() {
               ) : (
                 <>
                   <p className="my-3.5" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.6 }}>
-                    Registration opening soon. Nothing can be submitted from this page yet.
+                    Registration details will be announced once the schedule is confirmed.
                   </p>
                   <Button disabled className="w-full">
-                    Registration opening soon
+                    To Be Announced
                   </Button>
                 </>
               )}
-
-              <div className="mt-5 space-y-1.5" style={{ fontSize: "13px", color: "var(--muted-fg)" }}>
-                <p><span style={{ fontFamily: "var(--font-mono)" }}>Format:</span> {e.format}</p>
-                <p><span style={{ fontFamily: "var(--font-mono)" }}>Status:</span> {e.status}</p>
-              </div>
             </div>
           </aside>
         </div>

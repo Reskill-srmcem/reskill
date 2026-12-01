@@ -468,7 +468,7 @@ export default function TeamPage() {
 
           {/* Harmonized Studio Duo — equal visual weight, subtle tech & live-ops accents */}
           <div className="mt-8 grid gap-7 md:grid-cols-2 md:items-stretch">
-            {/* Arpit Upadhyaya — Tech Lead */}
+            {/* Arpit Upadhyay — Tech Lead */}
             <RevealOnScroll>
               <button
                 type="button"
@@ -876,9 +876,9 @@ export default function TeamPage() {
             </FadeReveal>
           </div>
 
-          {/* Asymmetric 12-column studio trio: 7-col Paired Social Media Studio + 5-col Marketing & PR Feature */}
+          {/* Asymmetric 12-column studio trio: 7-col Paired Social Media Studio + 5-col Outreach and PR Feature */}
           <div className="mt-8 grid gap-7 lg:grid-cols-12 lg:items-stretch">
-            {/* Paired Social Media Editorial Spread (Somya Rai + Shreya Srivastav) */}
+            {/* Paired Social Media Editorial Spread (Somya Rai + Shreya Srivastava) */}
             <div className="lg:col-span-7 border border-white/12 bg-[#141720] p-5 sm:p-6 flex flex-col justify-between">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
                 <span className="font-mono text-xs uppercase tracking-widest text-[#7C92FF] font-semibold">
@@ -973,7 +973,7 @@ export default function TeamPage() {
               </div>
             </div>
 
-            {/* Gaurav Kumar — Marketing & PR Lead (5 cols featured studio panel) */}
+            {/* Gaurav Kumar — Outreach and PR Lead (5 cols featured studio panel) */}
             <RevealOnScroll className="lg:col-span-5" delay={0.14}>
               <button
                 type="button"
@@ -1080,62 +1080,89 @@ export default function TeamPage() {
         <div className="section-inner relative z-10">
           <RevealOnScroll>
             <div
-              className="mx-auto max-w-4xl border border-white/12 border-t-2 border-t-[#5570FF] bg-[#141720]/90 px-6 py-10 sm:px-12 sm:py-14 text-center"
+              className="mx-auto max-w-4xl border border-white/12 border-t-2 border-t-[#5570FF] bg-[#141720]/90 p-6 sm:p-10 lg:p-12"
               style={{ boxShadow: "0 24px 64px rgba(0,0,0,0.45)" }}
             >
-              {/* Academic crest monogram */}
-              <div
-                className="mx-auto mb-5 flex h-14 w-14 items-center justify-center border border-white/15 bg-[#0B0C10] font-serif text-xl italic text-[#7C92FF]"
-                aria-hidden="true"
-              >
-                SC
+              <div className="grid gap-8 md:grid-cols-[260px_1fr] lg:grid-cols-[290px_1fr] md:items-center">
+                {/* Faculty Coordinator Portrait Frame */}
+                {facultyCoordinator.portrait ? (
+                  <div className="mx-auto w-full max-w-[260px] md:max-w-none aspect-[4/5] overflow-hidden relative border border-white/15 bg-[#0E1016] shadow-[0_18px_42px_rgba(0,0,0,0.55)]">
+                    <img
+                      src={facultyCoordinator.portrait.src}
+                      alt={facultyCoordinator.portrait.alt}
+                      loading="lazy"
+                      decoding="async"
+                      draggable={false}
+                      className="h-full w-full object-cover"
+                      style={{ objectPosition: "50% 18%" }}
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          "linear-gradient(to top, rgba(16,18,24,0.55) 0%, rgba(16,18,24,0.08) 32%, transparent 100%)",
+                      }}
+                      aria-hidden="true"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className="mx-auto flex h-14 w-14 items-center justify-center border border-white/15 bg-[#0B0C10] font-serif text-xl italic text-[#7C92FF]"
+                    aria-hidden="true"
+                  >
+                    SC
+                  </div>
+                )}
+
+                {/* Editorial Details */}
+                <div className="text-center md:text-left min-w-0">
+                  <p
+                    id="heading-faculty-guidance"
+                    className="label tracking-[0.16em]"
+                    style={{ color: "#7C92FF" }}
+                  >
+                    UNDER THE GUIDANCE OF
+                  </p>
+
+                  <h2
+                    className="mt-3"
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(32px, 4.4vw, 56px)",
+                      lineHeight: 1.02,
+                      letterSpacing: "-0.02em",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    {facultyCoordinator.name}
+                  </h2>
+
+                  <p
+                    className="mt-2 font-mono text-xs sm:text-sm uppercase tracking-[0.14em]"
+                    style={{ color: "#9EA4B3" }}
+                  >
+                    {facultyCoordinator.title} · SRMCEM Lucknow
+                  </p>
+
+                  <div
+                    className="mx-auto md:mx-0 my-6 h-px w-16"
+                    style={{ background: "#5570FF", opacity: 0.6 }}
+                    aria-hidden="true"
+                  />
+
+                  <p
+                    className="mx-auto md:mx-0 max-w-[40ch] italic"
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(19px, 2.1vw, 25px)",
+                      lineHeight: 1.38,
+                      color: "rgba(243,242,239,0.92)",
+                    }}
+                  >
+                    &ldquo;Guided by experience. Empowering student ambition.&rdquo;
+                  </p>
+                </div>
               </div>
-
-              <p
-                id="heading-faculty-guidance"
-                className="label tracking-[0.16em]"
-                style={{ color: "#7C92FF" }}
-              >
-                UNDER THE GUIDANCE OF
-              </p>
-
-              <h2
-                className="mt-4"
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(34px, 5vw, 62px)",
-                  lineHeight: 1.02,
-                  letterSpacing: "-0.02em",
-                  color: "#FFFFFF",
-                }}
-              >
-                {facultyCoordinator.name}
-              </h2>
-
-              <p
-                className="mt-2 font-mono text-xs sm:text-sm uppercase tracking-[0.14em]"
-                style={{ color: "#9EA4B3" }}
-              >
-                {facultyCoordinator.title} · SRMCEM Lucknow
-              </p>
-
-              <div
-                className="mx-auto my-6 h-px w-16"
-                style={{ background: "#5570FF", opacity: 0.6 }}
-                aria-hidden="true"
-              />
-
-              <p
-                className="mx-auto max-w-[44ch] italic"
-                style={{
-                  fontFamily: "var(--font-serif)",
-                  fontSize: "clamp(20px, 2.2vw, 26px)",
-                  lineHeight: 1.35,
-                  color: "rgba(243,242,239,0.92)",
-                }}
-              >
-                &ldquo;Guided by experience. Empowering student ambition.&rdquo;
-              </p>
             </div>
           </RevealOnScroll>
         </div>

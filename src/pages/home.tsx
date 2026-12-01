@@ -104,6 +104,7 @@ export default function HomePage() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
   const upcoming = (data ?? []).filter((e) => e.status !== "done" && e.status !== "cancelled");
+  const completed = (data ?? []).filter((e) => e.status === "done");
 
   const heroVideoConfig = isDark ? VIDEO_CONFIG.home.hero.dark : VIDEO_CONFIG.home.hero.light;
 
@@ -121,7 +122,7 @@ export default function HomePage() {
       members: [byId("chitransh-singh-rathaur"), byId("anushka-yadav")],
     },
     {
-      label: "Media, Comms & PR",
+      label: "Media, Comms & Outreach",
       href: "/team#media-outreach",
       members: [byId("somya-rai"), byId("shreya-srivastav"), byId("gaurav-kumar")],
     },
@@ -692,22 +693,38 @@ export default function HomePage() {
 
           <QueryState loading={isLoading} error={error} />
           {data && (
-            upcoming.length > 0 ? (
-              <div className="space-y-0">
-                {upcoming.slice(0, 4).map((e, i) =>
-                  i === 0 && e.featured ? <EventFeature key={e.id} e={e} /> : <EventRow key={e.id} e={e} />
-                )}
-              </div>
-            ) : (
-              <div className="border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
-                <p className="lead mx-auto" style={{ color: "var(--muted-fg)", marginTop: 0 }}>
-                  Events are being confirmed. Check back soon.
-                </p>
-                <div className="mt-5">
-                  <Link to="/contact" className="ulink" data-cursor="link">Get notified</Link>
+            <>
+              {upcoming.length > 0 ? (
+                <div className="space-y-0">
+                  <p className="label mb-3" style={{ color: "var(--muted-fg)" }}>
+                    Upcoming events
+                  </p>
+                  {upcoming.slice(0, 4).map((e, i) =>
+                    i === 0 && e.featured ? <EventFeature key={e.id} e={e} /> : <EventRow key={e.id} e={e} />
+                  )}
                 </div>
-              </div>
-            )
+              ) : (
+                <div className="border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
+                  <p className="lead mx-auto" style={{ color: "var(--muted-fg)", marginTop: 0 }}>
+                    Events are being confirmed. Check back soon.
+                  </p>
+                  <div className="mt-5">
+                    <Link to="/contact" className="ulink" data-cursor="link">Get notified</Link>
+                  </div>
+                </div>
+              )}
+
+              {completed.length > 0 && (
+                <div className="mt-10 pt-8 border-t border-[var(--border)]">
+                  <p className="label accent-bar mb-3" style={{ color: "var(--muted-fg)" }}>
+                    Completed events
+                  </p>
+                  {completed.map((e) => (
+                    <EventRow key={e.id} e={e} />
+                  ))}
+                </div>
+              )}
+            </>
           )}
         </div>
       </section>

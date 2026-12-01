@@ -13,6 +13,9 @@ export const facultyCoordinator: FacultyCoordinator = {
   introduction: undefined,
   expertiseAreas: undefined,
   messageToStudents: undefined,
-  portrait: undefined,
+  portrait: {
+    src: "/media/images/faculty/dr-shiv-charan.jpeg",
+    alt: "Portrait of Dr. Shiv Charan, Faculty Coordinator",
+  },
   gallery: [],
 };

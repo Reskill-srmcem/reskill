@@ -47,7 +47,7 @@ export const team: TeamMember[] = [
   },
   {
     id: "arpit-upadhyaya",
-    name: "Arpit Upadhyaya",
+    name: "Arpit Upadhyay",
     role: "Tech Lead",
     department: "Engineering & Tech",
     responsibilities: [
@@ -59,7 +59,7 @@ export const team: TeamMember[] = [
     photo: {
       src: "/media/images/team/arpit.png",
       webp: "/media/images/team/arpit.webp",
-      alt: "Portrait of Arpit Upadhyaya, Tech Lead",
+      alt: "Portrait of Arpit Upadhyay, Tech Lead",
     },
     className: "lg:col-span-4",
     ratio: "aspect-[4/5]",
@@ -145,7 +145,7 @@ export const team: TeamMember[] = [
   },
   {
     id: "shreya-srivastav",
-    name: "Shreya Srivastav",
+    name: "Shreya Srivastava",
     role: "Social Media Co-Lead",
     department: "Media & Comms",
     responsibilities: [
@@ -157,7 +157,7 @@ export const team: TeamMember[] = [
     photo: {
       src: "/media/images/team/shreya.png",
       webp: "/media/images/team/shreya.webp",
-      alt: "Portrait of Shreya Srivastav, Social Media Co-Lead",
+      alt: "Portrait of Shreya Srivastava, Social Media Co-Lead",
     },
     className: "lg:col-span-4",
     ratio: "aspect-[4/5]",
@@ -165,10 +165,10 @@ export const team: TeamMember[] = [
   {
     id: "gaurav-kumar",
     name: "Gaurav Kumar",
-    role: "Marketing & PR Lead",
+    role: "Outreach and PR Lead",
     department: "Growth & Outreach",
     responsibilities: [
-      "Marketing strategy and campaigns",
+      "Outreach strategy and campaigns",
       "Public relations and communications",
       "Brand awareness initiatives",
       "Outreach and stakeholder engagement",
@@ -176,7 +176,7 @@ export const team: TeamMember[] = [
     photo: {
       src: "/media/images/team/gaurav.png",
       webp: "/media/images/team/gaurav.webp",
-      alt: "Portrait of Gaurav Kumar, Marketing & PR Lead",
+      alt: "Portrait of Gaurav Kumar, Outreach and PR Lead",
     },
     className: "lg:col-span-4",
     ratio: "aspect-[4/5]",
