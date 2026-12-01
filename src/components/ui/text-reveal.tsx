@@ -8,14 +8,11 @@ interface TextRevealProps {
   stagger?: number;
 }
 
-/**
- * TextReveal — animates text with a clip-path / overflow hidden word-by-word reveal.
- */
 export function TextReveal({
   children,
   className,
   delay = 0,
-  stagger = 0.06,
+  stagger = 0.05,
 }: TextRevealProps) {
   const words = children.split(" ");
 
@@ -30,11 +27,11 @@ export function TextReveal({
   };
 
   const word: Variants = {
-    hidden: { y: "110%", opacity: 0 },
+    hidden: { y: "100%", opacity: 0 },
     visible: {
       y: "0%",
       opacity: 1,
-      transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+      transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
     },
   };
 
@@ -43,7 +40,7 @@ export function TextReveal({
       variants={container}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-80px" }}
+      viewport={{ once: true, amount: 0.05 }}
       className={cn("overflow-hidden", className)}
     >
       <span style={{ display: "flex", flexWrap: "wrap", gap: "0.25em" }}>
@@ -64,55 +61,69 @@ export function TextReveal({
 
 /**
  * LineReveal — reveals a single line of text from behind a clip mask.
- * Great for oversized display headings.
+ * Observes the un-transformed outer wrapper so IntersectionObserver never
+ * misses a line due to initial y-offset. Set `immediate` for above-the-fold heroes.
  */
 export function LineReveal({
   children,
   className,
   style,
   delay = 0,
-  duration = 0.9,
+  duration = 0.65,
+  immediate = false,
 }: {
   children: React.ReactNode;
   className?: string;
   style?: React.CSSProperties;
   delay?: number;
   duration?: number;
+  immediate?: boolean;
 }) {
+  const innerVariants: Variants = {
+    hidden: { y: "100%", opacity: 0 },
+    visible: {
+      y: "0%",
+      opacity: 1,
+      transition: { duration, delay, ease: [0.16, 1, 0.3, 1] },
+    },
+  };
+
   return (
-    <span style={{ display: "block", overflow: "hidden" }}>
-      <motion.span
-        className={cn("block", className)}
-        style={style}
-        initial={{ y: "110%", opacity: 0 }}
-        whileInView={{ y: "0%", opacity: 1 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
-      >
+    <motion.span
+      style={{ display: "block", overflow: "hidden" }}
+      initial="hidden"
+      {...(immediate
+        ? { animate: "visible" }
+        : { whileInView: "visible", viewport: { once: true, amount: 0.05 } })}
+    >
+      <motion.span className={cn("block", className)} style={style} variants={innerVariants}>
         {children}
       </motion.span>
-    </span>
+    </motion.span>
   );
 }
 
 /**
- * FadeReveal — simple fade + upward translate reveal.
+ * FadeReveal — simple fade + translate reveal.
+ * Set `immediate` for above-the-fold hero copy.
  */
 export function FadeReveal({
   children,
   className,
   delay = 0,
   direction = "up",
+  immediate = false,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   direction?: "up" | "left" | "right" | "fade";
+  immediate?: boolean;
 }) {
   const initial = {
-    up: { opacity: 0, y: 32 },
-    left: { opacity: 0, x: -32 },
-    right: { opacity: 0, x: 32 },
+    up: { opacity: 0, y: 18 },
+    left: { opacity: 0, x: -20 },
+    right: { opacity: 0, x: 20 },
     fade: { opacity: 0 },
   }[direction];
 
@@ -127,22 +138,20 @@ export function FadeReveal({
     <motion.div
       className={className}
       initial={initial}
-      whileInView={animate}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.7, delay, ease: [0.2, 0.7, 0.2, 1] }}
+      {...(immediate
+        ? { animate }
+        : { whileInView: animate, viewport: { once: true, amount: 0.05 } })}
+      transition={{ duration: 0.5, delay, ease: [0.2, 0.7, 0.2, 1] }}
     >
       {children}
     </motion.div>
   );
 }
 
-/**
- * StaggerReveal — staggered reveal for lists or grids of items.
- */
 export function StaggerReveal({
   children,
   className,
-  stagger = 0.08,
+  stagger = 0.06,
   delay = 0,
 }: {
   children: React.ReactNode;
@@ -161,11 +170,11 @@ export function StaggerReveal({
   };
 
   const item: Variants = {
-    hidden: { opacity: 0, y: 24 },
+    hidden: { opacity: 0, y: 18 },
     visible: {
       opacity: 1,
       y: 0,
-      transition: { duration: 0.6, ease: [0.2, 0.7, 0.2, 1] },
+      transition: { duration: 0.5, ease: [0.2, 0.7, 0.2, 1] },
     },
   };
 
@@ -175,7 +184,7 @@ export function StaggerReveal({
       variants={container}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-60px" }}
+      viewport={{ once: true, amount: 0.05 }}
     >
       {Array.isArray(children)
         ? children.map((child, i) => (

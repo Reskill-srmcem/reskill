@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { FieldError, Input, Label, Select, Textarea } from "@/components/ui/field";
-import { Reveal } from "@/components/ui/reveal";
 import { VideoBackground } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
 import { site } from "@/data/site";
@@ -28,10 +26,7 @@ const schema = z.object({
   name: z.string().trim().min(1, "Enter your name."),
   email: z.string().email("Enter a valid email address."),
   category: z.enum(cats),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Write a message of at least 10 characters."),
+  message: z.string().trim().min(10, "Write a message of at least 10 characters."),
 });
 
 type Values = z.infer<typeof schema>;
@@ -56,13 +51,10 @@ export default function ContactPage() {
   });
 
   const onSubmit = (v: Values) => {
-    if (!site.contactEmail)
-      return setStatus(
-        "Nothing was sent. A contact email has not been configured yet."
-      );
-    location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
-      v.category
-    )}&body=${encodeURIComponent(
+    if (!site.contactEmail) {
+      return setStatus("Nothing was sent. A contact email has not been configured yet.");
+    }
+    location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(v.category)}&body=${encodeURIComponent(
       `${v.message}\n\n${v.name} (${v.email})`
     )}`;
   };
@@ -73,143 +65,68 @@ export default function ContactPage() {
       <VideoBackground
         config={heroConfig}
         priority
-        parallaxFactor={0.1}
-        style={{ minHeight: "calc(100svh - 64px)" }}
-        className="flex items-center px-[var(--gutter)] py-24 overflow-hidden"
+        parallaxFactor={0.08}
+        className="section-hero flex items-center"
         as="section"
       >
-        {/* Annotation top-right */}
         <div
-          className="pointer-events-none absolute top-6 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
+          className="pointer-events-none absolute top-5 right-8 hidden xl:flex flex-col items-end gap-1 z-20"
           aria-hidden="true"
         >
-          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.8 }}>Reskilll Student Chapter</span>
-          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.6 }}>SRMCEM · Lucknow</span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--accent)", opacity: 0.85 }}>
+            Reskilll Student Chapter
+          </span>
+          <span className="font-mono text-[10px] tracking-widest uppercase" style={{ color: "var(--muted-fg)", opacity: 0.7 }}>
+            SRMCEM · Lucknow
+          </span>
         </div>
 
-        {/* Large floating sculptural object — right side */}
-        <motion.img
-          src={cut(isDark
-            ? "Glowing Blue Network Globe.png"
-            : "Glossy Orbital Blue Sphere Sculpture.png")}
+        <img
+          src={cut(isDark ? "Glowing Blue Network Globe.png" : "Glossy Orbital Blue Sphere Sculpture.png")}
           alt=""
           aria-hidden="true"
           loading="eager"
-          className="pointer-events-none select-none object-contain hidden lg:block"
+          draggable={false}
+          className="pointer-events-none select-none object-contain hidden lg:block animate-float-a"
           style={{
             position: "absolute",
-            right: "-2%",
-            top: "50%",
-            transform: "translateY(-50%)",
-            width: "clamp(280px, 32vw, 500px)",
+            right: "0%",
+            top: "12%",
+            width: "clamp(240px, 28vw, 400px)",
             opacity: isDark ? 0.22 : 0.18,
-            zIndex: 15,
+            zIndex: 5,
           }}
-          initial={{ opacity: 0, x: 50, scale: 0.9 }}
-          animate={{
-            opacity: isDark ? 0.22 : 0.18,
-            x: 0,
-            scale: 1,
-            y: ["-50%", "calc(-50% - 20px)", "-50%"],
-            rotate: [0, -1.5, 0],
-          }}
-          transition={{
-            opacity: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-            x: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-            scale: { duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-            y: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.0 },
-            rotate: { duration: 9, repeat: Infinity, ease: "easeInOut", delay: 1.0 },
-          }}
-          draggable={false}
         />
 
-        {/* Small accent floating bottom-center */}
-        <motion.img
-          src={cut(isDark
-            ? "Neon Blue Maze with Green Pathways.png"
-            : "Cobalt Glass Geometric Sculpture.png")}
-          alt=""
-          aria-hidden="true"
-          loading="eager"
-          className="pointer-events-none select-none object-contain hidden xl:block"
-          style={{
-            position: "absolute",
-            right: "30%",
-            bottom: "10%",
-            width: "clamp(70px, 7vw, 110px)",
-            opacity: isDark ? 0.3 : 0.2,
-            zIndex: 15,
-          }}
-          initial={{ opacity: 0, scale: 0.6 }}
-          animate={{
-            opacity: isDark ? 0.3 : 0.2,
-            scale: 1,
-            y: [0, -12, 0],
-            rotate: [0, 8, 0],
-          }}
-          transition={{
-            opacity: { duration: 0.8, delay: 0.7 },
-            scale: { duration: 0.8, delay: 0.7 },
-            y: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
-            rotate: { duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1.5 },
-          }}
-          draggable={false}
-        />
-
-        <div className="relative max-w-2xl" style={{ zIndex: 20 }}>
-          <FadeReveal>
-            <p className="label accent-bar">Say hello</p>
-          </FadeReveal>
-          <div className="mt-6">
-            <LineReveal className="display" delay={0}>
-              Get in
-            </LineReveal>
-            <LineReveal
-              className="display"
-              style={{ color: "var(--accent)", fontStyle: "italic" }}
-              delay={0.1}
-            >
-              touch.
-            </LineReveal>
+        <div className="section-inner relative z-20">
+          <div className="max-w-2xl">
+            <FadeReveal immediate>
+              <p className="label accent-bar">Say hello</p>
+            </FadeReveal>
+            <div className="mt-2.5">
+              <LineReveal immediate className="display-xl" delay={0}>Get in</LineReveal>
+              <LineReveal immediate className="display-xl" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.06}>
+                touch.
+              </LineReveal>
+            </div>
+            <FadeReveal immediate delay={0.12}>
+              <p className="lead" style={{ maxWidth: "48ch" }}>
+                Questions, speaking proposals, partnerships, or a wish to help out. Tell us what&apos;s on your mind.
+              </p>
+            </FadeReveal>
           </div>
-          <FadeReveal delay={0.3}>
-            <p className="lead" style={{ maxWidth: "50ch" }}>
-              Questions, speaking proposals, partnerships, or a wish to help out.
-              Tell us what's on your mind.
-            </p>
-          </FadeReveal>
-        </div>
-
-        {/* Scroll indicator */}
-        <div
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-20"
-          aria-hidden="true"
-        >
-          <motion.div
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
-            style={{ width: 1, height: 32, background: "var(--accent)", opacity: 0.5 }}
-          />
         </div>
       </VideoBackground>
 
       {/* ── FORM + CONTACT INFO ──────────────────────────────────── */}
-      <div
-        className="grid gap-[var(--gutter)] px-[var(--gutter)] pt-12 pb-16 md:grid-cols-2"
-        style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
-      >
-        {/* Form */}
-        <Reveal>
+      <section className="section" style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}>
+        <div className="section-inner grid gap-10 md:grid-cols-2 items-start">
           <form
             noValidate
             onSubmit={handleSubmit(onSubmit)}
             aria-describedby="proto-notice"
           >
-            <p
-              id="proto-notice"
-              className="label"
-              style={{ color: "var(--muted-fg)" }}
-            >
+            <p id="proto-notice" className="label" style={{ color: "var(--muted-fg)" }}>
               Frontend prototype: this form does not send messages yet.
             </p>
 
@@ -254,46 +171,34 @@ export default function ContactPage() {
             />
             <FieldError id="e-message" msg={errors.message?.message} />
 
-            <p className="mt-3 text-sm" style={{ color: "var(--muted-fg)" }}>
+            <p className="mt-2.5 text-sm" style={{ color: "var(--muted-fg)" }}>
               We use what you enter only to reply to you.
             </p>
 
-            <Button type="submit" className="mt-4">
+            <Button type="submit" className="mt-4 min-h-[44px]">
               {site.contactEmail ? "Open in your email app" : "Check message"}
             </Button>
 
             {status && (
-              <p
-                role="status"
-                className="mt-3 text-sm"
-                style={{ color: "var(--muted-fg)" }}
-              >
+              <p role="status" className="mt-3 text-sm" style={{ color: "var(--muted-fg)" }}>
                 {status}
               </p>
             )}
           </form>
-        </Reveal>
 
-        {/* Contact info sidebar */}
-        <Reveal delay={0.12}>
-          <div style={{ paddingTop: "clamp(0px, 4vw, 40px)" }}>
-            {/* Floating sculpture — decorative, properly sized */}
-            <div className="relative mb-8 hidden md:block" aria-hidden="true">
-              <motion.img
-                src={cut(isDark
-                  ? "Glossy Blue Abstract Sculpture Landscape.png"
-                  : "Sculptural Glass Orb in a Futuristic Abstract Composition.png")}
+          <div>
+            <div className="relative mb-6 hidden md:block" aria-hidden="true">
+              <img
+                src={cut(isDark ? "Glossy Blue Abstract Sculpture Landscape.png" : "Sculptural Glass Orb in a Futuristic Abstract Composition.png")}
                 alt=""
                 loading="lazy"
                 data-cursor="image"
-                className="select-none object-contain"
+                className="select-none object-contain animate-float-b"
                 style={{
-                  width: "clamp(140px, 16vw, 200px)",
-                  opacity: isDark ? 0.85 : 0.75,
-                  filter: "drop-shadow(0 12px 32px rgba(0,0,0,0.25))",
+                  width: "clamp(120px, 14vw, 170px)",
+                  opacity: 0.8,
+                  filter: "drop-shadow(0 12px 28px rgba(0,0,0,0.2))",
                 }}
-                animate={{ y: [0, -12, 0], rotate: [0, 2.5, 0] }}
-                transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
                 draggable={false}
               />
             </div>
@@ -301,7 +206,7 @@ export default function ContactPage() {
             <h2
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: "clamp(36px, 5vw, 64px)",
+                fontSize: "clamp(32px, 4.2vw, 52px)",
                 lineHeight: 1.0,
                 color: "var(--fg)",
                 letterSpacing: "-0.02em",
@@ -322,7 +227,7 @@ export default function ContactPage() {
               )}
             </p>
 
-            <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
+            <p className="mt-3" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
               {site.social.length
                 ? site.social.map((s) => (
                     <a key={s.url} className="ulink mr-5" data-cursor="link" href={s.url}>
@@ -332,127 +237,73 @@ export default function ContactPage() {
                 : "Social links will appear here once confirmed."}
             </p>
 
-            <div className="mt-8 pt-8" style={{ borderTop: "1px solid var(--border)" }}>
-              <h3 className="label" style={{ color: "var(--muted-fg)" }}>
-                Speakers &amp; partners
-              </h3>
-              <p className="mt-2" style={{ color: "var(--muted-fg)", fontSize: "15px" }}>
-                Include your topic or proposal, expected audience and timing.
-                We review every submission personally.
+            <div className="mt-6 pt-6" style={{ borderTop: "1px solid var(--border)" }}>
+              <h3 className="label" style={{ color: "var(--muted-fg)" }}>Speakers &amp; partners</h3>
+              <p className="mt-2" style={{ color: "var(--muted-fg)", fontSize: "15px", lineHeight: 1.65 }}>
+                Include your topic or proposal, expected audience and timing. We review every submission personally.
               </p>
             </div>
 
-            <div className="mt-8 pt-8" style={{ borderTop: "1px solid var(--border)" }}>
+            <div className="mt-6 pt-6" style={{ borderTop: "1px solid var(--border)" }}>
               <h3 className="label" style={{ color: "var(--muted-fg)" }}>Affiliation</h3>
-              <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.7 }}>
+              <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.68 }}>
                 {site.affiliation}
               </p>
             </div>
           </div>
-        </Reveal>
-      </div>
+        </div>
+      </section>
 
       {/* ── WHAT TO INCLUDE ──────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
+        className="section relative"
         style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
         aria-label="Inquiry guidance"
       >
-        <motion.img
-          src={cut(isDark
-            ? "Neon Lime Network Lattice.png"
-            : "Glossy Geometric Progression Sculpture.png")}
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          className="pointer-events-none select-none object-contain hidden lg:block"
-          style={{
-            position: "absolute",
-            right: "2%",
-            top: "10%",
-            width: "clamp(80px, 9vw, 130px)",
-            opacity: isDark ? 0.35 : 0.2,
-            zIndex: 0,
-          }}
-          animate={{ y: [0, -14, 0], rotate: [0, -4, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-          draggable={false}
-        />
-
-        <div className="relative z-10">
-          <Reveal>
+        <div className="section-inner">
+          <FadeReveal>
             <p className="label accent-bar">What to include</p>
-            <h2
-              className="mt-5"
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "clamp(32px, 4.5vw, 60px)",
-                lineHeight: 1.05,
-                letterSpacing: "-0.02em",
-                color: "var(--fg)",
-              }}
-            >
-              Help us respond
-              <br />
-              <em style={{ color: "var(--accent)" }}>meaningfully.</em>
+            <h2 className="headline mt-2.5">
+              Help us respond <em style={{ color: "var(--accent)" }}>meaningfully.</em>
             </h2>
-          </Reveal>
+          </FadeReveal>
 
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 label: "General inquiry",
-                body: "Tell us who you are and what you're looking for. If you're a student interested in getting involved, include your year of study and what areas interest you most.",
+                body: "Tell us who you are and what you're looking for. If you're a student, include your year of study and areas of interest.",
               },
               {
                 label: "Workshop or speaking proposal",
-                body: "Include a brief description of your topic, expected depth level (beginner / intermediate / advanced), and your preferred session format. Length and timing can be discussed.",
+                body: "Include a brief description of your topic, expected level, and preferred session format.",
               },
               {
                 label: "Partnership or collaboration",
-                body: "Describe the nature of the partnership, what you bring, and what you're looking for from Reskilll. We consider proposals that genuinely benefit our student community.",
+                body: "Describe the nature of the partnership, what you bring, and how it benefits the student community.",
               },
               {
                 label: "Sponsorship",
-                body: "Tell us about your organization and what kind of involvement you have in mind. Include relevant context about your products or services and how they relate to our community.",
+                body: "Tell us about your organization and what kind of involvement or support you have in mind.",
               },
               {
                 label: "Volunteering",
-                body: "Explain your background, your skills, and the kind of contribution you'd like to make. Reskilll is built on student involvement — your time and expertise matter.",
+                body: "Explain your background, your skills, and the contribution you'd like to make to Reskilll.",
               },
               {
                 label: "Media & documentation",
-                body: "If you're interested in covering or documenting a Reskilll event, let us know the format (photography, video, written) and your intended audience or platform.",
+                body: "If interested in covering an event, share your format (photo, video, editorial) and platform.",
               },
             ].map((item, i) => (
-              <RevealOnScroll key={item.label} delay={i * 0.07}>
+              <RevealOnScroll key={item.label} delay={i * 0.05}>
                 <div
-                  style={{
-                    border: "1px solid var(--border)",
-                    background: "var(--bg)",
-                    padding: "clamp(20px, 2.5vw, 28px)",
-                    transition: "border-color 0.25s",
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLElement).style.borderColor = "var(--accent)")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLElement).style.borderColor = "var(--border)")
-                  }
+                  className="h-full border border-[var(--border)] bg-[var(--bg)] transition-colors hover:border-[var(--accent)]"
+                  style={{ padding: "clamp(18px, 2.5vw, 26px)" }}
                 >
-                  <p
-                    style={{
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      color: "var(--accent)",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                      marginBottom: "10px",
-                    }}
-                  >
+                  <p className="font-mono text-[11px] uppercase tracking-wider mb-2" style={{ color: "var(--accent)" }}>
                     {item.label}
                   </p>
-                  <p className="text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}>
+                  <p className="text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.65 }}>
                     {item.body}
                   </p>
                 </div>
@@ -464,96 +315,57 @@ export default function ContactPage() {
 
       {/* ── WAYS TO CONNECT ───────────────────────────────────────── */}
       <section
-        className="section relative overflow-hidden"
+        className="section relative"
         style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
         aria-label="Ways to connect"
       >
-        <div className="relative z-10 grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <p className="label accent-bar">Ways to connect</p>
-            <h2
-              className="mt-5"
-              style={{
-                fontFamily: "var(--font-serif)",
-                fontSize: "clamp(32px, 4.5vw, 60px)",
-                lineHeight: 1.05,
-                letterSpacing: "-0.02em",
-                color: "var(--fg)",
-              }}
-            >
-              Three ways
-              <br />
-              <em style={{ color: "var(--accent)" }}>to get involved.</em>
-            </h2>
-          </Reveal>
+        <div className="section-inner grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12 items-start">
+          <div>
+            <FadeReveal>
+              <p className="label accent-bar">Ways to connect</p>
+              <h2 className="headline mt-2.5">
+                Three ways <em style={{ color: "var(--accent)" }}>to get involved.</em>
+              </h2>
+            </FadeReveal>
+          </div>
 
-          <Reveal delay={0.1}>
-            <div className="space-y-10">
-              {[
-                {
-                  n: "01",
-                  title: "Join as a member",
-                  body: "SRMCEM students can join Reskilll as active members. Participation in programs, events, and community activities is open to all enrolled students. Reach out through this form or connect with an existing member.",
-                },
-                {
-                  n: "02",
-                  title: "Contribute as a practitioner",
-                  body: "If you have domain expertise in cybersecurity, software engineering, or a related field, we welcome guest speakers, workshop facilitators, and mentors. You set the format — we handle the logistics.",
-                },
-                {
-                  n: "03",
-                  title: "Support as a partner",
-                  body: "Organizations that support student-led technology education can explore partnership with Reskilll. This includes sponsoring events, providing tools and resources, or co-organizing initiatives.",
-                },
-              ].map((item, i) => (
-                <RevealOnScroll key={item.n} delay={i * 0.08}>
-                  <div
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "auto 1fr",
-                      gap: "20px",
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontFamily: "var(--font-mono)",
-                        fontSize: "11px",
-                        color: "var(--accent)",
-                        letterSpacing: "0.1em",
-                        paddingTop: "4px",
-                        opacity: 0.8,
-                      }}
-                    >
-                      {item.n}
-                    </span>
-                    <div>
-                      <p
-                        style={{
-                          fontFamily: "var(--font-serif)",
-                          fontSize: "clamp(18px, 1.9vw, 24px)",
-                          color: "var(--fg)",
-                          lineHeight: 1.2,
-                          letterSpacing: "-0.01em",
-                          marginBottom: "8px",
-                        }}
-                      >
-                        {item.title}
-                      </p>
-                      <p
-                        className="text-sm"
-                        style={{ color: "var(--muted-fg)", lineHeight: 1.75 }}
-                      >
-                        {item.body}
-                      </p>
-                    </div>
+          <div className="space-y-6">
+            {[
+              {
+                n: "01",
+                title: "Join as a member",
+                body: "SRMCEM students can participate in programs, events, and community activities with no prerequisite barrier.",
+              },
+              {
+                n: "02",
+                title: "Contribute as a practitioner",
+                body: "We welcome guest speakers, workshop facilitators, and mentors in cybersecurity, software engineering, and design.",
+              },
+              {
+                n: "03",
+                title: "Support as a partner",
+                body: "Organizations supporting student-led technology education can sponsor events, provide tooling, or co-organize initiatives.",
+              },
+            ].map((item, i) => (
+              <RevealOnScroll key={item.n} delay={i * 0.06}>
+                <div className="rule pt-4 grid grid-cols-[auto_1fr] gap-5">
+                  <span className="font-mono text-[11px] pt-1" style={{ color: "var(--accent)" }}>
+                    {item.n}
+                  </span>
+                  <div>
+                    <p style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(19px, 1.9vw, 24px)", color: "var(--fg)", lineHeight: 1.15 }}>
+                      {item.title}
+                    </p>
+                    <p className="mt-1.5 text-sm" style={{ color: "var(--muted-fg)", lineHeight: 1.65 }}>
+                      {item.body}
+                    </p>
                   </div>
-                </RevealOnScroll>
-              ))}
-            </div>
-          </Reveal>
+                </div>
+              </RevealOnScroll>
+            ))}
+          </div>
         </div>
       </section>
-
     </>
   );
 }

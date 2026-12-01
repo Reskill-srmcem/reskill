@@ -40,6 +40,9 @@ export interface TeamMember {
     src: string;
     alt: string;
     webp?: string;
+    webpSm?: string;
+    objectPosition?: string;
+    isScene?: boolean;
   };
   className?: string;
   ratio?: string;

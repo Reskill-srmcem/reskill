@@ -1,13 +1,13 @@
 /**
- * RESKILLL STUDENT CHAPTER — CINEMATIC VIDEO BACKGROUND SYSTEM v2
+ * RESKILLL STUDENT CHAPTER — CINEMATIC VIDEO BACKGROUND SYSTEM v3
  *
- * Key fixes over v1:
- * 1. Video element NEVER unmounts after first view (hasBeenInView pattern)
- * 2. Parallax via direct DOM refs — no setState, zero scroll-driven rerenders
- * 3. Src-change guard — only calls video.load() when file actually changes
- * 4. Stable IntersectionObserver (no recreation from changing state deps)
- * 5. reducedMotion/isMobile from useState lazy initializer (correct on first render)
- * 6. Page-visibility pause/resume with no React state
+ * Stability & Performance Architecture:
+ * 1. Video element never unmounts after first view (zero reload on scroll/click)
+ * 2. Responsive desktop/mobile source selection (1080p desktop, 720p mobile)
+ * 3. Poster stays visible until `playing` / `canplay` so battery-saver or blocked autoplay never shows a blank frame
+ * 4. Debounced stall recovery (max 2 retries with backoff — no tight retry loops)
+ * 5. No SVG feTurbulence / mix-blend-mode over hardware video layers (preserves GPU zero-copy decode)
+ * 6. rAF-throttled scroll parallax via direct DOM refs (zero React rerenders)
  */
 import React, { useEffect, useRef, useState, memo } from "react";
 import type { VideoConfig } from "@/data/video-config";
@@ -30,31 +30,31 @@ function getOverlayStyles(
       return {
         ...base,
         background: `linear-gradient(135deg,
-          rgba(12,13,16,${opacity * 0.9}) 0%,
-          rgba(12,13,16,${opacity * 0.6}) 50%,
-          rgba(12,13,16,${opacity * 0.75}) 100%)`,
+          rgba(12,13,16,${opacity * 0.92}) 0%,
+          rgba(12,13,16,${opacity * 0.62}) 50%,
+          rgba(12,13,16,${opacity * 0.78}) 100%)`,
       };
     case "cinematic-light":
       return {
         ...base,
         background: `linear-gradient(135deg,
-          rgba(244,242,236,${opacity * 0.88}) 0%,
-          rgba(244,242,236,${opacity * 0.55}) 50%,
-          rgba(244,242,236,${opacity * 0.72}) 100%)`,
+          rgba(244,242,236,${opacity * 0.92}) 0%,
+          rgba(244,242,236,${opacity * 0.65}) 50%,
+          rgba(244,242,236,${opacity * 0.80}) 100%)`,
       };
     case "radial-dark":
       return {
         ...base,
         background: `radial-gradient(ellipse at center,
-          rgba(12,13,16,${opacity * 0.4}) 0%,
-          rgba(12,13,16,${opacity * 0.9}) 100%)`,
+          rgba(12,13,16,${opacity * 0.42}) 0%,
+          rgba(12,13,16,${opacity * 0.92}) 100%)`,
       };
     case "radial-light":
       return {
         ...base,
         background: `radial-gradient(ellipse at center,
-          rgba(244,242,236,${opacity * 0.35}) 0%,
-          rgba(244,242,236,${opacity * 0.88}) 100%)`,
+          rgba(244,242,236,${opacity * 0.48}) 0%,
+          rgba(244,242,236,${opacity * 0.90}) 100%)`,
       };
     case "vignette":
       return {
@@ -75,8 +75,29 @@ function mqMatches(query: string, fallback = false): boolean {
   }
 }
 
-const GRAIN_SVG =
-  "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E\")";
+function useMediaPrefs() {
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    mqMatches("(prefers-reduced-motion: reduce)", false)
+  );
+  const [isMobile, setIsMobile] = useState(() =>
+    mqMatches("(max-width: 768px)", false)
+  );
+
+  useEffect(() => {
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mob = window.matchMedia("(max-width: 768px)");
+    const onRm = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    const onMob = (e: MediaQueryListEvent) => setIsMobile(e.matches);
+    rm.addEventListener("change", onRm);
+    mob.addEventListener("change", onMob);
+    return () => {
+      rm.removeEventListener("change", onRm);
+      mob.removeEventListener("change", onMob);
+    };
+  }, []);
+
+  return { reducedMotion, isMobile };
+}
 
 // ---------------------------------------------------------------------------
 // VideoBackground
@@ -93,6 +114,7 @@ export interface VideoBackgroundProps {
   parallaxFactor?: number;
   style?: React.CSSProperties;
   as?: string;
+  id?: string;
   "aria-label"?: string;
   "aria-labelledby"?: string;
 }
@@ -108,6 +130,7 @@ export const VideoBackground = memo(function VideoBackground({
   parallaxFactor = 0,
   style,
   as = "div",
+  id,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
 }: VideoBackgroundProps) {
@@ -115,26 +138,34 @@ export const VideoBackground = memo(function VideoBackground({
   const videoRef = useRef<HTMLVideoElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
 
-  // Prefs: initialized directly from matchMedia (no flash, no extra effect needed)
-  const [reducedMotion] = useState(() =>
-    mqMatches("(prefers-reduced-motion: reduce)", false)
-  );
-  const [isMobile] = useState(() => mqMatches("(max-width: 768px)", false));
+  const { reducedMotion, isMobile } = useMediaPrefs();
   const shouldPlay = !reducedMotion && !(isMobile && disableOnMobile);
+  const effectiveSrc = isMobile && config.srcMobile ? config.srcMobile : config.src;
 
-  // Minimal render-driving state
   const [hasBeenInView, setHasBeenInView] = useState(priority);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  // Refs: used in event callbacks without triggering rerenders
-  const inViewRef = useRef(false);
+  const inViewRef = useRef(priority);
   const loadedSrcRef = useRef("");
   const hasBeenInViewRef = useRef(priority);
   const shouldPlayRef = useRef(shouldPlay);
   shouldPlayRef.current = shouldPlay;
+  const retryCountRef = useRef(0);
+  const retryTimerRef = useRef<number | null>(null);
 
-  // ── 1. Stable IntersectionObserver (empty deps — created once) ─────────────
+  const safePlay = (v: HTMLVideoElement | null) => {
+    if (!v || !shouldPlayRef.current || !inViewRef.current || document.hidden) return;
+    if (!v.paused) return;
+    const p = v.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => {
+        // Autoplay may be blocked by browser power-saving mode; poster remains visible.
+      });
+    }
+  };
+
+  // 1. Stable IntersectionObserver
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -146,23 +177,19 @@ export const VideoBackground = memo(function VideoBackground({
 
         if (entry.isIntersecting) {
           if (!hasBeenInViewRef.current) {
-            // First time in view — mount the video element
             hasBeenInViewRef.current = true;
             setHasBeenInView(true);
           } else {
-            // Already mounted — just resume playback
-            const v = videoRef.current;
-            if (v && shouldPlayRef.current) v.play().catch(() => {});
+            safePlay(videoRef.current);
           }
         } else {
-          // Out of view — pause (don't destroy)
           const v = videoRef.current;
           if (v && !v.paused) v.pause();
         }
       },
       {
-        rootMargin: priority ? "500px 0px" : "200px 0px",
-        threshold: 0.05,
+        rootMargin: priority ? "400px 0px" : "200px 0px",
+        threshold: 0.02,
       }
     );
 
@@ -171,94 +198,100 @@ export const VideoBackground = memo(function VideoBackground({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ── 2. Src-change guard — only reload when the video FILE actually changes ──
+  // 2. Src-change guard — only reload when file actually changes
   useEffect(() => {
-    if (!hasBeenInView) return;
+    if (!hasBeenInView || !shouldPlay) return;
     const video = videoRef.current;
     if (!video) return;
 
-    const newSrc = config.src;
-
-    if (!loadedSrcRef.current) {
-      // First mount — browser is handling the initial load; just track src
-      loadedSrcRef.current = newSrc;
-      setHasError(false);
-      if (inViewRef.current && shouldPlayRef.current)
-        video.play().catch(() => {});
+    if (loadedSrcRef.current === effectiveSrc) {
+      safePlay(video);
       return;
     }
 
-    if (loadedSrcRef.current === newSrc) return; // Same file — do NOTHING
-
-    // Genuine src change (e.g. switching to a theme-specific video)
-    loadedSrcRef.current = newSrc;
-    setIsLoaded(false);
+    loadedSrcRef.current = effectiveSrc;
+    retryCountRef.current = 0;
+    setIsReady(false);
     setHasError(false);
+    video.src = effectiveSrc;
     video.load();
-    if (inViewRef.current && shouldPlayRef.current)
-      video.play().catch(() => {});
+    safePlay(video);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config.src, hasBeenInView]);
+  }, [effectiveSrc, hasBeenInView, shouldPlay]);
 
-  // ── 3. Page-visibility: pause when tab is hidden, resume when shown ─────────
+  // 3. Page-visibility pause/resume
   useEffect(() => {
-    if (!shouldPlay) return;
     const onVis = () => {
       const v = videoRef.current;
       if (!v) return;
       if (document.hidden) {
-        v.pause();
-      } else if (inViewRef.current) {
-        v.play().catch(() => {});
+        if (!v.paused) v.pause();
+      } else {
+        safePlay(v);
       }
     };
     document.addEventListener("visibilitychange", onVis);
-    return () => document.removeEventListener("visibilitychange", onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // ── 4. Parallax: direct DOM mutation — ZERO React rerenders per scroll ──────
+  // 4. rAF-throttled parallax without React rerenders
   useEffect(() => {
-    if (!parallaxFactor || reducedMotion) return;
-    const handleScroll = () => {
+    if (!parallaxFactor || reducedMotion || isMobile) return;
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
       const el = containerRef.current;
       if (!el) return;
       const y = -el.getBoundingClientRect().top * parallaxFactor;
-      if (imgRef.current)
-        imgRef.current.style.transform = `translateY(${y * 0.6}px)`;
-      if (videoRef.current)
-        videoRef.current.style.transform = `translateY(${y * 0.5}px)`;
+      if (imgRef.current) imgRef.current.style.transform = `translate3d(0, ${y * 0.55}px, 0)`;
+      if (videoRef.current) videoRef.current.style.transform = `translate3d(0, ${y * 0.45}px, 0)`;
     };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [parallaxFactor, reducedMotion]);
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [parallaxFactor, reducedMotion, isMobile]);
 
-  // ── Render ──────────────────────────────────────────────────────────────────
-  const overlayStyle = getOverlayStyles(
-    config.overlay,
-    config.overlayOpacity ?? 0.5
-  );
+  const scheduleRecovery = () => {
+    if (retryCountRef.current >= 2 || !inViewRef.current || !shouldPlayRef.current) return;
+    if (retryTimerRef.current) return;
+    retryCountRef.current += 1;
+    retryTimerRef.current = window.setTimeout(() => {
+      retryTimerRef.current = null;
+      safePlay(videoRef.current);
+    }, 1000 * retryCountRef.current);
+  };
+
+  const overlayStyle = getOverlayStyles(config.overlay, config.overlayOpacity ?? 0.5);
 
   const containerProps: Record<string, unknown> = {
     ref: containerRef,
+    id,
     className: cn("relative overflow-hidden", className),
     style,
   };
   if (ariaLabel) containerProps["aria-label"] = ariaLabel;
   if (ariaLabelledBy) containerProps["aria-labelledby"] = ariaLabelledBy;
 
+  const showVideo = isReady && !hasError && shouldPlay;
+
   const inner = (
     <>
-      {/* Poster image — always rendered, fades out when video is loaded */}
       <picture
-        className="absolute inset-0 w-full h-full"
+        className="absolute inset-0 w-full h-full pointer-events-none"
         aria-hidden="true"
         style={{ zIndex: 0 }}
       >
-        {config.poster && (
-          <source srcSet={config.poster} type="image/webp" />
-        )}
+        {config.poster && <source srcSet={config.poster} type="image/webp" />}
         <img
           ref={imgRef}
           src={config.posterFallback ?? config.poster}
@@ -271,14 +304,12 @@ export const VideoBackground = memo(function VideoBackground({
             objectFit: "cover",
             objectPosition: config.focalPoint ?? "center center",
             transition: "opacity 0.6s ease",
-            opacity: isLoaded && !hasError && !reducedMotion ? 0 : 1,
+            opacity: showVideo ? 0 : 1,
           }}
         />
       </picture>
 
-      {/* VIDEO — mounted ONCE after first viewport entry, never unmounted.
-          This is the core fix: previously the video was destroyed on scroll-out. */}
-      {hasBeenInView && !reducedMotion && (
+      {hasBeenInView && shouldPlay && (
         <video
           ref={videoRef}
           aria-label={config.ariaLabel}
@@ -286,57 +317,31 @@ export const VideoBackground = memo(function VideoBackground({
           playsInline
           loop
           preload={priority ? "auto" : "metadata"}
-          onLoadedData={() => {
-            setIsLoaded(true);
-            if (inViewRef.current && shouldPlayRef.current)
-              videoRef.current?.play().catch(() => {});
+          onCanPlay={() => {
+            setIsReady(true);
+            safePlay(videoRef.current);
           }}
-          onError={() => setHasError(true)}
-          onStalled={() => {
-            // On stall, attempt a gentle recovery if we're in view
-            if (inViewRef.current && shouldPlayRef.current && videoRef.current) {
-              const v = videoRef.current;
-              if (v.paused) v.play().catch(() => {});
-            }
+          onPlaying={() => {
+            setIsReady(true);
+            retryCountRef.current = 0;
           }}
-          onWaiting={() => {
-            // Buffer underrun — resume as soon as possible
-            const v = videoRef.current;
-            if (v && inViewRef.current && shouldPlayRef.current) {
-              v.play().catch(() => {});
-            }
+          onError={() => {
+            setHasError(true);
+            setIsReady(false);
           }}
-          className="absolute inset-0 w-full h-full select-none"
+          onStalled={scheduleRecovery}
+          className="absolute inset-0 w-full h-full select-none pointer-events-none"
           style={{
             objectFit: "cover",
             objectPosition: config.focalPoint ?? "center center",
-            opacity: isLoaded && !hasError ? 1 : 0,
-            transition: "opacity 0.8s cubic-bezier(0.16,1,0.3,1)",
+            opacity: showVideo ? 1 : 0,
+            transition: "opacity 0.75s cubic-bezier(0.16,1,0.3,1)",
             zIndex: 0,
           }}
-        >
-          {config.srcWebm && (
-            <source src={config.srcWebm} type="video/webm" />
-          )}
-          <source src={config.src} type="video/mp4" />
-        </video>
+        />
       )}
 
-      {/* Cinematic overlay */}
       <div aria-hidden="true" style={overlayStyle} />
-
-      {/* Film grain texture */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          zIndex: 2,
-          backgroundImage: GRAIN_SVG,
-          opacity: 0.4,
-          mixBlendMode: "overlay",
-        }}
-      />
-
       {extraOverlay}
 
       {children && (
@@ -351,7 +356,7 @@ export const VideoBackground = memo(function VideoBackground({
 });
 
 // ---------------------------------------------------------------------------
-// VideoHero
+// VideoHero & VideoSection
 // ---------------------------------------------------------------------------
 
 export interface VideoHeroProps extends Omit<VideoBackgroundProps, "as"> {
@@ -359,7 +364,7 @@ export interface VideoHeroProps extends Omit<VideoBackgroundProps, "as"> {
 }
 
 export function VideoHero({
-  minHeight = "calc(100svh - 64px)",
+  minHeight = "clamp(460px, 64svh, 720px)",
   ...props
 }: VideoHeroProps) {
   return (
@@ -371,10 +376,6 @@ export function VideoHero({
     />
   );
 }
-
-// ---------------------------------------------------------------------------
-// VideoSection
-// ---------------------------------------------------------------------------
 
 export function VideoSection(props: VideoBackgroundProps) {
   return <VideoBackground {...props} as="section" />;
@@ -404,20 +405,28 @@ export const VideoPanel = memo(function VideoPanel({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const [reducedMotion] = useState(() =>
-    mqMatches("(prefers-reduced-motion: reduce)", false)
-  );
+  const { reducedMotion, isMobile } = useMediaPrefs();
   const shouldPlay = !reducedMotion;
+  const effectiveSrc = isMobile && config.srcMobile ? config.srcMobile : config.src;
 
   const [hasBeenInView, setHasBeenInView] = useState(priority);
-  const [isLoaded, setIsLoaded] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
 
-  const inViewRef = useRef(false);
+  const inViewRef = useRef(priority);
   const loadedSrcRef = useRef("");
   const hasBeenInViewRef = useRef(priority);
   const shouldPlayRef = useRef(shouldPlay);
   shouldPlayRef.current = shouldPlay;
+  const retryCountRef = useRef(0);
+  const retryTimerRef = useRef<number | null>(null);
+
+  const safePlay = (v: HTMLVideoElement | null) => {
+    if (!v || !shouldPlayRef.current || !inViewRef.current || document.hidden) return;
+    if (!v.paused) return;
+    const p = v.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  };
 
   useEffect(() => {
     const el = containerRef.current;
@@ -433,8 +442,7 @@ export const VideoPanel = memo(function VideoPanel({
             hasBeenInViewRef.current = true;
             setHasBeenInView(true);
           } else {
-            const v = videoRef.current;
-            if (v && shouldPlayRef.current) v.play().catch(() => {});
+            safePlay(videoRef.current);
           }
         } else {
           const v = videoRef.current;
@@ -443,7 +451,7 @@ export const VideoPanel = memo(function VideoPanel({
       },
       {
         rootMargin: priority ? "300px 0px" : "150px 0px",
-        threshold: 0.1,
+        threshold: 0.08,
       }
     );
 
@@ -453,28 +461,54 @@ export const VideoPanel = memo(function VideoPanel({
   }, []);
 
   useEffect(() => {
-    if (!hasBeenInView) return;
+    if (!hasBeenInView || !shouldPlay) return;
     const video = videoRef.current;
     if (!video) return;
 
-    const newSrc = config.src;
-    if (!loadedSrcRef.current) {
-      loadedSrcRef.current = newSrc;
-      setHasError(false);
-      if (inViewRef.current && shouldPlayRef.current)
-        video.play().catch(() => {});
+    if (loadedSrcRef.current === effectiveSrc) {
+      safePlay(video);
       return;
     }
-    if (loadedSrcRef.current === newSrc) return;
 
-    loadedSrcRef.current = newSrc;
-    setIsLoaded(false);
+    loadedSrcRef.current = effectiveSrc;
+    retryCountRef.current = 0;
+    setIsReady(false);
     setHasError(false);
+    video.src = effectiveSrc;
     video.load();
-    if (inViewRef.current && shouldPlayRef.current)
-      video.play().catch(() => {});
+    safePlay(video);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [config.src, hasBeenInView]);
+  }, [effectiveSrc, hasBeenInView, shouldPlay]);
+
+  useEffect(() => {
+    const onVis = () => {
+      const v = videoRef.current;
+      if (!v) return;
+      if (document.hidden) {
+        if (!v.paused) v.pause();
+      } else {
+        safePlay(v);
+      }
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      document.removeEventListener("visibilitychange", onVis);
+      if (retryTimerRef.current) window.clearTimeout(retryTimerRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const scheduleRecovery = () => {
+    if (retryCountRef.current >= 2 || !inViewRef.current || !shouldPlayRef.current) return;
+    if (retryTimerRef.current) return;
+    retryCountRef.current += 1;
+    retryTimerRef.current = window.setTimeout(() => {
+      retryTimerRef.current = null;
+      safePlay(videoRef.current);
+    }, 1000 * retryCountRef.current);
+  };
+
+  const showVideo = isReady && !hasError && shouldPlay;
 
   return (
     <figure className={cn("group/vidpanel relative", className)}>
@@ -487,27 +521,24 @@ export const VideoPanel = memo(function VideoPanel({
           border: "1px solid var(--border)",
         }}
       >
-        {/* Poster */}
-        <picture className="absolute inset-0 w-full h-full">
-          {config.poster && (
-            <source srcSet={config.poster} type="image/webp" />
-          )}
+        <picture className="absolute inset-0 w-full h-full pointer-events-none">
+          {config.poster && <source srcSet={config.poster} type="image/webp" />}
           <img
             src={config.posterFallback ?? config.poster}
             alt=""
             loading={priority ? "eager" : "lazy"}
+            decoding="async"
             draggable={false}
             className="absolute inset-0 w-full h-full object-cover select-none"
             style={{
               objectPosition: config.focalPoint ?? "center",
-              opacity: isLoaded && !hasError && !reducedMotion ? 0 : 1,
-              transition: "opacity 0.7s",
+              opacity: showVideo ? 0 : 1,
+              transition: "opacity 0.6s ease",
             }}
           />
         </picture>
 
-        {/* Video — never unmounted after first view */}
-        {hasBeenInView && !reducedMotion && (
+        {hasBeenInView && shouldPlay && (
           <video
             ref={videoRef}
             aria-label={config.ariaLabel}
@@ -515,50 +546,37 @@ export const VideoPanel = memo(function VideoPanel({
             playsInline
             loop
             preload={priority ? "auto" : "metadata"}
-            onLoadedData={() => {
-              setIsLoaded(true);
-              if (inViewRef.current && shouldPlayRef.current)
-                videoRef.current?.play().catch(() => {});
+            onCanPlay={() => {
+              setIsReady(true);
+              safePlay(videoRef.current);
             }}
-            onError={() => setHasError(true)}
-            onStalled={() => {
-              if (inViewRef.current && shouldPlayRef.current && videoRef.current) {
-                const v = videoRef.current;
-                if (v.paused) v.play().catch(() => {});
-              }
+            onPlaying={() => {
+              setIsReady(true);
+              retryCountRef.current = 0;
             }}
-            onWaiting={() => {
-              const v = videoRef.current;
-              if (v && inViewRef.current && shouldPlayRef.current) {
-                v.play().catch(() => {});
-              }
+            onError={() => {
+              setHasError(true);
+              setIsReady(false);
             }}
-            className="absolute inset-0 w-full h-full object-cover select-none"
+            onStalled={scheduleRecovery}
+            className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
             style={{
               objectPosition: config.focalPoint ?? "center",
-              opacity: isLoaded && !hasError ? 1 : 0,
-              transition: "opacity 0.8s",
+              opacity: showVideo ? 1 : 0,
+              transition: "opacity 0.75s",
             }}
-          >
-            {config.srcWebm && (
-              <source src={config.srcWebm} type="video/webm" />
-            )}
-            <source src={config.src} type="video/mp4" />
-          </video>
+          />
         )}
 
-        {/* Vignette */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
-            background:
-              "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.3) 100%)",
+            background: "radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.3) 100%)",
             zIndex: 3,
           }}
         />
 
-        {/* Corner accents */}
         {withCornerAccents && (
           <>
             <div

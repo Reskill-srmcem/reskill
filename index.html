@@ -9,16 +9,19 @@
 <meta property="og:title" content="Reskilll Student Chapter" />
 <meta property="og:description" content="Build. Explore. Break limits. The Reskilll Student Chapter at Shri Ramswaroop Memorial College of Engineering & Management, Lucknow." />
 <meta property="og:type" content="website" />
-<meta property="og:type" content="website" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
 <script>
-  // Inject theme class before first paint to prevent flash
+  // Inject route-based theme class before first paint to prevent flash
   (function(){
-    var t = localStorage.getItem('rsTheme');
-    if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    var p = window.location.pathname;
+    if (p === '/' || p.indexOf('/programs') === 0) {
       document.documentElement.classList.add('dark');
+      document.documentElement.setAttribute('data-theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      document.documentElement.setAttribute('data-theme', 'light');
     }
   })();
 </script>

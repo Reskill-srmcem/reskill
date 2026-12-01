@@ -28,9 +28,9 @@ export const router = createBrowserRouter([
       { path: "/events/:slug",       element: wrap(EventDetail) },
       { path: "/programs",           element: wrap(Programs) },
       { path: "/contact",            element: wrap(Contact) },
-      // Faculty Coordinator page removed — redirect to About
-      { path: "/faculty-coordinator", element: <Navigate to="/about" replace /> },
-      { path: "/faculty",            element: <Navigate to="/about" replace /> },
+      // Faculty Coordinator page removed — redirect to Team guidance section
+      { path: "/faculty-coordinator", element: <Navigate to="/team#faculty-guidance" replace /> },
+      { path: "/faculty",             element: <Navigate to="/team#faculty-guidance" replace /> },
       { path: "*",                   element: wrap(NotFound) },
     ],
   },

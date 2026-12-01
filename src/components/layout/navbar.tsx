@@ -18,56 +18,63 @@ export function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = open ? "hidden" : prevOverflow;
     if (!open) return;
     first.current?.focus();
-    const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape") { setOpen(false); toggle.current?.focus(); }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
     };
-    addEventListener("keydown", k);
-    return () => removeEventListener("keydown", k);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
-  const pillBase = "inline-flex items-center gap-1.5 px-4 py-2.5 text-[12px] font-extrabold uppercase tracking-[0.06em] no-underline transition-all duration-200";
+  const pillBase =
+    "inline-flex min-h-[40px] items-center justify-center gap-1.5 px-4 py-2 text-[12px] font-extrabold uppercase tracking-[0.06em] no-underline transition-all duration-200";
 
   return (
     <>
       <header
-        className="sticky top-0 z-20 flex items-center justify-between py-3 gutter transition-all duration-300"
+        className="sticky top-0 z-30 flex items-center justify-between gutter transition-all duration-300"
         style={{
+          height: "var(--nav-h)",
           background: scrolled
-            ? (isDark ? "rgba(12,13,16,0.95)" : "rgba(255,255,255,0.95)")
-            : (isDark ? "rgba(12,13,16,0.75)" : "rgba(255,255,255,0.80)"),
-          borderBottom: scrolled ? "1px solid var(--nav-border)" : "1px solid transparent",
-          backdropFilter: "blur(20px)",
-          WebkitBackdropFilter: "blur(20px)",
+            ? isDark
+              ? "rgba(12,13,16,0.95)"
+              : "rgba(255,255,255,0.95)"
+            : isDark
+              ? "rgba(12,13,16,0.82)"
+              : "rgba(255,255,255,0.86)",
+          borderBottom: scrolled
+            ? "1px solid var(--nav-border)"
+            : "1px solid transparent",
+          backdropFilter: "blur(16px)",
+          WebkitBackdropFilter: "blur(16px)",
           boxShadow: scrolled ? "0 2px 24px var(--shadow)" : "none",
-          transition: "background 0.25s, border-color 0.25s, box-shadow 0.3s",
         }}
       >
-        {/* Logo — official SRMCEM × Reskilll */}
         <Wordmark />
 
-        {/* Desktop nav */}
         <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
-            <NavLink
-              key={n.to}
-              to={n.to}
-              className="navlink"
-              data-cursor="link"
-            >
+            <NavLink key={n.to} to={n.to} className="navlink" data-cursor="link">
               {n.label}
             </NavLink>
           ))}
         </nav>
 
-        {/* Desktop right actions */}
         <div className="hidden items-center gap-2 md:flex">
           <Link
             to="/contact"
@@ -93,11 +100,11 @@ export function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile hamburger */}
         <div className="flex items-center gap-2 md:hidden">
           <button
             ref={toggle}
-            className={`${pillBase} border`}
+            type="button"
+            className={pillBase}
             style={{
               background: "var(--surface-muted)",
               color: "var(--fg)",
@@ -113,61 +120,54 @@ export function Navbar() {
         </div>
       </header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.nav
             id="mobile-nav"
             aria-label="Mobile navigation"
-            className="fixed inset-x-0 bottom-0 z-20 flex flex-col gap-2 px-[var(--gutter)] py-10 md:hidden"
-            initial={{ opacity: 0, y: -20 }}
+            className="fixed inset-x-0 bottom-0 z-30 flex flex-col justify-between overflow-y-auto px-[var(--gutter)] py-8 md:hidden"
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             style={{
-              top: "62px",
-              background: isDark ? "rgba(12,13,16,0.97)" : "rgba(255,255,255,0.97)",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
+              top: "var(--nav-h)",
+              background: isDark ? "rgba(12,13,16,0.98)" : "rgba(255,255,255,0.98)",
+              backdropFilter: "blur(18px)",
+              WebkitBackdropFilter: "blur(18px)",
               borderTop: "1px solid var(--nav-border)",
             }}
           >
-            {/* Mobile brand */}
-            <div className="mb-4 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
-              <Wordmark compact />
+            <div>
+              <div className="mb-5 pb-4" style={{ borderBottom: "1px solid var(--border)" }}>
+                <Wordmark compact />
+              </div>
+
+              <div className="flex flex-col gap-2">
+                {[...nav, { to: "/contact", label: "Contact" }].map((n, i) => (
+                  <NavLink
+                    key={n.to}
+                    ref={i === 0 ? first : undefined}
+                    to={n.to}
+                    className="flex min-h-[48px] items-center justify-between py-1 no-underline border-b border-[var(--border)]/50"
+                    style={({ isActive }) => ({
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(30px, 8vw, 44px)",
+                      lineHeight: 1.1,
+                      color: isActive ? "var(--accent)" : "var(--fg)",
+                    })}
+                  >
+                    <span>{n.label}</span>
+                    <span className="font-mono text-xs opacity-50">0{i + 1}</span>
+                  </NavLink>
+                ))}
+              </div>
             </div>
 
-            {[...nav, { to: "/contact", label: "Contact" }].map((n, i) => (
-              <motion.div
-                key={n.to}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05, duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <NavLink
-                  ref={i === 0 ? first : undefined}
-                  to={n.to}
-                  className="block no-underline"
-                  style={{
-                    fontFamily: "var(--font-serif)",
-                    fontSize: "clamp(32px, 10vw, 54px)",
-                    lineHeight: 1.05,
-                    color: "var(--fg)",
-                    transition: "color 0.15s",
-                  }}
-                >
-                  {n.label}
-                </NavLink>
-              </motion.div>
-            ))}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.3 }}
-            >
+            <div className="pt-6">
               <Link
                 to="/events"
-                className="mt-4 inline-flex items-center gap-2 self-start px-5 py-3 no-underline btn-sweep relative overflow-hidden"
+                className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 px-5 py-3 no-underline btn-sweep relative overflow-hidden"
                 style={{
                   background: "var(--accent)",
                   color: "#fff",
@@ -179,7 +179,7 @@ export function Navbar() {
               >
                 Join community
               </Link>
-            </motion.div>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>

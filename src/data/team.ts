@@ -78,7 +78,10 @@ export const team: TeamMember[] = [
     photo: {
       src: "/media/images/team/chitransh.jpg",
       webp: "/media/images/team/chitransh.webp",
-      alt: "Portrait of Chitransh Singh Rathaur, Creative Lead",
+      webpSm: "/media/images/team/chitransh-sm.webp",
+      alt: "Portrait of Chitransh Singh Rathaur, Creative Lead, at SRMCEM campus",
+      objectPosition: "50% 42%",
+      isScene: true,
     },
     className: "lg:col-span-6",
     ratio: "aspect-[4/5]",
