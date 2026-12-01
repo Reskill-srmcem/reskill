@@ -1,8 +1,28 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { nav, site } from "@/data/site";
+import { COORDINATOR_FORM_URL, nav, site, trustedPartners, type PartnerItem } from "@/data/site";
 import { programs } from "@/data/programs";
 import { WordmarkFooter } from "./wordmark";
+
+/** Per-logo optical sizing & plaque padding so logos with different internal margins look balanced */
+const PARTNER_FRAME_STYLES: Record<
+  PartnerItem["id"],
+  { plaque: string; img: string; clip?: string }
+> = {
+  unstop: {
+    plaque: "px-4 sm:px-5",
+    img: "h-[24px] sm:h-[28px] w-auto",
+  },
+  xyz: {
+    plaque: "px-2.5 sm:px-3",
+    img: "h-[44px] sm:h-[50px] w-auto",
+  },
+  osen: {
+    plaque: "px-2.5 sm:px-3",
+    img: "h-[38px] sm:h-[44px] w-auto",
+    clip: "inset(0 2px 0 0)",
+  },
+};
 
 export function Footer() {
   return (
@@ -68,7 +88,7 @@ export function Footer() {
             >
               {site.description}
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-3">
               <Link
                 to="/events"
                 data-cursor="button"
@@ -77,6 +97,27 @@ export function Footer() {
               >
                 Join the community
               </Link>
+              <a
+                href={COORDINATOR_FORM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="button"
+                aria-label="Apply for Coordinator Recruitment (opens Google Form in a new tab)"
+                className="group inline-flex min-h-[42px] items-center gap-2 px-5 py-2.5 no-underline text-xs font-bold uppercase tracking-widest border transition-colors duration-200 hover:border-[#7C92FF] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)]"
+                style={{
+                  borderColor: "var(--border-strong, rgba(255,255,255,0.22))",
+                  color: "var(--fg)",
+                  background: "rgba(255,255,255,0.03)",
+                }}
+              >
+                <span>Become a Coordinator</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                >
+                  ↗
+                </span>
+              </a>
             </div>
           </motion.div>
 
@@ -169,6 +210,70 @@ export function Footer() {
               <li style={{ color: "var(--muted-fg)" }}>Social links to be confirmed</li>
             )}
           </ul>
+        </div>
+      </div>
+
+      {/* Trusted By — Partner Showcase */}
+      <div
+        aria-labelledby="footer-partners-heading"
+        style={{
+          borderTop: "1px solid var(--border)",
+          background:
+            "linear-gradient(180deg, rgba(85,112,255,0.035) 0%, rgba(11,12,16,0.35) 100%)",
+        }}
+      >
+        <div className="section-inner px-[var(--gutter)] py-7 sm:py-8">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10">
+            <div className="shrink-0">
+              <p
+                id="footer-partners-heading"
+                className="label accent-bar"
+                style={{ color: "var(--muted-fg)" }}
+              >
+                Trusted By
+              </p>
+              <p
+                className="mt-1.5 text-sm"
+                style={{ color: "var(--muted-fg)", maxWidth: "36ch", lineHeight: 1.5 }}
+              >
+                Ecosystem platforms &amp; communities backing our student chapter.
+              </p>
+            </div>
+
+            <ul
+              className="flex flex-wrap items-center gap-3 sm:gap-4"
+              style={{ listStyle: "none", padding: 0, margin: 0 }}
+              aria-label="Trusted chapter partners"
+            >
+              {trustedPartners.map((partner) => {
+                const frame = PARTNER_FRAME_STYLES[partner.id];
+                return (
+                  <li key={partner.id}>
+                    <div
+                      className={`inline-flex h-[50px] sm:h-[58px] items-center justify-center rounded-[6px] bg-white border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7C92FF]/75 hover:shadow-[0_12px_30px_rgba(85,112,255,0.16)] ${frame.plaque}`}
+                    >
+                      <picture className="inline-flex items-center justify-center">
+                        {partner.webp && (
+                          <source srcSet={partner.webp} type="image/webp" />
+                        )}
+                        <img
+                          src={partner.src}
+                          alt={partner.alt}
+                          width={partner.width}
+                          height={partner.height}
+                          loading="eager"
+                          decoding="sync"
+                          draggable={false}
+                          className={`${frame.img} object-contain select-none`}
+                          style={frame.clip ? { clipPath: frame.clip } : undefined}
+                        />
+                      </picture>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </div>
 

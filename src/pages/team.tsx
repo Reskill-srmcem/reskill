@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { CTA } from "@/components/page";
+import { Button } from "@/components/ui/button";
 import { VideoBackground } from "@/components/ui/video-background";
 import { VIDEO_CONFIG } from "@/data/video-config";
+import { COORDINATOR_FORM_URL } from "@/data/site";
 import { team } from "@/data/team";
 import { facultyCoordinator } from "@/data/faculty";
 import { usePageMeta } from "@/lib/meta";
@@ -61,6 +63,7 @@ const SECTION_LINKS = [
   { href: "#creative-team", label: "03 · Creative Team" },
   { href: "#media-outreach", label: "04 · Media & Outreach" },
   { href: "#faculty-guidance", label: "05 · Guidance" },
+  { href: "#coordinator-recruitment", label: "06 · Recruitment" },
 ];
 
 export default function TeamPage() {
@@ -692,9 +695,9 @@ export default function TeamPage() {
             </FadeReveal>
           </div>
 
-          {/* Dual Studio Composition — equal respect, contrasting photographic treatments */}
+          {/* Dual Studio Composition — harmonious studio portrait pairing */}
           <div className="mt-8 grid gap-7 md:grid-cols-2 md:items-stretch">
-            {/* Chitransh Singh Rathaur — Creative Lead (Full SRMCEM scene preserved) */}
+            {/* Chitransh Singh Rathaur — Creative Lead (Studio portrait frame) */}
             <RevealOnScroll>
               <button
                 type="button"
@@ -702,27 +705,44 @@ export default function TeamPage() {
                 data-cursor="link"
                 className="group w-full h-full text-left flex flex-col border border-white/12 bg-[#161922] transition-colors duration-300 hover:border-[#5570FF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5570FF]"
               >
-                <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-[#0A0C10]">
+                <div
+                  className="relative aspect-[4/4.3] w-full overflow-hidden flex items-end justify-center pt-6 px-4"
+                  style={{
+                    background:
+                      "radial-gradient(ellipse 70% 60% at 50% 45%, rgba(85,112,255,0.26) 0%, #171B26 70%, #101218 100%)",
+                  }}
+                >
+                  <span
+                    className="pointer-events-none select-none absolute inset-0 flex items-center justify-center font-serif text-[200px] opacity-[0.06] text-white"
+                    aria-hidden="true"
+                  >
+                    C
+                  </span>
+
                   <MemberPicture
                     member={chitransh}
-                    className="block h-full w-full"
-                    imgClassName="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="relative z-10 flex items-end justify-center h-full w-full"
+                    imgClassName="h-[90%] w-auto max-w-full object-contain object-bottom transition-transform duration-700 group-hover:scale-[1.03] drop-shadow-[0_20px_36px_rgba(0,0,0,0.48)]"
                   />
+
                   <div
-                    className="pointer-events-none absolute inset-0"
+                    className="pointer-events-none absolute inset-0 z-10"
                     style={{
                       background:
-                        "linear-gradient(to top, rgba(16,18,24,0.92) 0%, rgba(16,18,24,0.22) 45%, transparent 100%)",
+                        "linear-gradient(to top, rgba(16,18,24,0.92) 0%, rgba(16,18,24,0.18) 38%, transparent 100%)",
                     }}
                   />
-                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20">
                     <span className="px-2.5 py-1 text-[11px] font-mono uppercase tracking-widest bg-black/55 backdrop-blur-md border border-white/20 text-white">
                       {chitransh.role}
                     </span>
                     <span className="font-mono text-[11px] text-white/75">Art Direction</span>
                   </div>
-                  <div className="absolute bottom-5 left-5 right-5">
+
+                  <div className="absolute bottom-5 left-5 right-5 z-20">
                     <h3
+                      className="transition-colors group-hover:text-[#7C92FF]"
                       style={{
                         fontFamily: "var(--font-serif)",
                         fontSize: "clamp(28px, 3vw, 40px)",
@@ -1350,7 +1370,113 @@ export default function TeamPage() {
         )}
       </AnimatePresence>
 
-      <CTA title="Join in." />
+      {/* ══ COORDINATOR RECRUITMENT CTA ═══════════════════════════════ */}
+      <section
+        id="coordinator-recruitment"
+        aria-labelledby="heading-coordinator-recruitment"
+        className="section relative overflow-hidden"
+        style={{
+          background: "#12141A",
+          borderTop: "1px solid var(--border)",
+          color: "#F3F2EF",
+        }}
+      >
+        <div
+          className="pointer-events-none absolute inset-0"
+          aria-hidden="true"
+          style={{
+            background:
+              "radial-gradient(ellipse 55% 65% at 15% 50%, rgba(85,112,255,0.14) 0%, transparent 72%), radial-gradient(ellipse 45% 55% at 88% 75%, rgba(214,255,101,0.06) 0%, transparent 72%)",
+          }}
+        />
+
+        <div
+          className="pointer-events-none absolute right-4 bottom-0 h-56 w-56 opacity-[0.09] hidden md:block"
+          aria-hidden="true"
+        >
+          <img
+            src={cut("Cobalt Loop with Tangerine Sphere.png")}
+            alt=""
+            className="h-full w-full object-contain"
+            loading="lazy"
+            draggable={false}
+          />
+        </div>
+
+        <div className="section-inner relative z-10">
+          <div className="border border-white/12 border-t-2 border-t-[#5570FF] bg-[#161922]/90 p-6 sm:p-10 lg:p-12 shadow-[0_24px_64px_rgba(0,0,0,0.42)]">
+            <div className="max-w-3xl">
+              <FadeReveal immediate>
+                <p
+                  className="label accent-bar"
+                  style={{ color: "#9EA4B3", "--accent": "#5570FF" } as React.CSSProperties}
+                >
+                  06 · Coordinator Recruitment · Reskilll SRMCEM
+                </p>
+              </FadeReveal>
+
+              <div className="mt-3" aria-label="Become a Coordinator">
+                <LineReveal
+                  immediate
+                  className="headline"
+                  style={{ color: "#FFFFFF" }}
+                  delay={0.04}
+                >
+                  Become a
+                </LineReveal>
+                <LineReveal
+                  immediate
+                  className="headline"
+                  style={{ color: "#7C92FF", fontStyle: "italic" }}
+                  delay={0.1}
+                >
+                  Coordinator.
+                </LineReveal>
+              </div>
+
+              <h2 id="heading-coordinator-recruitment" className="sr-only">
+                Become a Coordinator
+              </h2>
+
+              <FadeReveal immediate delay={0.16}>
+                <p className="lead" style={{ maxWidth: "52ch", color: "rgba(243,242,239,0.8)" }}>
+                  Be part of the team that builds experiences, creates opportunities, and brings
+                  the Reskilll Student Chapter community to life.
+                </p>
+              </FadeReveal>
+
+              <FadeReveal immediate delay={0.22}>
+                <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                  <Button asChild magnetic>
+                    <a
+                      href={COORDINATOR_FORM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cursor="button"
+                      aria-label="Apply for Coordinator Recruitment (opens Google Form in a new tab)"
+                      className="group inline-flex items-center gap-2.5"
+                    >
+                      <span>Apply for Coordinator Recruitment</span>
+                      <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  </Button>
+
+                  <Button asChild variant="outline">
+                    <Link to="/contact" data-cursor="button">
+                      Get in touch
+                    </Link>
+                  </Button>
+                </div>
+              </FadeReveal>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
