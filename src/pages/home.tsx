@@ -14,6 +14,7 @@ import { team } from "@/data/team";
 import { useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
+import { cn } from "@/lib/utils";
 import { LineReveal, FadeReveal } from "@/components/ui/text-reveal";
 import { RevealOnScroll, ScrollTriggeredScale, MarqueeStrip } from "@/components/ui/section-transitions";
 import { ParallaxLayer } from "@/components/ui/parallax-section";
@@ -770,60 +771,145 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* ══ SECTION 08 — OUR PEOPLE ══════════════════════════════════ */}
-      <section className="section" style={{ background: "var(--surface-muted)", borderTop: "1px solid var(--border)" }} aria-label="Our people">
+      {/* ══ SECTION 08 — LEADERSHIP COLLECTIVE ══════════════════════ */}
+      <section
+        className="section relative overflow-hidden"
+        style={{ background: "var(--surface)", borderTop: "1px solid var(--border)" }}
+        aria-label="Leadership Collective"
+      >
         <div className="flex items-end justify-between gap-8 flex-wrap">
           <div>
-            <FadeReveal><p className="label accent-bar">The core team</p></FadeReveal>
-            <LineReveal className="headline mt-4" delay={0.1}>Eight roles,</LineReveal>
-            <LineReveal className="headline" style={{ fontStyle: "italic" } as React.CSSProperties} delay={0.2}>one community.</LineReveal>
+            <FadeReveal>
+              <div className="inline-flex items-center gap-2 px-3 py-1 mb-4 rounded-full border border-[var(--border)] bg-[var(--surface-muted)]/60">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse" />
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--muted-fg)]">
+                  The Leadership Collective
+                </span>
+              </div>
+            </FadeReveal>
+            <LineReveal className="headline" delay={0.1}>Nine disciplines,</LineReveal>
+            <LineReveal className="headline" style={{ fontStyle: "italic", color: "var(--accent)" } as React.CSSProperties} delay={0.2}>
+              one student movement.
+            </LineReveal>
+            <FadeReveal delay={0.25}>
+              <p className="mt-4 text-sm sm:text-base text-[var(--muted-fg)]" style={{ maxWidth: "56ch", lineHeight: 1.7 }}>
+                The designers, engineers, organizers, and storytellers building Reskilll at SRMCEM Lucknow.
+                Learn more about their roles and responsibilities.
+              </p>
+            </FadeReveal>
           </div>
           <FadeReveal delay={0.2}>
-            <Link to="/team" className="ulink shrink-0" data-cursor="link">Meet the team →</Link>
+            <Link
+              to="/team"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-[var(--accent)] text-white text-xs font-mono uppercase tracking-wider transition-all duration-200 hover:opacity-90 no-underline shadow-md"
+              data-cursor="button"
+            >
+              <span>Explore All 9 Roles</span>
+              <span>→</span>
+            </Link>
           </FadeReveal>
         </div>
 
-        {/* Team grid */}
-        <div className="mt-10 grid gap-x-6 gap-y-8 sm:grid-cols-2 md:grid-cols-4">
+        {/* Curated 9-Member Editorial Grid (3x3 on Desktop) */}
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {team.map((t, i) => (
-            <RevealOnScroll key={t.role} delay={i * 0.05}>
-              <Link to="/team" className="group block no-underline" data-cursor="link">
+            <RevealOnScroll key={t.id} delay={i * 0.04}>
+              <Link
+                to="/team"
+                className="group relative block overflow-hidden rounded-sm transition-all duration-300 hover:shadow-xl no-underline"
+                style={{
+                  background: "var(--surface-muted)",
+                  border: "1px solid var(--border)",
+                }}
+                data-cursor="link"
+              >
+                {/* Portrait Canvas */}
                 <div
+                  className="relative aspect-[4/5] overflow-hidden flex items-end justify-center"
                   style={{
-                    aspectRatio: "3/4",
-                    background: "var(--surface-muted)",
-                    border: "1px solid var(--border)",
-                    overflow: "hidden",
-                    backgroundImage: "repeating-linear-gradient(135deg, var(--border) 0 1px, transparent 1px 28px)",
-                    position: "relative",
+                    background:
+                      t.id === "chitransh-singh-rathaur"
+                        ? "#0F1115"
+                        : "linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.15) 100%)",
                   }}
-                  className="transition-transform duration-500 group-hover:scale-[1.01]"
                 >
-                  {t.photo && (
+                  {/* Background Monogram */}
+                  <span
+                    className="absolute inset-0 flex items-center justify-center font-serif text-[110px] select-none pointer-events-none opacity-[0.08] text-[var(--accent)]"
+                    aria-hidden="true"
+                  >
+                    {t.name[0]}
+                  </span>
+
+                  {/* High Quality Cutout / Portrait */}
+                  <picture className="relative z-10 w-full flex items-end justify-center">
+                    <source srcSet={t.photo.webp} type="image/webp" />
                     <img
                       src={t.photo.src}
                       alt={t.photo.alt}
                       loading="lazy"
-                      className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
+                      className={cn(
+                        "transition-transform duration-500 group-hover:scale-[1.04]",
+                        t.id === "chitransh-singh-rathaur"
+                          ? "h-full w-full object-cover object-center"
+                          : "max-h-[90%] w-auto object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.2)]"
+                      )}
                     />
-                  )}
-                  <div className="absolute inset-0 flex items-end justify-start p-4 opacity-30" aria-hidden="true" style={{ pointerEvents: "none" }}>
-                    <span style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(48px, 8vw, 80px)", lineHeight: 1, color: "var(--accent)" }}>
-                      {t.name?.[0] ?? "?"}
+                  </picture>
+
+                  {/* Department pill */}
+                  <div className="absolute top-3 left-3 z-20">
+                    <span className="px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider bg-[var(--surface)]/90 backdrop-blur-sm border border-[var(--border)] rounded-xs text-[var(--muted-fg)]">
+                      {t.department}
+                    </span>
+                  </div>
+
+                  {/* Corner Index */}
+                  <div className="absolute top-3 right-3 z-20">
+                    <span className="font-mono text-[10px] text-[var(--muted-fg)] opacity-70">
+                      0{i + 1}
                     </span>
                   </div>
                 </div>
-                <div className="mt-3 pt-3" style={{ borderTop: "1px solid var(--border)" }}>
-                  <p className="label" style={{ color: "var(--muted-fg)" }}>{t.role}</p>
-                  <p className="mt-1 group-hover:text-[var(--accent)] transition-colors duration-200"
-                    style={{ fontFamily: "var(--font-serif)", fontSize: "clamp(16px, 2vw, 22px)", lineHeight: 1.1, letterSpacing: "-0.01em", color: "var(--fg)" }}>
-                    {t.name ?? <span style={{ color: "var(--muted-fg)", fontStyle: "italic" }}>To be announced</span>}
+
+                {/* Content Details */}
+                <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]">
+                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--accent)] font-semibold">
+                    {t.role}
                   </p>
+                  <p
+                    className="mt-1 transition-colors duration-200 group-hover:text-[var(--accent)]"
+                    style={{
+                      fontFamily: "var(--font-serif)",
+                      fontSize: "clamp(20px, 2.2vw, 26px)",
+                      lineHeight: 1.1,
+                      letterSpacing: "-0.01em",
+                      color: "var(--fg)",
+                    }}
+                  >
+                    {t.name}
+                  </p>
+
+                  <div className="mt-3 pt-2.5 border-t border-[var(--border)]/60 flex items-center justify-between text-xs font-mono text-[var(--muted-fg)] group-hover:text-[var(--accent)]">
+                    <span className="line-clamp-1 text-[11px]">{t.responsibilities[0]}</span>
+                    <span className="shrink-0 ml-2">→</span>
+                  </div>
                 </div>
               </Link>
             </RevealOnScroll>
           ))}
+        </div>
+
+        {/* Bottom Ticker Ribbon */}
+        <div className="mt-10 p-3.5 rounded-sm border border-[var(--border)] bg-[var(--surface-muted)]/50 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[var(--muted-fg)]">
+          <div className="flex items-center gap-2">
+            <span className="text-[var(--accent)]">✦</span>
+            <span>Nine Confirmed Leadership Disciplines · SRMCEM Lucknow Chapter</span>
+          </div>
+          <Link to="/team" className="text-[var(--accent)] hover:underline flex items-center gap-1 font-medium">
+            <span>Meet the team in detail</span>
+            <span>→</span>
+          </Link>
         </div>
       </section>
 

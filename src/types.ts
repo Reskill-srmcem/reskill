@@ -31,12 +31,18 @@ export interface Program {
 }
 
 export interface TeamMember {
-  name?: string;
+  id: string;
+  name: string;
   role: string;
+  department?: string;
   responsibilities: string[];
-  photo?: { src: string; alt: string };
-  className: string;
-  ratio: string;
+  photo: {
+    src: string;
+    alt: string;
+    webp?: string;
+  };
+  className?: string;
+  ratio?: string;
   featured?: boolean;
 }
 
