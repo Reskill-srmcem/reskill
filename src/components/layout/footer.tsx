@@ -11,10 +11,6 @@ const PARTNER_FRAME_STYLES: Record<
   PartnerItem["id"],
   { plaque: string; img: string; clip?: string }
 > = {
-  unstop: {
-    plaque: "px-4 sm:px-5",
-    img: "h-[24px] sm:h-[28px] w-auto",
-  },
   xyz: {
     plaque: "px-2.5 sm:px-3",
     img: "h-[44px] sm:h-[50px] w-auto",
