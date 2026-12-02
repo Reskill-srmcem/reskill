@@ -135,7 +135,7 @@ export default function ContactPage() {
             className="border border-[var(--border)] bg-[var(--surface-elevated,#181B22)]/65 p-5 sm:p-7"
           >
             <p id="proto-notice" className="label" style={{ color: "var(--muted-fg)" }}>
-              Frontend prototype: this form does not send messages yet.
+              Feature Coming Soon to the Platform
             </p>
 
             <Label htmlFor="name">Name</Label>
