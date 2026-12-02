@@ -9,6 +9,7 @@
 .env*.local
 *.env
 *.env.*
+!.env.example
 
 # Secrets, Credentials, Tokens & Private Keys
 *.pem

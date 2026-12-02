@@ -45,14 +45,14 @@ export default function NotFoundPage() {
           · Page not found
         </p>
 
-        <div className="mt-3" aria-label="Page not found.">
+        <h1 className="mt-3" aria-label="Page not found.">
           <LineReveal immediate className="display" style={{ color: "var(--fg)" }} delay={0.04}>
             Page not
           </LineReveal>
           <LineReveal immediate className="display" style={{ color: "var(--accent)", fontStyle: "italic" }} delay={0.1}>
             found.
           </LineReveal>
-        </div>
+        </h1>
 
         <FadeReveal immediate delay={0.16}>
           <p className="lead" style={{ maxWidth: "520px" }}>

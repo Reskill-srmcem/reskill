@@ -78,6 +78,8 @@ export default function TeamPage() {
 
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
 
   const byId = (id: string) => team.find((m) => m.id === id)!;
   const saumya = byId("saumya-singh");
@@ -91,7 +93,17 @@ export default function TeamPage() {
   const gaurav = byId("gaurav-kumar");
 
   useEffect(() => {
-    if (!selectedMember) return;
+    if (!selectedMember) {
+      if (triggerRef.current) {
+        triggerRef.current.focus();
+        triggerRef.current = null;
+      }
+      return;
+    }
+
+    if (!triggerRef.current && document.activeElement instanceof HTMLElement) {
+      triggerRef.current = document.activeElement;
+    }
     closeBtnRef.current?.focus();
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -105,6 +117,20 @@ export default function TeamPage() {
       } else if (e.key === "ArrowLeft") {
         const idx = team.findIndex((m) => m.id === selectedMember.id);
         setSelectedMember(team[(idx - 1 + team.length) % team.length]);
+      } else if (e.key === "Tab" && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -157,7 +183,7 @@ export default function TeamPage() {
               <p className="label accent-bar">Chapter Organization · SRMCEM Lucknow</p>
             </FadeReveal>
 
-            <div className="mt-3">
+            <h1 className="mt-3" aria-label="Nine leaders. Four pillars.">
               <LineReveal immediate className="display-xl" delay={0}>
                 Nine leaders.
               </LineReveal>
@@ -169,7 +195,7 @@ export default function TeamPage() {
               >
                 Four pillars.
               </LineReveal>
-            </div>
+            </h1>
 
             <FadeReveal immediate delay={0.12}>
               <p className="lead">
@@ -1247,6 +1273,7 @@ export default function TeamPage() {
             aria-label={`Leadership Profile: ${selectedMember.name}`}
           >
             <motion.div
+              ref={modalRef}
               initial={{ scale: 0.96, opacity: 0, y: 16 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0, y: 16 }}

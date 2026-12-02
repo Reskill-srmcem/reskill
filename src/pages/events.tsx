@@ -128,12 +128,12 @@ export default function EventsPage() {
             <FadeReveal immediate>
               <p className="label accent-bar">The community calendar</p>
             </FadeReveal>
-            <div className="mt-2.5">
+            <h1 className="mt-2.5" aria-label="Things happen here.">
               <LineReveal immediate className="display-xl" delay={0}>Things</LineReveal>
               <LineReveal immediate className="display-xl" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.06}>
                 happen here.
               </LineReveal>
-            </div>
+            </h1>
             <FadeReveal immediate delay={0.12}>
               <p className="lead" style={{ maxWidth: "54ch" }}>
                 Workshops, competitions, conversations, and projects worth showing up for.

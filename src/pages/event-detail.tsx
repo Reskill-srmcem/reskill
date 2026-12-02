@@ -11,6 +11,7 @@ import { statusLabels } from "@/lib/events";
 import { useEvent, useEvents } from "@/lib/queries";
 import { usePageMeta } from "@/lib/meta";
 import { useTheme } from "@/lib/theme";
+import { isSafeHttpUrl } from "@/lib/utils";
 import type { EventItem } from "@/types";
 
 const DetailList = ({ title, items }: { title: string; items?: string[] }) =>
@@ -88,9 +89,11 @@ export default function EventDetailPage() {
           <p className="accent-bar label" style={{ color: "var(--muted-fg)" }}>
             404 · Event not found
           </p>
-          <LineReveal className="display mt-3" style={{ color: "var(--fg)" }}>
-            Event not found.
-          </LineReveal>
+          <h1 className="mt-3">
+            <LineReveal immediate className="display" style={{ color: "var(--fg)" }}>
+              Event not found.
+            </LineReveal>
+          </h1>
           <FadeReveal delay={0.14}>
             <p className="lead">
               No event matches that address. It may have been removed or the URL may be incorrect.
@@ -128,11 +131,11 @@ export default function EventDetailPage() {
             <EventTags e={e} />
           </motion.div>
 
-          <div className="mt-3">
+          <h1 className="mt-3">
             <LineReveal immediate className="display" style={{ color: "var(--fg)" }} delay={0.04}>
               {e.title}
             </LineReveal>
-          </div>
+          </h1>
 
           <FadeReveal immediate delay={0.1}>
             <p className="lead">{e.summary}</p>
@@ -304,7 +307,7 @@ export default function EventDetailPage() {
                 <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.6 }}>
                   This session concluded on {e.displayDate ?? formatEventDate(e)}.
                 </p>
-              ) : e.registrationUrl ? (
+              ) : isSafeHttpUrl(e.registrationUrl) ? (
                 <Button asChild className="mt-4 w-full">
                   <a href={e.registrationUrl} target="_blank" rel="noopener noreferrer">
                     Register now

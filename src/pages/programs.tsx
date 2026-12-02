@@ -108,7 +108,7 @@ export default function ProgramsPage() {
             <FadeReveal immediate>
               <p className="label accent-bar">What we explore</p>
             </FadeReveal>
-            <div className="mt-2.5">
+            <h1 className="mt-2.5" aria-label="Six ways to level up.">
               <LineReveal immediate className="display-xl" delay={0}>Six ways</LineReveal>
               <LineReveal
                 immediate
@@ -118,7 +118,7 @@ export default function ProgramsPage() {
               >
                 to level up.
               </LineReveal>
-            </div>
+            </h1>
             <FadeReveal immediate delay={0.12}>
               <p className="lead" style={{ maxWidth: "54ch", color: "rgba(241,240,234,0.8)" }}>
                 Every program at Reskilll is designed around doing rather than observing.

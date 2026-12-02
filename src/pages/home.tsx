@@ -348,7 +348,7 @@ export default function HomePage() {
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
                 <Link to="/about" className="ulink" data-cursor="link">Read our story</Link>
-                <span style={{ color: "var(--border)" }}>·</span>
+                <span aria-hidden="true" style={{ color: "var(--border)" }}>·</span>
                 <Link to="/programs" className="ulink" data-cursor="link">Explore programs</Link>
               </div>
             </FadeReveal>

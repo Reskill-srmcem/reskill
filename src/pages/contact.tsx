@@ -26,10 +26,14 @@ const cats = [
 ] as const;
 
 const schema = z.object({
-  name: z.string().trim().min(1, "Enter your name."),
-  email: z.string().email("Enter a valid email address."),
+  name: z.string().trim().min(1, "Enter your name.").max(100, "Name must be 100 characters or fewer."),
+  email: z.string().trim().email("Enter a valid email address.").max(254, "Email address is too long."),
   category: z.enum(cats),
-  message: z.string().trim().min(10, "Write a message of at least 10 characters."),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Write a message of at least 10 characters.")
+    .max(2000, "Message must be 2000 characters or fewer."),
 });
 
 type Values = z.infer<typeof schema>;
@@ -106,12 +110,12 @@ export default function ContactPage() {
             <FadeReveal immediate>
               <p className="label accent-bar">Say hello</p>
             </FadeReveal>
-            <div className="mt-2.5">
+            <h1 className="mt-2.5" aria-label="Get in touch.">
               <LineReveal immediate className="display-xl" delay={0}>Get in</LineReveal>
               <LineReveal immediate className="display-xl" style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }} delay={0.06}>
                 touch.
               </LineReveal>
-            </div>
+            </h1>
             <FadeReveal immediate delay={0.12}>
               <p className="lead" style={{ maxWidth: "48ch" }}>
                 Questions, speaking proposals, partnerships, or a wish to help out. Tell us what&apos;s on your mind.
@@ -137,6 +141,7 @@ export default function ContactPage() {
             <Label htmlFor="name">Name</Label>
             <Input
               id="name"
+              maxLength={100}
               aria-invalid={!!errors.name}
               aria-describedby="e-name"
               autoComplete="name"
@@ -149,6 +154,7 @@ export default function ContactPage() {
             <Input
               id="email"
               type="email"
+              maxLength={254}
               aria-invalid={!!errors.email}
               aria-describedby="e-email"
               autoComplete="email"
@@ -168,6 +174,7 @@ export default function ContactPage() {
             <Textarea
               id="message"
               rows={5}
+              maxLength={2000}
               aria-invalid={!!errors.message}
               aria-describedby="e-message"
               data-cursor="interactive"

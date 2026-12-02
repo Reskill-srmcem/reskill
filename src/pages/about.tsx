@@ -81,12 +81,12 @@ export default function AboutPage() {
               <p className="label accent-bar">About the community</p>
             </FadeReveal>
 
-            <div className="mt-2.5">
+            <h1 className="mt-2.5" aria-label="We are builders.">
               <LineReveal immediate className="display-xl" delay={0}>We are</LineReveal>
               <LineReveal immediate className="display-xl" delay={0.06} style={{ color: "var(--accent-text, var(--accent))", fontStyle: "italic" }}>
                 builders.
               </LineReveal>
-            </div>
+            </h1>
 
             <FadeReveal immediate delay={0.12}>
               <p className="lead" style={{ maxWidth: "56ch" }}>

@@ -1,12 +1,24 @@
 import { COMMUNITY_PLATFORMS } from "@/data/community";
+import { isSafeHttpUrl } from "@/lib/utils";
+
+function readConfiguredSiteUrl(): string | undefined {
+  const raw = import.meta.env.VITE_SITE_URL?.trim().replace(/\/+$/, "");
+  return isSafeHttpUrl(raw) ? raw : undefined;
+}
+
+function readConfiguredEmail(): string | undefined {
+  const raw = import.meta.env.VITE_CONTACT_EMAIL?.trim();
+  if (!raw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return undefined;
+  return raw;
+}
 
 // Only publish details that have been confirmed by the chapter.
 export const site = {
   name: "Reskilll Student Chapter",
   shortName: "Reskilll",
   description: "A student-led technology community at SRMCEM that learns by doing — cybersecurity, hackathons, CTFs, and more.",
-  baseUrl: undefined as string | undefined, // set when a production domain exists
-  contactEmail: undefined as string | undefined, // e.g. "hello@example.org"
+  baseUrl: readConfiguredSiteUrl(), // optional VITE_SITE_URL when production domain exists
+  contactEmail: readConfiguredEmail(), // optional VITE_CONTACT_EMAIL when official email is set
   social: COMMUNITY_PLATFORMS.map((p) => ({
     id: p.id,
     label: p.footerLabel,
