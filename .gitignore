@@ -2,6 +2,7 @@
 # Sensitive Information, Secrets & Environment Variables
 # ==============================================================================
 .env
+.env.*
 .env.local
 .env.development.local
 .env.test.local
@@ -35,6 +36,7 @@ auth.json
 # Dependencies
 # ==============================================================================
 node_modules/
+**/node_modules/
 .pnp
 .pnp.js
 .yarn/cache
@@ -50,6 +52,8 @@ dist/
 dist-ssr/
 build/
 out/
+.next/
+.vercel/
 *.tsbuildinfo
 .vite/
 
