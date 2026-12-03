@@ -39,7 +39,6 @@ export const team: TeamMember[] = [
     ],
     photo: {
       src: "/media/images/team/harsh.png",
-      webp: "/media/images/team/harsh.webp",
       alt: "Portrait of Harsh Singh, Campus Ambassador",
     },
     className: "lg:col-span-5",

@@ -34,7 +34,7 @@ export const site = {
 export const COORDINATOR_FORM_URL = "https://forms.gle/jHbJmSNTBuVUk3x77";
 
 export interface PartnerItem {
-  id: "xyz" | "osen";
+  id: "xyz";
   name: string;
   src: string;
   webp?: string;
@@ -51,14 +51,6 @@ export const trustedPartners: PartnerItem[] = [
     alt: "XYZ logo",
     width: 384,
     height: 270,
-  },
-  {
-    id: "osen",
-    name: "OSEN",
-    src: "/media/images/partners/osen.png",
-    alt: "OSEN logo",
-    width: 250,
-    height: 105,
   },
 ];
 

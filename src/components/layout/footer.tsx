@@ -15,11 +15,6 @@ const PARTNER_FRAME_STYLES: Record<
     plaque: "px-2.5 sm:px-3",
     img: "h-[44px] sm:h-[50px] w-auto",
   },
-  osen: {
-    plaque: "px-2.5 sm:px-3",
-    img: "h-[38px] sm:h-[44px] w-auto",
-    clip: "inset(0 2px 0 0)",
-  },
 };
 
 export function Footer() {
