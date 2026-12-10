@@ -1,7 +1,14 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { EventFeature, EventRow, QueryState } from "@/components/events";
+import {
+  EventFeature,
+  EventRow,
+  OngoingEventAnnouncementStrip,
+  OngoingEventCard,
+  QueryState,
+} from "@/components/events";
+import { isCompletedStatus, isOngoingStatus, isUpcomingStatus } from "@/lib/events";
 import { HandUnderline, CrayonTerminal } from "@/components/ui/handdrawn";
 import { VideoBackground, VideoPanel } from "@/components/ui/video-background";
 import { BlueRibbonTransition } from "@/components/ui/blue-ribbon-transition";
@@ -104,8 +111,10 @@ export default function HomePage() {
   const { data, isLoading, error } = useEvents();
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const upcoming = (data ?? []).filter((e) => e.status !== "done" && e.status !== "cancelled");
-  const completed = (data ?? []).filter((e) => e.status === "done");
+  const ongoing = (data ?? []).filter((e) => isOngoingStatus(e.status));
+  const featuredOngoing = ongoing.find((e) => e.featured) ?? ongoing[0];
+  const upcoming = (data ?? []).filter((e) => isUpcomingStatus(e.status));
+  const completed = (data ?? []).filter((e) => isCompletedStatus(e.status));
 
   const heroVideoConfig = isDark ? VIDEO_CONFIG.home.hero.dark : VIDEO_CONFIG.home.hero.light;
 
@@ -131,6 +140,9 @@ export default function HomePage() {
 
   return (
     <>
+      {/* ══ ONGOING EVENT ANNOUNCEMENT STRIP (Initial Viewport) ═══════ */}
+      {featuredOngoing && <OngoingEventAnnouncementStrip event={featuredOngoing} />}
+
       {/* ══ SECTION 01 — CINEMATIC HERO ═══════════════════════════════ */}
       <VideoBackground
         config={heroVideoConfig}
@@ -319,6 +331,34 @@ export default function HomePage() {
           "SRMCEM Lucknow",
         ]}
       />
+
+      {/* ══ FEATURED ONGOING EVENT ════════════════════════════════════ */}
+      {featuredOngoing && (
+        <section
+          className="section-compact relative"
+          style={{ background: "var(--bg)", borderTop: "1px solid var(--border)" }}
+          aria-label="Featured ongoing event"
+        >
+          <div className="section-inner">
+            <div className="flex items-end justify-between gap-4 flex-wrap mb-5">
+              <div>
+                <FadeReveal>
+                  <p className="label accent-bar">Ongoing Event</p>
+                </FadeReveal>
+                <LineReveal className="subhead mt-2" delay={0.05}>
+                  Featured national hackathon.
+                </LineReveal>
+              </div>
+              <FadeReveal delay={0.1}>
+                <Link to="/events" className="ulink shrink-0" data-cursor="link">
+                  View all events →
+                </Link>
+              </FadeReveal>
+            </div>
+            <OngoingEventCard event={featuredOngoing} />
+          </div>
+        </section>
+      )}
 
       {/* ══ SECTION 02 — INTRODUCING RESKILLL ═════════════════════════ */}
       <section
@@ -695,6 +735,17 @@ export default function HomePage() {
           <QueryState loading={isLoading} error={error} />
           {data && (
             <>
+              {ongoing.length > 0 && (
+                <div className="mb-10">
+                  <p className="label accent-bar mb-3" style={{ color: "var(--accent-text, var(--accent))" }}>
+                    Ongoing events
+                  </p>
+                  {ongoing.map((e) => (
+                    <EventRow key={e.id} e={e} />
+                  ))}
+                </div>
+              )}
+
               {upcoming.length > 0 ? (
                 <div className="space-y-0">
                   <p className="label mb-3" style={{ color: "var(--muted-fg)" }}>
@@ -704,7 +755,7 @@ export default function HomePage() {
                     i === 0 && e.featured ? <EventFeature key={e.id} e={e} /> : <EventRow key={e.id} e={e} />
                   )}
                 </div>
-              ) : (
+              ) : ongoing.length === 0 ? (
                 <div className="border p-8 text-center" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
                   <p className="lead mx-auto" style={{ color: "var(--muted-fg)", marginTop: 0 }}>
                     Events are being confirmed. Check back soon.
@@ -713,7 +764,7 @@ export default function HomePage() {
                     <Link to="/contact" className="ulink" data-cursor="link">Get notified</Link>
                   </div>
                 </div>
-              )}
+              ) : null}
 
               {completed.length > 0 && (
                 <div className="mt-10 pt-8 border-t border-[var(--border)]">

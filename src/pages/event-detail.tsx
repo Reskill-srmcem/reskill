@@ -142,7 +142,7 @@ export default function EventDetailPage() {
             <p className="label mt-3.5 flex flex-wrap gap-x-3 gap-y-1" style={{ color: "var(--muted-fg)" }}>
               {e.startDate ? (
                 <>
-                  <span>{formatEventDate(e, true)}</span>
+                  <span>{e.endDate && e.displayDate ? `${e.displayDate} · ${e.displayTime ?? ""}` : formatEventDate(e, true)}</span>
                   <span aria-hidden="true">·</span>
                   <span>{e.displayMode ?? e.location ?? "Online"}</span>
                 </>
@@ -157,6 +157,15 @@ export default function EventDetailPage() {
               )}
               {e.demo && <span>· Demonstration content, not a confirmed event</span>}
             </p>
+            {isSafeHttpUrl(e.externalUrl) && (
+              <div className="mt-5">
+                <Button asChild>
+                  <a href={e.externalUrl} target="_blank" rel="noopener noreferrer">
+                    {e.externalCtaLabel ?? "Explore Official Event"} ↗
+                  </a>
+                </Button>
+              </div>
+            )}
           </FadeReveal>
         </div>
       </VideoBackground>
@@ -182,6 +191,7 @@ export default function EventDetailPage() {
 
             <DetailList title="What you'll learn" items={e.learn} />
             <DetailList title="Prerequisites" items={e.eligibility} />
+            <DetailList title="Tracks" items={e.tracks} />
 
             {e.schedule?.length ? (
               <RevealOnScroll>
@@ -298,19 +308,47 @@ export default function EventDetailPage() {
                     Status
                   </dt>
                   <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
-                    {statusLabels[e.status]}
+                    {e.resolvedLifecycle?.stageLabel ?? statusLabels[e.status]}
                   </dd>
                 </div>
+                {e.teamSize && (
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                      Team Size
+                    </dt>
+                    <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                      {e.teamSize}
+                    </dd>
+                  </div>
+                )}
+                {e.prizePool && (
+                  <div>
+                    <dt className="font-mono text-[11px] uppercase tracking-wider" style={{ color: "var(--muted-fg)" }}>
+                      Prize Pool
+                    </dt>
+                    <dd className="mt-0.5" style={{ color: "var(--fg)" }}>
+                      {e.prizePool}
+                    </dd>
+                  </div>
+                )}
               </dl>
 
               {e.status === "done" ? (
-                <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.6 }}>
-                  This session concluded on {e.displayDate ?? formatEventDate(e)}.
-                </p>
-              ) : isSafeHttpUrl(e.registrationUrl) ? (
+                isSafeHttpUrl(e.externalUrl) ? (
+                  <Button asChild className="mt-4 w-full">
+                    <a href={e.externalUrl} target="_blank" rel="noopener noreferrer">
+                      {e.externalCtaLabel ?? "Explore Official Event"} ↗
+                    </a>
+                  </Button>
+                ) : (
+                  <p className="mt-4" style={{ color: "var(--muted-fg)", fontSize: "14px", lineHeight: 1.6 }}>
+                    This session concluded on {e.displayDate ?? formatEventDate(e)}.
+                  </p>
+                )
+              ) : isSafeHttpUrl(e.externalUrl ?? e.registrationUrl) ? (
                 <Button asChild className="mt-4 w-full">
-                  <a href={e.registrationUrl} target="_blank" rel="noopener noreferrer">
-                    Register now
+                  <a href={e.externalUrl ?? e.registrationUrl} target="_blank" rel="noopener noreferrer">
+                    {e.externalCtaLabel ? `${e.externalCtaLabel} ↗` : "Register now"}
                   </a>
                 </Button>
               ) : (

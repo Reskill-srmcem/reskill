@@ -1,10 +1,14 @@
 import { useSearchParams } from "react-router-dom";
-import { EventFeature, EventRow, QueryState } from "@/components/events";
+import { EventFeature, EventRow, OngoingEventCard, QueryState } from "@/components/events";
 import { Button } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/field";
 import {
   categoryLabels,
   filterEvents,
+  getEventActionTarget,
+  isCompletedStatus,
+  isOngoingStatus,
+  isUpcomingStatus,
   statusLabels,
   type EventFilters,
 } from "@/lib/events";
@@ -80,8 +84,11 @@ export default function EventsPage() {
 
   const list = filterEvents(data ?? [], f);
   const filtered = !!(f.q || f.category || f.status);
-  const upcomingList = list.filter((e) => e.status !== "done" && e.status !== "cancelled");
-  const completedList = list.filter((e) => e.status === "done" || e.status === "cancelled");
+  const ongoingList = list.filter((e) => isOngoingStatus(e.status));
+  const upcomingList = list.filter((e) => isUpcomingStatus(e.status));
+  const completedList = list.filter((e) => isCompletedStatus(e.status));
+  const heroOngoing = (data ?? []).find((e) => isOngoingStatus(e.status));
+  const heroOngoingTarget = heroOngoing ? getEventActionTarget(heroOngoing) : null;
 
   return (
     <>
@@ -142,6 +149,31 @@ export default function EventsPage() {
                 Some sessions are structured and assessment-driven. Others are open explorations,
                 member showcases, or community exchanges — all designed around participation.
               </p>
+              {heroOngoing && heroOngoingTarget && (
+                <div className="mt-6">
+                  <a
+                    href={heroOngoingTarget.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="link"
+                    className="group inline-flex flex-wrap items-center gap-2.5 border px-4 py-2.5 no-underline transition-colors duration-200 hover:border-[#D6FF65]"
+                    style={{
+                      background: "rgba(16, 20, 36, 0.85)",
+                      borderColor: "rgba(124, 146, 255, 0.45)",
+                      color: "#FFFFFF",
+                    }}
+                  >
+                    <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.08em]" style={{ color: "#D6FF65" }}>
+                      Ongoing Event
+                    </span>
+                    <span aria-hidden="true" style={{ color: "rgba(255,255,255,0.35)" }}>·</span>
+                    <span className="text-sm font-semibold">{heroOngoing.title}</span>
+                    <span className="font-mono text-xs transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" style={{ color: "#D6FF65" }}>
+                      ↗
+                    </span>
+                  </a>
+                </div>
+              )}
             </FadeReveal>
           </div>
         </div>
@@ -311,7 +343,7 @@ export default function EventsPage() {
             <p className="label accent-bar" style={{ color: "var(--muted-fg)" }}>Events listing</p>
             <h2 className="headline mt-2.5">Browse all events</h2>
             <p className="mt-2 text-sm" style={{ color: "var(--muted-fg)" }}>
-              Upcoming and completed events from the Reskilll Student Chapter. Exact schedules and registration details are shared as sessions are confirmed.
+              Ongoing, upcoming, and completed events from the Reskilll Student Chapter and featured national competitions. Exact schedules and registration details are shared as sessions are confirmed.
             </p>
           </div>
 
@@ -380,6 +412,23 @@ export default function EventsPage() {
           {data &&
             (list.length ? (
               <div className="space-y-10">
+                {ongoingList.length > 0 && (
+                  <div id="ongoing-events">
+                    <p className="label accent-bar mb-4" style={{ color: "var(--accent-text, var(--accent))" }}>
+                      Ongoing Events
+                    </p>
+                    <div className="space-y-5">
+                      {ongoingList.map((e) =>
+                        e.featured ? (
+                          <OngoingEventCard key={e.id} event={e} />
+                        ) : (
+                          <EventRow key={e.id} e={e} />
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {upcomingList.length > 0 && (
                   <div>
                     <p className="label accent-bar mb-4" style={{ color: "var(--muted-fg)" }}>
