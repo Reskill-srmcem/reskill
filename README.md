@@ -19,3 +19,4 @@ Routes: / /about /team /events /events/:slug /programs /contact. For hosting, re
 - Event pages show "Registration opening soon" unless `registrationUrl` exists.
 - Recharts is installed for Phase 2 analytics but unused; no fake metrics are shown. Remove it if you prefer.
 - Add more shadcn/ui components with `npx shadcn@latest add <name>` (components.json is configured).
+- Platform is maintained by Arpit Upadhyay
