@@ -2,7 +2,7 @@
 
 Stack: React, TypeScript, Vite, Tailwind CSS v4, shadcn/ui-style components (Radix + cva), Framer Motion, React Router, TanStack Query, React Hook Form + Zod.
 
-    npm install --legacy-peer-deps
+    npm ci             # deterministic dependency install
     npm run dev        # development
     npm run build      # typecheck + production build
 
